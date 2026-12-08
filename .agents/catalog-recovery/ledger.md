@@ -556,5 +556,8 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 | `TRA` | `SPEC38 AC-46` | En la migración desde V1, las fotografías legibles, ilegibles, incompletas o ausentes quedan en Pendiente con su causa, sin inventar cifras ni validaciones limpias. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-47` | En la migración, se preservan identidades y relaciones de reaperturas activas y vínculos de cierre en eventos legados antes de retirar las tablas antiguas. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-48` | En la migración, los metadatos de periodos históricos conservan identidad, componentes y procedencia sin crear estado validado de periodo ni asumir paridad foto/vivo. | pendiente de recuperación en su área |
+| `ANT` | Decisión del propietario (bloques 1 y 4) | El neto de anticipos al inicio del ciclo es un hecho histórico con significado propio y se conserva aunque no existan fotografías de cierre; su reanclaje o reacreditación al mover el inicio se define en el área Anticipos (2026-12-08, bloque 4). | pendiente de recuperación en su área |
+| `INV` | Decisión del propietario (bloques 1 y 4) | Las posiciones de inversión se conservan como hecho histórico del dominio, no como fotografía de cierre (2026-12-08, bloque 4). | pendiente de recuperación en su área |
+| `COM` | Decisión del propietario (bloques 1 y 4) | El saldo inicial de Comida no se introduce manualmente al abrir el ciclo; se controla mediante Movimientos (2026-12-08, bloque 1). | pendiente de recuperación en su área |
 
 > Procedencia: esta sección procede de la matriz de `INF-F1` (commit `315c1f5`) y se retira cuando esas áreas se recuperen.
