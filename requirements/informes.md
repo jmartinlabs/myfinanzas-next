@@ -1,11 +1,11 @@
 # Informes (`INF`)
 
-Requisitos funcionales y reglas financieras vigentes del área de Informes y Seguimiento, sembrados a partir de las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2**. El diseño de pantallas y la presentación de los informes quedan diferidos hasta contar con los dominios que los alimentan.
+Requisitos funcionales y reglas financieras vigentes del área de Informes y Seguimiento. El diseño de pantallas y la presentación de los informes quedan diferidos hasta contar con los dominios que los alimentan.
 
 ---
 
 ## INF-001 — Inicio configurable del seguimiento de flujo
-El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo», con valor inicial `28/08/2026` (procedente de `Cálculos!B6` del Excel v5.10). Este parámetro no es exclusivo de Deudas y separa el periodo previo al seguimiento del periodo posterior con Movimientos registrados, sin exigir la reconstrucción de la realidad financiera anterior.
+El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo», con valor inicial `28/08/2026`. Este parámetro no es exclusivo de Deudas y separa el periodo previo al seguimiento del periodo con Movimientos registrados desde el inicio, incluido el propio día, sin exigir la reconstrucción de la realidad financiera anterior.
 
 - **Por qué:** Permite delimitar desde qué fecha existe seguimiento controlado mediante Movimientos sin obligar a reconstruir toda la historia previa.
 
@@ -24,4 +24,4 @@ Inicio debe distinguir `GRE registrado` y `flujo bancario` y no tratarlos ni eti
 
 ## Procedencia de la semilla (temporal)
 
-Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627` (y en el parámetro `Cálculos!B6` del Excel v5.10). Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
+Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en el parámetro `Cálculos!B6` del Excel v5.10 aportado por el propietario. Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
