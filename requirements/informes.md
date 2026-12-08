@@ -12,7 +12,7 @@ El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo
 - [ ] Revisado y aprobado por el propietario
 
 ## INF-002 — Cobertura simplificada por periodo y seguimiento
-Los indicadores habituales de seguimiento se calculan desde el inicio del periodo correspondiente o desde el inicio del seguimiento (`INF-001`) si este es posterior. El primer ejercicio puede tener un periodo controlado inferior al año completo sin invalidar sus indicadores. El histórico anterior solo se usa en cálculos que expresamente lo necesiten, sin duplicar hechos ni confundir datos desconocidos con cero y evitando sistemas innecesariamente complejos de acreditación.
+Los indicadores habituales de seguimiento se calculan desde el inicio del periodo correspondiente o desde el inicio del seguimiento (`INF-001`) si este es posterior. El primer ejercicio puede tener un periodo controlado inferior al año completo sin invalidar sus indicadores. El histórico anterior solo se usa en cálculos que expresamente lo necesiten, sin duplicar hechos ni confundir datos desconocidos con cero y evitando sistemas innecesariamente complejos de acreditación. Si un indicador cruza el inicio del seguimiento y no hay histórico suficiente para el tramo anterior, se muestra como `Parcial` o `No disponible` con subtotal cuando proceda, nunca como cero.
 
 - **Por qué:** Simplifica el seguimiento desde el inicio controlado sin exigir reconstrucción histórica global ni confundir la ausencia de datos con un valor de cero.
 
@@ -32,4 +32,4 @@ Inicio debe distinguir `GRE registrado` y `flujo bancario` y no tratarlos ni eti
 
 ## Procedencia de la semilla (temporal)
 
-Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
+Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible` y la prohibición de presentar un tramo sin histórico como cero.** Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
