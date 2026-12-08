@@ -541,3 +541,20 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 6. **Presentación de informes y protagonismo visual en Inicio (`INF`):** Diferidos al diseño de informes; no son requisitos actuales (`myfinanzas-next#4`, `#627#issuecomment-7525992375` y `#627#issuecomment-7527906264`).
 7. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
 8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
+
+
+## 7. Reglas funcionales diferidas a otras áreas (desde la matriz INF-F1)
+
+| Área destino | Criterio de origen | Regla | Estado |
+| --- | --- | --- | --- |
+| `CIC` | `SPEC38 AC-35` | Crear el inicio del ciclo siguiente mantiene inalterado el mes financiado de los ciclos previos y puede actualizar el fin derivado y la cobertura de los afectados. | pendiente de recuperación en su área |
+| `CIC` | `SPEC38 AC-36` | Corregir el inicio de un ciclo solo es válido entre sus vecinos, sin cruzar el sucesor, y reasigna la pertenencia derivada de los hechos en el tramo desplazado. | pendiente de recuperación en su área |
+| `CIC` | `SPEC38 AC-40` | Al reasignar hechos por un desplazamiento válido del inicio, los identificadores, fechas reales e importes de los hechos permanecen inmutables. | pendiente de recuperación en su área |
+| `ANT` | `SPEC38 AC-42` | Al mover el inicio sin cambios en hechos ni discrepancias (Clase A), la declaración de neto de apertura se reancla al nuevo corte con autorización transaccional no reutilizable. | pendiente de recuperación en su área |
+| `ANT` | `SPEC38 AC-43` | Al mover el inicio con entrada o salida de hechos o discrepancia (Clase B), la reacreditación exige importe, evidencia y motivo por referencia. | pendiente de recuperación en su área |
+| `ANT` | `SPEC38 AC-44` | Tras reanclar o reacreditar el corte, los consumidores y guardas de Anticipos aplican el nuevo corte coincidente con el inicio del ciclo. | pendiente de recuperación en su área |
+| `TRA` | `SPEC38 AC-46` | En la migración desde V1, las fotografías legibles, ilegibles, incompletas o ausentes quedan en Pendiente con su causa, sin inventar cifras ni validaciones limpias. | pendiente de recuperación en su área |
+| `TRA` | `SPEC38 AC-47` | En la migración, se preservan identidades y relaciones de reaperturas activas y vínculos de cierre en eventos legados antes de retirar las tablas antiguas. | pendiente de recuperación en su área |
+| `TRA` | `SPEC38 AC-48` | En la migración, los metadatos de periodos históricos conservan identidad, componentes y procedencia sin crear estado validado de periodo ni asumir paridad foto/vivo. | pendiente de recuperación en su área |
+
+> Procedencia: esta sección procede de la matriz de `INF-F1` (commit `315c1f5`) y se retira cuando esas áreas se recuperen.
