@@ -8,14 +8,12 @@ Este catálogo es la **única fuente de verdad permanente** sobre qué necesita 
 - **No es una especificación técnica** ni un documento de arquitectura o pruebas.
 - **Es independiente** del código, la pila tecnológica, las versiones y las Missions.
 
-## Regla permanente propuesta
+## Regla permanente
 
 > Ninguna funcionalidad nueva ni modificación del comportamiento funcional existente, incluidas las reglas financieras, podrá implementarse sin que el requisito correspondiente esté vigente y aprobado en `main` dentro de este catálogo.
 
 - Corregir un defecto que incumple un requisito existente o refactorizar sin alterar el comportamiento no exige crear un requisito nuevo; el cambio debe seguir respetando los requisitos aplicables.
 - Si el catálogo calla o resulta ambiguo ante una necesidad de negocio o regla financiera, se decide y registra en el catálogo **antes** de implementar.
-
-*(Propuesta de regla permanente para su incorporación en las instrucciones del proyecto una vez aprobada por el propietario.)*
 
 ## Separación de responsabilidades
 
@@ -27,13 +25,13 @@ Este catálogo es la **única fuente de verdad permanente** sobre qué necesita 
 | **Pruebas** | Evidencia verificable de cumplimiento de los requisitos y reglas. |
 | **Missions** | Planificación, alcance de entrega y seguimiento operativo. |
 
-## Estructura por áreas y mapa de prefijos (propuesta)
+## Estructura por áreas y mapa de prefijos
 
 Los requisitos se agrupan por áreas funcionales con **nombres descriptivos** (no se utilizan códigos como `D1`, `D5` o `D8`).
 
 Cada requisito tiene un identificador estable con prefijo de área y numeración secuencial (`PREFIJO-001`, `PREFIJO-002`, etc.). Las transferencias son un tipo de Movimiento y se documentan en `MOV`; no se crea un área separada para ellas.
 
-- **Propuesta a revisar:** tanto la lista de áreas como el mapa de prefijos están sujetos a revisión del propietario.
+- **Punto de partida ajustable:** la lista de áreas y el mapa de prefijos son el punto de partida aprobado y pueden ajustarse con aprobación del propietario.
 - **Estabilidad de IDs:** si un requisito se mueve de área, **conserva su ID y prefijo original**; no se renumera por reorganizar secciones ni se reutilizan IDs retirados.
 - **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. En esta semilla inicial existen [`nomina.md`](nomina.md) e [`informes.md`](informes.md).
 
@@ -68,19 +66,23 @@ Cada requisito expresa una única regla aprobable y comprobable, redactada en le
 Descripción clara, aprobable y comprobable de la necesidad o regla financiera.
 
 - **Por qué:** *(opcional; solo en decisiones materiales para explicar su razón de negocio).*
+
+- [ ] Revisado y aprobado por el propietario
 ```
 
-La procedencia de la semilla se registra temporalmente en la PR o en una sección final del área, no dentro de cada requisito.
+Durante la revisión de un área, cada requisito activo incluye al final la línea temporal `- [ ] Revisado y aprobado por el propietario`. La procedencia de la semilla se registra temporalmente en la PR o en una sección final del área, no dentro de cada requisito.
 
 ## Mecanismo ligero de cambios y aprobación
 
 - Los cambios se tramitan mediante **una PR por área o lote** de requisitos; no se crea una Issue por cada requisito.
 - **El merge en `main` no sustituye la aprobación del propietario.** Una PR se fusiona solo tras su aprobación explícita; el merge deja el requisito vigente en `main`. Todo requisito presente en `main` se considera vigente.
-- **No se mantiene un campo de estado por requisito** dentro del catálogo. Si un requisito se retira, se elimina de los requisitos vigentes (sin reutilizar su ID); si queda aplazado o abierto a decisión, se mantiene fuera de los requisitos vigentes (por ejemplo, en la sección no normativa de cuestiones pendientes o en la Issue correspondiente).
+- **Checkboxes temporales de revisión:** cada requisito activo en revisión incluye la línea final `- [ ] Revisado y aprobado por el propietario`. Solo se marca (`- [x]`) tras aprobación expresa del propietario; una revisión técnica de un Wato no equivale a su aprobación. Son temporales y se eliminarán cuando se apruebe definitivamente el área.
+- **Requisitos retirados:** los requisitos retirados no permanecen tachados entre los vigentes. Cuando exista alguno, el área incluye una sección `## Requisitos retirados` con ID original, título, motivo de retirada y requisito sustituto cuando corresponda. Esta sección no es normativa y los IDs retirados nunca se reutilizan.
+- **Sin estado por requisito en catálogo:** fuera de los checkboxes temporales de revisión, no se mantiene un campo de estado por requisito. Si un requisito queda aplazado o abierto a decisión, se mantiene fuera de los requisitos vigentes (por ejemplo, en la sección no normativa de cuestiones pendientes o en la Issue correspondiente).
 
-## Regla de datos para repositorio público (propuesta)
+## Regla de datos para repositorio público
 
-Dado que el repositorio es público, se propone ampliar la prohibición actual de publicar datos financieros reales en los siguientes términos para aprobación del propietario:
+Dado que el repositorio es público, la prohibición de publicar datos financieros reales incluye:
 
 - **Prohibido en ficheros, Issues, PR y commits:** publicar datos financieros reales, nombres de terceros, empleadores, entidades bancarias o comerciales, matrículas, cifras reales o fechas reales asociadas a hechos personales.
 - **Consultas sobre el Excel de referencia:** cualquier respuesta, ejemplo o verificación basada en el Excel debe expresarse únicamente con valores sintéticos o anonimizados.
