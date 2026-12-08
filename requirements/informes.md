@@ -5,7 +5,7 @@ Requisitos funcionales y reglas financieras vigentes del área de Informes y Seg
 ---
 
 ## INF-001 — Inicio configurable del seguimiento de flujo
-El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo», con valor inicial `28/08/2026`. Este parámetro no es exclusivo de Deudas y separa el periodo previo al seguimiento del periodo con Movimientos registrados desde el inicio, incluido el propio día, sin exigir la reconstrucción de la realidad financiera anterior.
+El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo». Su valor se define en la configuración de cada instalación y no se publica en el repositorio. El parámetro no es exclusivo de Deudas y separa el periodo previo al seguimiento del periodo con Movimientos registrados desde el inicio, incluido el propio día, sin exigir la reconstrucción de la realidad financiera anterior.
 
 - **Por qué:** Permite delimitar desde qué fecha existe seguimiento controlado mediante Movimientos sin obligar a reconstruir toda la historia previa.
 
@@ -24,4 +24,4 @@ Inicio debe distinguir `GRE registrado` y `flujo bancario` y no tratarlos ni eti
 
 ## Procedencia de la semilla (temporal)
 
-Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en el parámetro `Cálculos!B6` del Excel v5.10 aportado por el propietario. Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
+Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
