@@ -33,29 +33,29 @@ Los informes de ciclo se calculan en vivo a partir de los hechos vigentes y sus 
 
 - **Por qué:** Evita mantener instantáneas financieras congeladas que queden obsoletas o contradigan los hechos vigentes tras una rectificación.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-006 — Consulta viva de periodos sin instantáneas agregadas ni validación propia
 Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, sin generar ni persistir instantáneas agregadas de periodo y sin estado de validación propio.
 
 - **Por qué:** Sustituye las fotografías agregadas de periodo por consultas vivas coherentes con el recálculo permanente.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-007 — Aditividad de flujos dentro del mismo ámbito en periodos
 Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-008 — No aditividad de saldos ni posiciones entre ciclos en periodos
 Los informes de periodo nunca suman saldos o posiciones entre ciclos; muestran el valor en la fecha de corte correspondiente.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-009 — Año financiado para seguimiento financiero y año natural excepcional
 Para los informes de seguimiento financiero se utiliza exclusivamente el año financiado, agrupando los ciclos íntegros según su mes financiado. El año natural se mantiene únicamente para los cálculos que lo requieren por su propia naturaleza, como el seguimiento fiscal de Nómina.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ---
 
