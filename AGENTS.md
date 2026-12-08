@@ -4,11 +4,12 @@ Proyecto de finanzas personales en fase de inicialización. Todavía no hay stac
 
 ## Punto de entrada
 
-La coordinación se rige por Watsabi 1.0 desde la instalación global: reglas, roles, delegación, autorizaciones y verificación. Este archivo no las reproduce; solo recoge lo específico de MyFinanzas Next y las decisiones aprobadas que afectan al repositorio.
+La coordinación se rige por Watsabi 1.0 desde la instalación global, con `watsabi-lets-orchestrate` como punto de entrada. Este archivo no reproduce sus reglas, roles, delegación, autorizaciones ni verificación; solo recoge lo específico de MyFinanzas Next y las decisiones aprobadas que afectan al repositorio.
 
-## Estado
+## Datos
 
-- Todavía no hay CI en el repositorio; se propondrá cuando exista stack.
+- Prohibido publicar datos financieros reales.
+- Las pruebas usan datos sintéticos.
 
 ## Git y GitHub
 
