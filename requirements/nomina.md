@@ -39,7 +39,7 @@ La asociación entre paga y movimiento bancario de ingreso es estrictamente 1:1:
 - [x] Revisado y aprobado por el propietario
 
 ## NOM-007 — Neto histórico de nóminas anteriores al inicio del seguimiento
-Las nóminas históricas anteriores al inicio del seguimiento conservan su neto histórico almacenado, sin necesidad de reconstruir Movimientos ni asociarlos retroactivamente.
+Las nóminas históricas anteriores al inicio del seguimiento conservan su neto histórico almacenado como dato propio. No se crean ni se exigen asociaciones retroactivas con Movimientos, y no se reconstruyen hechos anteriores.
 
 - [x] Revisado y aprobado por el propietario
 
