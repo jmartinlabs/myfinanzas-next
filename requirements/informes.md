@@ -9,14 +9,14 @@ El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo
 
 - **Por qué:** Permite delimitar desde qué fecha existe seguimiento controlado mediante Movimientos sin obligar a reconstruir toda la historia previa.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-002 — Cobertura simplificada por periodo y seguimiento
-Los indicadores habituales de seguimiento se calculan desde el inicio del periodo correspondiente o desde el inicio del seguimiento (`INF-001`) si este es posterior. El primer ejercicio puede tener un periodo controlado inferior al año completo sin invalidar sus indicadores. El histórico anterior solo se usa en cálculos que expresamente lo necesiten, sin duplicar hechos ni confundir datos desconocidos con cero y evitando sistemas innecesariamente complejos de acreditación. Si un indicador cruza el inicio del seguimiento y no hay histórico suficiente para el tramo anterior, se muestra como `Parcial` o `No disponible` con subtotal cuando proceda, nunca como cero.
+Los indicadores habituales de seguimiento financiero se calculan desde el inicio del periodo consultado o desde la fecha de inicio del seguimiento (`INF-001`), si esta es posterior. Por ejemplo, si el seguimiento comienza en agosto, el gasto anual del primer ejercicio se calcula desde agosto: es un resultado válido dentro de su periodo de seguimiento, no un resultado parcial por falta de datos de enero a julio. La condición `Parcial` o `No disponible` solo se aplica cuando un indicador necesita expresamente información que no está disponible para su intervalo de cálculo. El histórico anterior complementa únicamente los indicadores que lo necesitan, como el seguimiento fiscal anual de Nómina o determinadas partidas de planificación. No se exige reconstruir el pasado ni introducir mecanismos innecesariamente complejos de cobertura histórica. Cuando un indicador cruce el inicio y necesite histórico no disponible para el tramo anterior, se muestra `Parcial` o `No disponible` con subtotal cuando proceda, nunca cero.
 
 - **Por qué:** Simplifica el seguimiento desde el inicio controlado sin exigir reconstrucción histórica global ni confundir la ausencia de datos con un valor de cero.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## INF-003 — Magnitudes distintas en informes
 `GRE registrado`, `histórico conocido`, `Ejecutado` y `flujo bancario` tienen significados financieros distintos y estables, y no se identifican entre sí ni pueden etiquetarse de forma que los confunda. Se pueden sumar magnitudes compatibles cuando la semántica financiera lo permita, sin obligar a mostrar siempre todas las cifras por separado.

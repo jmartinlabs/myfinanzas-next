@@ -42,13 +42,13 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `MOV` | Movimientos | `movimientos.md` | Pendiente de contenido |
 | `CIC` | Ciclos | `ciclos.md` | Pendiente de contenido |
 | `PLA` | Planificación | `planificacion.md` | Pendiente de contenido |
-| `NOM` | Nómina | [`nomina.md`](nomina.md) | Sembrado (F2b) |
+| `NOM` | Nómina | [`nomina.md`](nomina.md) | Sembrado y aprobado; NOM-012 pendiente de definición |
 | `ANT` | Anticipos | `anticipos.md` | Pendiente de contenido |
 | `CMP` | Gastos compartidos | `gastos-compartidos.md` | Pendiente de contenido |
 | `COM` | Comida | `comida.md` | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
-| `INF` | Informes | [`informes.md`](informes.md) | Sembrado (F4.1, F4.2.1, F4.2.2) |
+| `INF` | Informes | [`informes.md`](informes.md) | Sembrado y aprobado |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | Pendiente de contenido |
 | `GAR` | Garantías | `garantias.md` | Pendiente de contenido |
