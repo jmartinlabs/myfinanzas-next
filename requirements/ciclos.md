@@ -28,3 +28,23 @@ La ausencia de información no esencial no impide validar el ciclo, pero debe ad
 Cada ciclo presenta un estado de validación (`Sin validar`, `Validado` o `Pendiente de revisión`) independiente de su estado `Abierto` o `Cerrado`. Si el estado de validación no puede determinarse de forma íntegra, se informa del error y nunca se presenta un estado inventado ni se asume el ciclo como validado.
 
 - [ ] Revisado y aprobado por el propietario
+
+## CIC-006 — Historial de validaciones y revalidaciones
+Se conserva únicamente el historial inmutable de los actos de validación y revalidación de cada ciclo, registrando ciclo, revisión, revisor autorizado, instante, referencia de integridad y, cuando proceda, el motivo de revalidación. Las modificaciones sobre hechos, clasificación, planificación o parámetros no generan evento propio en este historial.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-007 — Modificación ordinaria de ciclos validados sin reapertura
+Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-008 — Advertencia simple antes de modificar un ciclo validado
+Antes de confirmar una modificación que afecte a un ciclo validado se muestra una advertencia sencilla y cancelable, sin cálculo anticipado ni comparación detallada del impacto financiero.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-009 — Motivo obligatorio únicamente al revalidar
+El motivo humano se solicita únicamente al revalidar un ciclo y se conserva en el historial de validaciones; no se solicita motivo durante las modificaciones.
+
+- [ ] Revisado y aprobado por el propietario
