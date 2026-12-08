@@ -67,7 +67,7 @@ El maestro único de ciclos es la única fuente para delimitar los periodos fina
 - [ ] Revisado y aprobado por el propietario
 
 ## CIC-013 — Fecha de inicio manual y fin derivado
-La única entrada temporal manual de un ciclo es su fecha de inicio, expresada como fecha civil real del calendario (incluidos los años bisiestos). La fecha de fin nunca se introduce ni edita manualmente: se deriva automáticamente como el día civil inmediatamente anterior a la fecha de inicio del ciclo cronológicamente siguiente en el maestro completo, con independencia del orden de creación. El último ciclo permanece en estado temporal `Abierto` y sin fecha de fin hasta que exista un ciclo posterior; su fin no se completa con el reloj del sistema, con la fecha de referencia financiera ni por cambio de mes natural. Crear un ciclo posterior o un ciclo omitido deriva o actualiza el fin del ciclo inmediatamente anterior sin alterar su identidad, su mes financiado ni su estado de validación como cierre financiero.
+La única entrada temporal manual de un ciclo es su fecha de inicio, expresada como fecha civil real del calendario (incluidos los años bisiestos). La fecha de fin nunca se introduce ni edita manualmente: se deriva automáticamente como el día civil inmediatamente anterior a la fecha de inicio del ciclo cronológicamente siguiente en el maestro completo, con independencia del orden de creación. El último ciclo permanece en estado temporal `Abierto` y sin fecha de fin hasta que exista un ciclo posterior; su fin no se completa con el reloj del sistema, con la fecha de referencia financiera ni por cambio de mes natural. Crear un ciclo posterior o un ciclo omitido deriva o actualiza el fin del ciclo inmediatamente anterior sin alterar su identidad ni su mes financiado; los efectos sobre el estado de validación de los ciclos afectados se rigen por `CIC-010`.
 
 - [ ] Revisado y aprobado por el propietario
 
@@ -91,12 +91,22 @@ Al corregir la fecha de inicio de un ciclo o insertar un ciclo omitido, la perte
 
 - [ ] Revisado y aprobado por el propietario
 
-## CIC-018 — Integridad temporal del maestro y rechazo de operaciones inválidas
-Cada ciclo conserva un identificador estable e inmutable y una única fecha de inicio; no se eliminan, fusionan ni renumeran ciclos. Las ventanas de los ciclos son contiguas y nunca se solapan: al rectificar la fecha de inicio de un ciclo existente, el nuevo inicio debe mantenerse estrictamente entre las fechas de inicio de sus ciclos vecinos (posterior al predecesor y anterior al sucesor, si existen), sin cruzarlos para reordenar ciclos. Se rechaza de forma íntegra cualquier operación que omita la fecha de inicio o proponga una fecha civil inexistente, duplique un inicio o un mes financiado ya existente, intente un alta ordinaria con inicio anterior o igual al último ciclo, cruce un ciclo vecino o intente modificar campos derivados. Antes de confirmar una rectificación de inicio o la inserción de un ciclo omitido se muestra una vista previa de las ventanas afectadas, los hechos reasignados y las dependencias alcanzadas, y si el contexto cambia antes de confirmar o falla una dependencia necesaria, la operación se rechaza sin efectos parciales.
+## CIC-018 — Identidad estable y orden temporal del maestro
+Cada ciclo conserva un identificador estable e inmutable y una única fecha de inicio; no se eliminan, fusionan ni renumeran ciclos. Las ventanas de los ciclos son contiguas y nunca se solapan: al rectificar la fecha de inicio de un ciclo existente, el nuevo inicio debe mantenerse estrictamente entre las fechas de inicio de sus ciclos vecinos (posterior al predecesor y anterior al sucesor, si existen), sin cruzarlos para reordenar ciclos.
 
 - [ ] Revisado y aprobado por el propietario
 
-## CIC-019 — Referencia financiera, ciclo actual y corte del ciclo abierto
+## CIC-019 — Rechazo de operaciones inválidas sobre el maestro
+Se rechaza de forma íntegra cualquier operación sobre el maestro de ciclos que: omita la fecha de inicio o proponga una fecha civil inexistente; duplique un inicio o un mes financiado ya existente; intente un alta ordinaria con inicio anterior o igual al último ciclo; intente rectificar un inicio cruzando a un ciclo vecino; o intente modificar campos derivados o el identificador del ciclo.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-020 — Vista previa estructural y confirmación al modificar inicios
+Antes de confirmar una rectificación de inicio o la inserción de un ciclo omitido se muestra una vista previa estructural con únicamente lo verificable: las ventanas afectadas antes y después y los hechos que cambian de ciclo. Esta comprobación es estructural y no constituye un cálculo ni una comparación del impacto financiero, que se rigen por `CIC-008` y `CIC-010`. Si el estado de los ciclos o de los hechos cambia entre la vista previa y la confirmación, la operación se rechaza sin efectos parciales.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-021 — Referencia financiera, ciclo actual y corte del ciclo abierto
 La fecha de referencia financiera se deriva como la fecha civil más reciente entre los hechos económicos reales disponibles, sin utilizar el reloj del sistema, fechas de auditoría ni fechas de nómina como sustituto. El ciclo actual es el único ciclo cuya ventana contiene esa fecha de referencia; si la referencia es anterior al primer inicio, no existe ciclo actual, y si no hay referencia disponible, el ciclo actual figura como no disponible. En el último ciclo `Abierto`, el corte aplicable coincide con la fecha de referencia cuando esta es igual o posterior a su inicio; si es anterior o no existe referencia, el ciclo abierto carece de corte aplicable sin generar fechas inventadas ni duraciones negativas.
 
 - [ ] Revisado y aprobado por el propietario
