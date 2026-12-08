@@ -31,7 +31,7 @@ Este catálogo es la **única fuente de verdad permanente** sobre qué necesita 
 
 Los requisitos se agrupan por áreas funcionales con **nombres descriptivos** (no se utilizan códigos como `D1`, `D5` o `D8`).
 
-Cada requisito tiene un identificador estable con prefijo de área y numeración secuencial (`PREFIJO-001`, `PREFIJO-002`, etc.).
+Cada requisito tiene un identificador estable con prefijo de área y numeración secuencial (`PREFIJO-001`, `PREFIJO-002`, etc.). Las transferencias son un tipo de Movimiento y se documentan en `MOV`; no se crea un área separada para ellas.
 
 - **Propuesta a revisar:** tanto la lista de áreas como el mapa de prefijos están sujetos a revisión del propietario.
 - **Estabilidad de IDs:** si un requisito se mueve de área, **conserva su ID y prefijo original**; no se renumera por reorganizar secciones ni se reutilizan IDs retirados.
@@ -52,7 +52,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
 | `INF` | Informes | `informes.md` | Pendiente de contenido |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
-| `TRA` | Transferencias | `transferencias.md` | Pendiente de contenido |
+| `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | Pendiente de contenido |
 | `GAR` | Garantías | `garantias.md` | Pendiente de contenido |
 | `VIA` | Viajes | `viajes.md` | Pendiente de contenido |
 | `EVE` | Eventos | `eventos.md` | Pendiente de contenido |
@@ -74,7 +74,7 @@ Descripción clara, aprobable y comprobable de la necesidad o regla financiera.
 ## Mecanismo ligero de cambios y aprobación
 
 - Los cambios se tramitan mediante **una PR por área o lote** de requisitos; no se crea una Issue por cada requisito.
-- **El merge en `main` constituye la aprobación** del propietario; todo requisito presente en `main` se considera vigente.
+- **El merge en `main` no sustituye la aprobación del propietario.** Una PR se fusiona solo tras su aprobación explícita; el merge deja el requisito vigente en `main`. Todo requisito presente en `main` se considera vigente.
 - **No se mantiene un campo de estado por requisito** dentro del catálogo. Si un requisito se retira, se elimina de los requisitos vigentes (sin reutilizar su ID); si queda aplazado o abierto a decisión, se mantiene fuera de los requisitos vigentes (por ejemplo, en la sección no normativa de cuestiones pendientes o en la Issue correspondiente).
 
 ## Regla de datos para repositorio público (propuesta)
