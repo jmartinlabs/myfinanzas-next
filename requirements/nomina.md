@@ -74,11 +74,6 @@ A partir de los datos de la paga y su neto válido se calculan los derivados sal
 
 - [ ] Revisado y aprobado por el propietario
 
-## NOM-012 — Pronóstico salarial
-El pronóstico salarial parte de las condiciones salariales de la última paga ordinaria válida, incorpora todas las ordinarias y bonus acumulados del ejercicio, las retenciones practicadas y las retribuciones previstas hasta final de año. Permite simular escenarios y estimar futuras retenciones y cobros netos al vuelo, sin guardar snapshots y sin modificar movimientos bancarios, histórico salarial, presupuesto ni ciclos. Las fórmulas exactas quedan pendientes de definición y validación.
-
-- [ ] Revisado y aprobado por el propietario
-
 ## NOM-014 — Seguimiento fiscal anual
 El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retenciones practicadas, tipo efectivo de retención, deducciones no IRPF y neto acumulado de todas las ordinarias y bonus del ejercicio. Distingue los datos reales de las previsiones y sirve como fuente para el pronóstico (`NOM-012`), sin duplicar cálculos.
 
@@ -88,16 +83,25 @@ El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retencio
 
 ## Requisitos retirados
 
-- **NOM-013 — Escenario prudente fijo +0,27 pp:** Eliminado por decisión del propietario; la simulación de escenarios se integra en `NOM-012`. Sustituto: `NOM-012`.
+| ID | Título | Motivo | Sustituto |
+| --- | --- | --- | --- |
+| NOM-013 | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios se integra en NOM-012 | NOM-012 |
+
+## Requisitos pendientes de definición o aplazados
+
+### NOM-012 — Pronóstico salarial
+El pronóstico salarial parte de las condiciones salariales de la última paga ordinaria válida, incorpora todas las ordinarias y bonus acumulados del ejercicio, las retenciones practicadas y las retribuciones previstas hasta final de año. Permite simular escenarios y estimar futuras retenciones y cobros netos al vuelo, sin guardar snapshots y sin modificar movimientos bancarios, histórico salarial, presupuesto ni ciclos.
+
+- **Qué queda pendiente:** definir y validar las fórmulas exactas del pronóstico.
+- **Motivo:** el modelo se ha rediseñado y aún no tiene fórmulas aprobadas.
 
 ## Cuestiones pendientes (no normativas)
 
 Las siguientes cuestiones permanecen abiertas para decisión del propietario y **no constituyen requisitos vigentes**:
 
 1. **Paga importada con ingreso bancario asociado:** Precisar si una paga importada con neto histórico puede tener además un movimiento de ingreso asociado y, en caso afirmativo, cuál de los dos prevalece como neto de la paga.
-2. **Fórmulas del pronóstico salarial (`NOM-012`):** Definir y validar las fórmulas exactas del pronóstico salarial a partir de la última ordinaria válida, el acumulado del ejercicio y las retribuciones previstas hasta final de año.
-3. **Ajustes salariales negativos en el pronóstico:** Confirmar si en el futuro se necesitará representar ajustes negativos en los escenarios del pronóstico (`NOM-012`).
-4. **Precisiones de seguimiento fiscal anual (`NOM-014`):** Confirmar cualquier precisión operativa pendiente sobre la distinción entre datos reales y previsiones en el acumulado del ejercicio.
+2. **Ajustes salariales negativos en el pronóstico:** Confirmar si en el futuro se necesitará representar ajustes negativos en los escenarios del pronóstico (`NOM-012`).
+3. **Precisiones de seguimiento fiscal anual (`NOM-014`):** Confirmar cualquier precisión operativa pendiente sobre la distinción entre datos reales y previsiones en el acumulado del ejercicio.
 
 ## Procedencia de la semilla (temporal)
 

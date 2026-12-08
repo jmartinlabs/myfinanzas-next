@@ -78,7 +78,17 @@ Durante la revisión de un área, cada requisito activo incluye al final la lín
 - **El merge en `main` no sustituye la aprobación del propietario.** Una PR se fusiona solo tras su aprobación explícita; el merge deja el requisito vigente en `main`. Todo requisito presente en `main` se considera vigente.
 - **Checkboxes temporales de revisión:** cada requisito activo en revisión incluye la línea final `- [ ] Revisado y aprobado por el propietario`. Solo se marca (`- [x]`) tras aprobación expresa del propietario; una revisión técnica de un Wato no equivale a su aprobación. Son temporales y se eliminarán cuando se apruebe definitivamente el área.
 - **Requisitos retirados:** los requisitos retirados no permanecen tachados entre los vigentes. Cuando exista alguno, el área incluye una sección `## Requisitos retirados` con ID original, título, motivo de retirada y requisito sustituto cuando corresponda. Esta sección no es normativa y los IDs retirados nunca se reutilizan.
-- **Sin estado por requisito en catálogo:** fuera de los checkboxes temporales de revisión, no se mantiene un campo de estado por requisito. Si un requisito queda aplazado o abierto a decisión, se mantiene fuera de los requisitos vigentes (por ejemplo, en la sección no normativa de cuestiones pendientes o en la Issue correspondiente).
+- **Requisitos pendientes de definición o aplazados:** cada área puede incluir una sección `## Requisitos pendientes de definición o aplazados`. Cada entrada conserva ID estable, título y descripción, qué queda pendiente de decidir o definir y el motivo del aplazamiento cuando corresponda. No son vigentes ni implementables hasta completar su definición y obtener aprobación expresa del propietario. No son un backlog.
+- **Sin estado por requisito en catálogo:** fuera de los checkboxes temporales de revisión, no se mantiene un campo de estado por requisito. Un requisito pendiente de definición vive en la sección anterior, no entre los vigentes.
+
+### Los cuatro estados de un requisito
+
+| Estado | Dónde vive | Puede implementarse |
+| --- | --- | --- |
+| Pendiente de revisión inicial | Requisito activo con checkbox `- [ ]` | Solo tras aprobación expresa del propietario |
+| Vigente | Requisito activo aprobado, o área ya aprobada sin checkboxes | Sí, con los gates aplicables |
+| Pendiente de definición o aplazado | Sección `## Requisitos pendientes de definición o aplazados` | No, hasta completar definición y aprobación |
+| Retirado | Sección `## Requisitos retirados` | No; su ID no se reutiliza |
 
 ## Regla de datos para repositorio público
 
