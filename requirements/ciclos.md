@@ -20,7 +20,7 @@ Para validar un ciclo se exige que el ciclo esté finalizado con ventana tempora
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-004 — Validación con ausencia de información no esencial
-La ausencia de información no esencial no impide validar el ciclo, pero debe advertirse de forma visible sin presentar ninguna ausencia como cero ni como completa. No existe tratamiento especial por fuente ni se exige motivo manual obligatorio.
+La ausencia de información no esencial no impide validar el ciclo, pero debe advertirse de forma visible sin presentar ninguna ausencia como cero ni como completa. No existe tratamiento especial para Comida ni se exige motivo manual obligatorio.
 
 - [x] Revisado y aprobado por el propietario
 
