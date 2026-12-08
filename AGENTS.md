@@ -11,6 +11,15 @@ La coordinación se rige por Watsabi 1.0 desde la instalación global, con `wats
 - Prohibido publicar datos financieros reales.
 - Las pruebas usan datos sintéticos.
 
+## Catálogo de Requisitos
+
+`requirements/` es la única fuente permanente de requisitos y reglas financieras del producto.
+
+- Ninguna funcionalidad nueva ni modificación del comportamiento funcional existente, incluidas las reglas financieras, se implementa sin un requisito vigente y aprobado en `requirements/` (`main`).
+- Corregir un defecto que incumple un requisito existente o refactorizar sin cambiar comportamiento no exige un requisito nuevo, pero debe respetar los requisitos aplicables.
+- Las especificaciones técnicas referencian los IDs del catálogo; no duplican ni redefinen sus reglas.
+- Los requisitos pendientes de definición o retirados no son vigentes y no pueden implementarse.
+
 ## Git y GitHub
 
 - Repositorio público.
