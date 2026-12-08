@@ -5,7 +5,8 @@
 ## Leyenda de clasificación
 - **`CUBIERTO`**: recogido en un requisito del catálogo (`INF-0xx` en `requirements/informes.md`).
 - **`SUSTITUIDO`**: retirado por el registro formal aprobado de `#547` (`2026-11-20`, `#issuecomment-7037207679`).
-- **`FUERA DE INF`**: detalle técnico, de infraestructura, de otra área funcional (se indica cuál) o de diseño de pantalla diferido.
+- **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo (se indica el área destino para su recuperación en el ledger).
+- **`FUERA DE INF`**: detalle técnico, de infraestructura, rendimiento, concurrencia o diseño de pantalla diferido (no regla de negocio de otra área).
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ronda).
 
 ---
@@ -48,20 +49,20 @@
 | `SPEC38 AC-32` | `§9` (`§6.2`) | `CUBIERTO` | `INF-026`, `INF-028` | Suma de trimestres reconcilia con el anual dentro del mismo ámbito; no se comparan ámbitos distintos como iguales. |
 | `SPEC38 AC-33` | `§9` (`§6.2`) | `CUBIERTO` | `INF-025` | Periodo financiado sin ciclos se declara vacío explícito, nunca cero inventado. |
 | `SPEC38 AC-34` | `§9` (`§6.3`) | `CUBIERTO` | `INF-020`, `INF-028` | Consistencia de ambos ámbitos anuales y propagación por cambios reales en fixture con devolución tardía. |
-| `SPEC38 AC-35` | `§9` (`§4.1`) | `FUERA DE INF` | `CIC` (Ciclos) | Regla de creación de siguiente inicio sin alterar `mes_financiado` de ciclos previos. |
-| `SPEC38 AC-36` | `§9` (`§4.1`) | `FUERA DE INF` | `CIC` (Ciclos) | Regla de corrección de inicio de ciclo entre vecinos y reasignación derivada. |
+| `SPEC38 AC-35` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de creación de siguiente inicio sin alterar `mes_financiado` de ciclos previos. |
+| `SPEC38 AC-36` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de corrección de inicio de ciclo entre vecinos y reasignación derivada. |
 | `SPEC38 AC-37` | `§9` (`§3.4`, `§4.1`) | `CUBIERTO` | `INF-016`, `INF-017`, `INF-018` | Motivo obligatorio y revalidación de contexto al confirmar corrección estructural (`Inicio`). |
 | `SPEC38 AC-38` | `§9` (`§4.1`) | `CUBIERTO` | `INF-016` | Rechazo de operaciones que vulneren la integridad del maestro de ciclos; la definición del maestro pertenece a `CIC`. |
 | `SPEC38 AC-39` | `§9` (`§4.1`) | `CUBIERTO` | `INF-017`, `INF-018`, `INF-020` | Corrección de `S0` con advertencia, motivo obligatorio y propagación real; definición de `S0` pertenece a `CIC`. |
-| `SPEC38 AC-40` | `§9` (`§4.1`) | `FUERA DE INF` | `CIC` (Ciclos) | Inmutabilidad de IDs/fechas/importes de hechos al reasignar pertenencia derivada por cambio de `Inicio`. |
+| `SPEC38 AC-40` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Inmutabilidad de IDs/fechas/importes de hechos al reasignar pertenencia derivada por cambio de `Inicio`. |
 | `SPEC38 AC-41` | `§9` (`§4.2`, `§8`) | `CUBIERTO` | `INF-023` | Preservación del neto de apertura de Anticipos y su evidencia como dato propio del dominio. |
-| `SPEC38 AC-42` | `§9` (`§4.2`, `§4.3`) | `FUERA DE INF` | `ANT` (Anticipos) | Reanclaje automático Clase A y autorizaciones transaccionales de Anticipos. |
-| `SPEC38 AC-43` | `§9` (`§4.2`, `§4.3`) | `FUERA DE INF` | `ANT` (Anticipos) | Reacreditación Clase B de Anticipos con evidencia al cambiar `Inicio`. |
-| `SPEC38 AC-44` | `§9` (`§4.2`, `§4.3`) | `FUERA DE INF` | `ANT` (Anticipos) | Coherencia de corte y guardas de consumidores de Anticipos tras reanclaje/reacreditación. |
-| `SPEC38 AC-45` | `§9` (`§7.2`) | `CUBIERTO` | `INF-012` | Principio de que ciclos heredados quedan `Pendiente` sin validación inventada; la migración única es `FUERA DE INF` (`TRA`). |
-| `SPEC38 AC-46` | `§9` (`§7.2`) | `FUERA DE INF` | `TRA` (Traspaso / migración V1) | Tratamiento transitorio de fotos legibles/ilegibles/ausentes durante la migración V1→V2. |
-| `SPEC38 AC-47` | `§9` (`§7.3`) | `FUERA DE INF` | `TRA` (Traspaso / migración V1) | Preservación de metadatos de `reapertura_activa` y `cierre_vinculos` en migración V1→V2. |
-| `SPEC38 AC-48` | `§9` (`§7.3`) | `FUERA DE INF` | `TRA` (Traspaso / migración V1) | Migración de metadatos de periodos históricos sin crear estado validado de periodo (`INF-013`). |
+| `SPEC38 AC-42` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reanclaje automático Clase A y autorizaciones transaccionales de Anticipos. |
+| `SPEC38 AC-43` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reacreditación Clase B de Anticipos con evidencia al cambiar `Inicio`. |
+| `SPEC38 AC-44` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Coherencia de corte y guardas de consumidores de Anticipos tras reanclaje/reacreditación. |
+| `SPEC38 AC-45` | `§9` (`§7.2`) | `CUBIERTO` | `INF-012` | Principio de que ciclos heredados quedan `Pendiente` sin validación inventada; la migración única es `DIFERIDO` (`TRA`). |
+| `SPEC38 AC-46` | `§9` (`§7.2`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Tratamiento transitorio de fotos legibles/ilegibles/ausentes durante la migración V1→V2. |
+| `SPEC38 AC-47` | `§9` (`§7.3`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Preservación de metadatos de `reapertura_activa` y `cierre_vinculos` en migración V1→V2. |
+| `SPEC38 AC-48` | `§9` (`§7.3`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Migración de metadatos de periodos históricos sin crear estado validado de periodo (`INF-013`). |
 | `SPEC38 AC-49` | `§9` (`§7.4`) | `FUERA DE INF` | `ADM / Infra` | Matriz de compatibilidad código↔esquema (`R32`/`C31`) y arranque seguro. |
 | `SPEC38 AC-50` | `§9` (`§7.5`) | `FUERA DE INF` | `ADM / Infra` | Ensayo técnico round-trip de export/restore de tablas de validación. |
 | `SPEC38 AC-51` | `§9` (`§7.5`) | `FUERA DE INF` | `ADM / Infra` | Restauración de backup pre-v32 con reconciliación de export posterior. |

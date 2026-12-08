@@ -76,7 +76,7 @@ Los periodos agregados (trimestre o año) no tienen estado de validación ni mar
 - [ ] Revisado y aprobado por el propietario
 
 ## INF-014 — Registro inmutable de validación y auditoría
-Cada acto de validación, revalidación voluntaria, confirmación de revisión, marcado de cambio y toda rectificación que modifique hechos, clasificación, planificación o parámetros —aunque no produzca una nueva marca `Pendiente`— deja constancia en un registro inmutable de solo adición (sin modificación ni borrado). Conserva ciclo, revisión, acción, actor autenticado («revisor autorizado» para validar, revalidar o confirmar revisión; «quien ejecuta la operación» para el marcado de cambio y las rectificaciones), instante, motivo cuando sea exigible, cobertura declarada, procedencia y referencia de integridad.
+Cada acto de validación, revalidación voluntaria, confirmación de revisión, marcado de cambio y toda rectificación que modifique hechos, clasificación, planificación o parámetros —aunque no produzca una nueva marca `Pendiente`— deja constancia en un registro inmutable de solo adición (sin modificación ni borrado), conservando íntegramente los eventos anteriores. Conserva ciclo, revisión, acción, actor autenticado («revisor autorizado» para validar, revalidar o confirmar revisión; «quien ejecuta la operación» para el marcado de cambio y las rectificaciones), instante, motivo cuando sea exigible, cobertura declarada, procedencia y referencia de integridad.
 
 - [ ] Revisado y aprobado por el propietario
 
@@ -119,8 +119,8 @@ La marca `Pendiente` es informativa y no bloquea nuevas operaciones ni la consul
 
 - [ ] Revisado y aprobado por el propietario
 
-## INF-022 — Limpieza exclusiva por revisión humana y permanencia ante reversión o referencia no comparable
-Únicamente una confirmación explícita del revisor autorizado sobre un ciclo limpia la marca `Pendiente` y deja el ciclo en estado `Validada`, incrementando su revisión y registrando una nueva referencia de integridad comparable con el conjunto actual. Si una operación posterior revierte un cambio material y el ciclo vuelve a coincidir con la última referencia validada, o si la referencia histórica no es comparable con el conjunto actual, el ciclo permanece en estado `Pendiente` hasta confirmación expresa.
+## INF-022 — Confirmación de revisión, revalidación voluntaria y permanencia en Pendiente
+Un ciclo en estado `Validada` puede revalidarse voluntariamente, registrando una nueva referencia de integridad comparable con el conjunto actual, incrementando su revisión y conservando los eventos anteriores. Únicamente una confirmación explícita del revisor autorizado sobre un ciclo `Pendiente` limpia la marca `Pendiente` y deja el ciclo en estado `Validada`, incrementando su revisión y registrando una nueva referencia de integridad comparable con el conjunto actual. Si una operación posterior revierte un cambio material y el ciclo vuelve a coincidir con la última referencia validada, o si la referencia histórica no es comparable con el conjunto actual, el ciclo permanece en estado `Pendiente` hasta confirmación expresa.
 
 - [ ] Revisado y aprobado por el propietario
 
@@ -138,8 +138,8 @@ Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, 
 
 - [ ] Revisado y aprobado por el propietario
 
-## INF-025 — Distinción entre ausencia de datos y cero real en periodos
-En combinación con la cobertura simplificada de `INF-002`, los informes de periodo distinguen explícitamente la ausencia de ciclos o de datos verificados respecto de un cero real, sin rellenar ausencias con ceros.
+## INF-025 — Distinción entre ausencia de ciclos, falta de datos y cero real en periodos
+En combinación con la cobertura simplificada de `INF-002`, los informes de periodo distinguen de forma explícita y no intercambiable tres situaciones: (1) ausencia de ciclos en el periodo, (2) existencia de ciclos con falta de información verificada de alguna fuente, y (3) un cero real acreditado. Cuando falte información de una fuente en el periodo, se declara cobertura parcial visible (nunca completa) y ninguna ausencia se presenta ni rellena como cero.
 
 - [ ] Revisado y aprobado por el propietario
 
