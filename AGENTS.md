@@ -24,7 +24,8 @@ Proyecto de finanzas personales en fase de inicialización. Todavía no hay stac
 
 - Repositorio público: prohibido incluir secretos, credenciales o datos privados.
 - `main` es la única rama permanente; el trabajo se realiza en ramas temporales.
-- Las versiones usan tags `vX.Y.Z`.
+- Los tags identifican versiones y despliegues: `vX.Y.Z` para versiones, `test-vX.Y.Z` para despliegue en TEST y `prod-vX.Y.Z` para despliegue en PROD.
+- Los despliegues son independientes de las ramas y requieren autorización explícita del usuario.
 - Las PR incluyen resumen, cambios y verificaciones realizadas.
 - El merge requiere aprobación explícita del usuario para esa revisión.
 - No se cambia la visibilidad del repositorio sin autorización específica.
