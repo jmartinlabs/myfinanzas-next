@@ -1,11 +1,11 @@
 # Matriz temporal de criterios — Ola 2a (`INF` + traslado a `CIC`, decisión F1)
 
-> **Instrumento temporal de recuperación:** Este documento **NO forma parte del Catálogo de Requisitos** (`requirements/`) y se retirará al cerrar `jmartinlabs/myfinanzas-next#4`. Sirve únicamente para verificar exhaustivamente la cobertura de los criterios de aceptación de `SPEC38` (57 AC) y los criterios sustituidos de `SPEC26`, `SPEC27`, `SPEC28` y `SPEC29` conforme al registro formal de `#547` (`#issuecomment-7037207679` y `#issuecomment-7037286690`), tras las decisiones del propietario de los bloques 1 y 2 (`INF-005`..`INF-014` y `CIC-001`..`CIC-009`).
+> **Instrumento temporal de recuperación:** Este documento **NO forma parte del Catálogo de Requisitos** (`requirements/`) y se retirará al cerrar `jmartinlabs/myfinanzas-next#4`. Sirve únicamente para verificar exhaustivamente la cobertura de los criterios de aceptación de `SPEC38` (57 AC) y los criterios sustituidos de `SPEC26`, `SPEC27`, `SPEC28` y `SPEC29` conforme al registro formal de `#547` (`#issuecomment-7037207679` y `#issuecomment-7037286690`), tras las decisiones del propietario de los bloques 1, 2 y 3 (`INF-005`..`INF-011` y `CIC-001`..`CIC-011`).
 
 ## Leyenda de clasificación
 - **`CUBIERTO`**: recogido en un requisito del catálogo (`INF-0xx` en `requirements/informes.md` o `CIC-0xx` en `requirements/ciclos.md`).
 - **`SUSTITUIDO`**: retirado por el registro formal aprobado de `#547` (`2026-11-20`, `#issuecomment-7037207679`).
-- **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario («decisión del propietario, bloque 2, 2026-12-08»).
+- **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario («decisión del propietario, bloque 2, 2026-12-08» o «decisión del propietario, bloque 3, 2026-12-08»).
 - **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo pendiente de recuperación (se indica el área destino para el ledger).
 - **`FUERA DE INF`**: detalle técnico, de infraestructura, rendimiento, concurrencia, control operativo (p. ej. respaldos) o diseño de pantalla diferido.
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ronda).
@@ -16,54 +16,54 @@
 
 | Criterio | Sección | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
-| `SPEC38 AC-01` | `§9` (`§1 G1/G2/G3`, `§3.4`) | `CUBIERTO` | `CIC-007`, `CIC-008`, `INF-006` | Modificación ordinaria sin reapertura, advertencia simple cancelable y marca `Pendiente` por impacto real (sin motivo en modificaciones: `CIC-009`). |
+| `SPEC38 AC-01` | `§9` (`§1 G1/G2/G3`, `§3.4`) | `CUBIERTO` | `CIC-007`, `CIC-008`, `CIC-010` | Modificación ordinaria sin reapertura, advertencia simple cancelable y marca `Pendiente de revisión` por modificación financiera. |
 | `SPEC38 AC-02` | `§9` (`§2.3`, `§3.2`) | `NO VIGENTE` | Decisión del propietario, bloque 2, 2026-12-08 | Eliminada la auditoría específica por cada rectificación y el motivo durante modificaciones (`CIC-006`, `CIC-009`); descartada la prohibición de cifras por redundante. |
-| `SPEC38 AC-03` | `§9` (`§3.3`) | `CUBIERTO` | `INF-006` | Propagación a ciclos candidatos comparando estado anterior y posterior; marca solo los que cambian. |
-| `SPEC38 AC-04` | `§9` (`§1 G2`, `§2.2`, `§2.4`) | `CUBIERTO` | `INF-007`, `INF-008`, `INF-005` | `Pendiente` no bloquea operaciones; revisión humana limpia solo ese ciclo e informes vivos se mantienen iguales. |
-| `SPEC38 AC-05` | `§9` (`§1 G1/G10/G11`, `§6.1`, `§6.2`) | `CUBIERTO` | `INF-005`, `INF-010`, `INF-011`, `INF-012`, `INF-013`, `INF-014` | Informes vivos de ciclo, trimestre y dos ámbitos anuales con aditividad en ámbito y sin suma de saldos. |
-| `SPEC38 AC-06` | `§9` (`§2.4`) | `CUBIERTO` | `CIC-006`, `CIC-009`, `INF-008` | Revalidación voluntaria de ciclo `Validado` registra nueva referencia, motivo de revalidación e incrementa revisión conservando historial. |
-| `SPEC38 AC-07` | `§9` (`§2.2`, `§3.2`) | `CUBIERTO` | `CIC-005`, `INF-006`, `INF-008` | Cambio de conjunto deja referencia no comparable (`Pendiente`); la operación mide impacto con reglas vigentes. |
-| `SPEC38 AC-08` | `§9` (`§7.5`) | `CUBIERTO` | `CIC-005` | Transición fuera de banda deja ciclo `Pendiente de revisión` conservando referencia histórica; la mecánica de restore es `FUERA DE INF` (`ADM`). |
+| `SPEC38 AC-03` | `§9` (`§3.3`) | `NO VIGENTE` | Decisión del propietario, bloque 3, 2026-12-08 | Descartada la comparación completa de resultados financieros antes y después; el marcado directo/indirecto y ante incertidumbre queda en `CIC-010` y `CIC-011`. |
+| `SPEC38 AC-04` | `§9` (`§1 G2`, `§2.2`, `§2.4`) | `CUBIERTO` | `CIC-005`, `CIC-011`, `INF-005` | `Pendiente de revisión` no bloquea operaciones; confirmación expresa del revisor recupera `Validado` e informes vivos se recalculan. |
+| `SPEC38 AC-05` | `§9` (`§1 G1/G10/G11`, `§6.1`, `§6.2`) | `CUBIERTO` | `INF-005`, `INF-007`, `INF-008`, `INF-009`, `INF-010`, `INF-011` | Informes vivos de ciclo, trimestre y dos ámbitos anuales con aditividad en ámbito y sin suma de saldos. |
+| `SPEC38 AC-06` | `§9` (`§2.4`) | `CUBIERTO` | `CIC-005`, `CIC-006`, `CIC-009` | Revalidación voluntaria de ciclo `Validado` permitida, incrementa revisión, registra motivo en historial y conserva actos previos. |
+| `SPEC38 AC-07` | `§9` (`§2.2`, `§3.2`) | `NO VIGENTE` | Decisión del propietario, bloque 3, 2026-12-08 | Eliminadas las comparaciones de referencias históricas y las huellas; el marcado por modificación financiera queda en `CIC-010`. |
+| `SPEC38 AC-08` | `§9` (`§7.5`) | `CUBIERTO` | `CIC-005` | Transición fuera de banda deja ciclo `Pendiente de revisión`; la mecánica de restore es `FUERA DE INF` (`ADM`). |
 | `SPEC38 AC-09` | `§9` (`§2.3 G3`, `§5`) | `NO VIGENTE` | Decisión del propietario, bloque 2, 2026-12-08 | Descartados el motivo en revisión parcial y la prohibición de cifras en auditoría; la cobertura parcial visible sin motivo queda en `CIC-004`. |
 | `SPEC38 AC-10` | `§9` (`§2.4`, `§3.4`) | `FUERA DE INF` | `Infra / Contrato API` | Idempotencia técnica de claves de intento HTTP y tombstones. |
-| `SPEC38 AC-11` | `§9` (`§3.2`) | `CUBIERTO` | `INF-006` | Edición sin efecto material en ciclo `Pendiente` conserva marca sin reiterarla. |
-| `SPEC38 AC-12` | `§9` (`§3.1`) | `CUBIERTO` | `INF-006` | Errata de texto sin alterar clasificación ni flujo no marca ni reitera `Pendiente`. |
-| `SPEC38 AC-13` | `§9` (`§3.1`) | `CUBIERTO` | `CIC-008`, `INF-006` | Cambio de atribución/clasificación con efecto medido advierte de forma simple y marca `Pendiente`. |
-| `SPEC38 AC-14` | `§9` (`§3.1`) | `CUBIERTO` | `INF-006`, `INF-005` | Renombres con identidad estable y notas sin efecto material no marcan; informes vivos reflejan nombre vigente. |
-| `SPEC38 AC-15` | `§9` (`§3.3`, `§6.3`) | `CUBIERTO` | `INF-006` | Propagación de devolución tardía al ciclo de compra; la regla económica de neteo pertenece a `MOV`/`PLA` (`#538`). |
-| `SPEC38 AC-16` | `§9` (`§3.1`) | `CUBIERTO` | `INF-006` | Traspaso entre cuentas propias con mismo total/atribución/posiciones no marca `Pendiente`. |
-| `SPEC38 AC-17` | `§9` (`§3.1`, `§3.2`) | `CUBIERTO` | `INF-006`, `INF-007` | Cambio solo de cobertura no marca `Pendiente`; si el impacto necesario no es medible, falla explícitamente. |
-| `SPEC38 AC-18` | `§9` (`§3.1`, `§3.3`) | `CUBIERTO` | `CIC-008`, `INF-006` | Cambio de saldo a fin que alcanza varios ciclos advierte de forma simple y marca exactamente los afectados. |
-| `SPEC38 AC-19` | `§9` (`§3.2`) | `CUBIERTO` | `INF-006` | Escritura sin efecto material en ciclos limpios o pendientes no marca ni reitera marcas. |
-| `SPEC38 AC-20` | `§9` (`§3.2`) | `CUBIERTO` | `INF-006`, `INF-008` | Operación material sobre `Validado` marca `Pendiente` sin alterar la referencia humana previa hasta revisión. |
-| `SPEC38 AC-21` | `§9` (`§2.2`, `§3.2`) | `CUBIERTO` | `INF-006`, `INF-008` | Cambio material y reversión exacta permanecen en `Pendiente` (sin divergencia actual) hasta confirmación humana. |
-| `SPEC38 AC-22` | `§9` (`§2.2`, `§2.4`) | `CUBIERTO` | `CIC-005`, `CIC-006`, `CIC-009`, `INF-008` | Confirmar revisión pendiente limpia `Pendiente`, registra nueva referencia en historial y solicita motivo al revalidar. |
-| `SPEC38 AC-23` | `§9` (`§2.4`) | `CUBIERTO` | `INF-008` | Revisar un ciclo pendiente no altera el estado ni las marcas de otros ciclos pendientes. |
-| `SPEC38 AC-24` | `§9` (`§3.2`) | `CUBIERTO` | `INF-006` | Segundo cambio material en ciclo `Pendiente` mantiene marca por impacto real (auditoría por rectificación descartada: bloque 2). |
+| `SPEC38 AC-11` | `§9` (`§3.2`) | `CUBIERTO` | `CIC-010` | Modificación sin efecto financiero no altera el estado de validación del ciclo. |
+| `SPEC38 AC-12` | `§9` (`§3.1`) | `CUBIERTO` | `CIC-010` | Corrección de texto sin efecto financiero no altera el estado de validación del ciclo. |
+| `SPEC38 AC-13` | `§9` (`§3.1`) | `CUBIERTO` | `CIC-008`, `CIC-010` | Modificación financiera de atribución/clasificación advierte de forma simple y marca `Pendiente de revisión` los ciclos afectados. |
+| `SPEC38 AC-14` | `§9` (`§3.1`) | `CUBIERTO` | `CIC-010`, `INF-005` | Modificaciones sin efecto financiero no alteran el estado; informes vivos reflejan nombres vigentes. |
+| `SPEC38 AC-15` | `§9` (`§3.3`, `§6.3`) | `CUBIERTO` | `CIC-010` | Marca `Pendiente de revisión` por efecto indirecto en ciclo afectado; la regla económica de neteo pertenece a `MOV`/`PLA` (`#538`). |
+| `SPEC38 AC-16` | `§9` (`§3.1`) | `CUBIERTO` | `CIC-010` | Modificación sin efecto financiero en el universo del ciclo no altera el estado de validación. |
+| `SPEC38 AC-17` | `§9` (`§3.1`, `§3.2`) | `NO VIGENTE` | Decisión del propietario, bloque 3, 2026-12-08 | Descartado el fallo bloqueante cuando no puede medirse el impacto; ante incertidumbre se marcan los ciclos potencialmente afectados y se advierte (`CIC-011`). |
+| `SPEC38 AC-18` | `§9` (`§3.1`, `§3.3`) | `CUBIERTO` | `CIC-008`, `CIC-010` | Modificación financiera que afecta a varios ciclos advierte de forma simple y marca todos los ciclos afectados. |
+| `SPEC38 AC-19` | `§9` (`§3.2`) | `CUBIERTO` | `CIC-010` | Modificaciones sin efecto financiero no alteran el estado de validación. |
+| `SPEC38 AC-20` | `§9` (`§3.2`) | `CUBIERTO` | `CIC-005`, `CIC-010` | Modificación financiera sobre ciclo `Validado` lo marca como `Pendiente de revisión`. |
+| `SPEC38 AC-21` | `§9` (`§2.2`, `§3.2`) | `CUBIERTO` | `CIC-005` | Deshacer una modificación no elimina automáticamente la marca `Pendiente de revisión` (comparación de referencias históricas `NO VIGENTE`, bloque 3). |
+| `SPEC38 AC-22` | `§9` (`§2.2`, `§2.4`) | `CUBIERTO` | `CIC-005`, `CIC-006`, `CIC-009` | Confirmación expresa del revisor recupera `Validado`, registra acto en historial y solicita motivo al revalidar. |
+| `SPEC38 AC-23` | `§9` (`§2.4`) | `CUBIERTO` | `CIC-001`, `CIC-005` | Cada ciclo se valida de forma independiente sin alterar el estado de otros ciclos. |
+| `SPEC38 AC-24` | `§9` (`§3.2`) | `CUBIERTO` | `CIC-010` | Modificación financiera en ciclo `Pendiente de revisión` mantiene la marca (auditoría por rectificación `NO VIGENTE`, bloque 2). |
 | `SPEC38 AC-25` | `§9` (`§2.4`) | `CUBIERTO` | `CIC-006` | Inmutabilidad del historial de validaciones y revalidaciones; la mecánica SQL de triggers es técnica. |
 | `SPEC38 AC-26` | `§9` (`§5`) | `CUBIERTO` | `CIC-003`, `CIC-004` | Condiciones de ciclo finalizado/ventana/coherencia/plan en `CIC-003`; ausencia no esencial advertida sin motivo en `CIC-004`. |
 | `SPEC38 AC-27` | `§9` (`§5`) | `CUBIERTO` | `CIC-002`, `CIC-004` | Revisión previa de solo lectura en `CIC-002` y advertencia de ausencia no esencial en `CIC-004`. |
-| `SPEC38 AC-28` | `§9` (`§6.2`, `G11`) | `CUBIERTO` | `INF-011`, `INF-012`, `INF-013` | Cobertura parcial visible en periodos, nunca completa ni suma de saldos. |
-| `SPEC38 AC-29` | `§9` (`§6.2`, `G11`) | `CUBIERTO` | `INF-011` | Distinción explícita entre ausencia de ciclos, falta de datos verificados y cero real acreditado. |
-| `SPEC38 AC-30` | `§9` (`§6.1`, `§6.2`) | `CUBIERTO` | `INF-012`, `INF-013`, `INF-014` | Consistencia en ámbito financiado: flujos reconcilian y saldos no son aditivos (corte explícito). |
-| `SPEC38 AC-31` | `§9` (`§6.1`, `§6.3`) | `CUBIERTO` | `INF-014` | Distinción entre año natural económico y año financiado por ciclos íntegros, sin igualdad cruzada ni tercer informe. |
-| `SPEC38 AC-32` | `§9` (`§6.2`) | `CUBIERTO` | `INF-012`, `INF-014` | Suma de trimestres reconcilia con el anual dentro del mismo ámbito; no se comparan ámbitos distintos como iguales. |
-| `SPEC38 AC-33` | `§9` (`§6.2`) | `CUBIERTO` | `INF-011` | Periodo financiado sin ciclos se declara vacío explícito, nunca cero inventado. |
-| `SPEC38 AC-34` | `§9` (`§6.3`) | `CUBIERTO` | `INF-006`, `INF-014` | Consistencia de ambos ámbitos anuales y propagación por cambios reales en fixture con devolución tardía. |
+| `SPEC38 AC-28` | `§9` (`§6.2`, `G11`) | `CUBIERTO` | `INF-008`, `INF-009`, `INF-010` | Cobertura parcial visible en periodos, nunca completa ni suma de saldos. |
+| `SPEC38 AC-29` | `§9` (`§6.2`, `G11`) | `CUBIERTO` | `INF-008` | Distinción explícita entre ausencia de ciclos, falta de datos verificados y cero real acreditado. |
+| `SPEC38 AC-30` | `§9` (`§6.1`, `§6.2`) | `CUBIERTO` | `INF-009`, `INF-010`, `INF-011` | Consistencia en ámbito financiado: flujos reconcilian y saldos no son aditivos (corte explícito). |
+| `SPEC38 AC-31` | `§9` (`§6.1`, `§6.3`) | `CUBIERTO` | `INF-011` | Distinción entre año natural económico y año financiado por ciclos íntegros, sin igualdad cruzada ni tercer informe. |
+| `SPEC38 AC-32` | `§9` (`§6.2`) | `CUBIERTO` | `INF-009`, `INF-011` | Suma de trimestres reconcilia con el anual dentro del mismo ámbito; no se comparan ámbitos distintos como iguales. |
+| `SPEC38 AC-33` | `§9` (`§6.2`) | `CUBIERTO` | `INF-008` | Periodo financiado sin ciclos se declara vacío explícito, nunca cero inventado. |
+| `SPEC38 AC-34` | `§9` (`§6.3`) | `CUBIERTO` | `CIC-010`, `INF-011` | Consistencia de ambos ámbitos anuales y marcado de ciclos afectados en fixture con devolución tardía. |
 | `SPEC38 AC-35` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de creación de siguiente inicio sin alterar `mes_financiado` de ciclos previos. |
 | `SPEC38 AC-36` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de corrección de inicio de ciclo entre vecinos y reasignación derivada. |
 | `SPEC38 AC-37` | `§9` (`§3.4`, `§4.1`) | `CUBIERTO` | `CIC-007`, `CIC-008` | Modificación ordinaria de inicio de ciclo respetando integridad y advertencia simple (sin motivo en modificaciones: `CIC-009`). |
 | `SPEC38 AC-38` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-007` | Rechazo de operaciones que vulneren la integridad del maestro de ciclos; la definición de ventanas/mes financiado pertenece a `CIC`. |
-| `SPEC38 AC-39` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-007`, `CIC-008`, `INF-006` | Modificación estructural ordinaria con advertencia simple y propagación real (sin motivo en modificaciones: `CIC-009`). |
+| `SPEC38 AC-39` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-007`, `CIC-008`, `CIC-010` | Modificación estructural ordinaria con advertencia simple y marcado de ciclos afectados (sin motivo en modificaciones: `CIC-009`). |
 | `SPEC38 AC-40` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Inmutabilidad de IDs/fechas/importes de hechos al reasignar pertenencia derivada por cambio de `Inicio`. |
-| `SPEC38 AC-41` | `§9` (`§4.2`, `§8`) | `CUBIERTO` | `INF-009` | Preservación del neto de apertura de Anticipos y su evidencia como dato propio del dominio. |
+| `SPEC38 AC-41` | `§9` (`§4.2`, `§8`) | `CUBIERTO` | `INF-006` | Preservación del neto de apertura de Anticipos y su evidencia como dato propio del dominio. |
 | `SPEC38 AC-42` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reanclaje automático Clase A y autorizaciones transaccionales de Anticipos. |
 | `SPEC38 AC-43` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reacreditación Clase B de Anticipos con evidencia al cambiar `Inicio`. |
 | `SPEC38 AC-44` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Coherencia de corte y guardas de consumidores de Anticipos tras reanclaje/reacreditación. |
 | `SPEC38 AC-45` | `§9` (`§7.2`) | `CUBIERTO` | `CIC-005` | Principio de que ciclos heredados quedan `Pendiente de revisión` sin validación inventada; la migración única es `DIFERIDO` (`TRA`). |
 | `SPEC38 AC-46` | `§9` (`§7.2`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Tratamiento transitorio de fotos legibles/ilegibles/ausentes durante la migración V1→V2. |
 | `SPEC38 AC-47` | `§9` (`§7.3`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Preservación de metadatos de `reapertura_activa` y `cierre_vinculos` en migración V1→V2. |
-| `SPEC38 AC-48` | `§9` (`§7.3`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Migración de metadatos de periodos históricos sin crear estado validado de periodo (`INF-010`). |
+| `SPEC38 AC-48` | `§9` (`§7.3`) | `DIFERIDO` | `TRA` (Traspaso / migración V1) | Migración de metadatos de periodos históricos sin crear estado validado de periodo (`INF-007`). |
 | `SPEC38 AC-49` | `§9` (`§7.4`) | `FUERA DE INF` | `ADM / Infra` | Matriz de compatibilidad código↔esquema (`R32`/`C31`) y arranque seguro. |
 | `SPEC38 AC-50` | `§9` (`§7.5`) | `FUERA DE INF` | `ADM / Infra` | Ensayo técnico round-trip de export/restore de tablas de validación. |
 | `SPEC38 AC-51` | `§9` (`§7.5`) | `FUERA DE INF` | `ADM / Infra` | Restauración de backup pre-v32 con reconciliación de export posterior. |
@@ -91,8 +91,8 @@
 | Criterio | Sección | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
 | `SPEC27 AC-01` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-001`, `INF-005` | Validar no crea ni congela fotografía persistida. |
-| `SPEC27 AC-03` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-007`, `CIC-008`, `INF-006` | Retirado `HISTORY_LOCKED`; sustituido por modificación ordinaria con advertencia simple y `Pendiente`. |
-| `SPEC27 AC-04` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-007`, `INF-006` | Retirado bloqueo al mover fechas en ventana validada; mismo criterio que `AC-03`. |
+| `SPEC27 AC-03` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-007`, `CIC-008`, `CIC-010` | Retirado `HISTORY_LOCKED`; sustituido por modificación ordinaria con advertencia simple y `Pendiente de revisión`. |
+| `SPEC27 AC-04` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-007`, `CIC-010` | Retirado bloqueo al mover fechas en ventana validada; mismo criterio que `AC-03`. |
 | `SPEC27 AC-08` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-004` | Ausencia de información no esencial permite validar con advertencia visible y sin motivo obligatorio. |
 | `SPEC27 AC-09` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); respaldos descartados como requisito de catálogo | Backup sin evidencia pasa a control operativo fuera del catálogo funcional. |
 | `SPEC27 AC-13` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-007` | Retirada la reapertura; la modificación es ordinaria. |
@@ -111,7 +111,7 @@
 | `SPEC28 E4.10-AC05` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Rollback en transacción de reapertura; mecanismo retirado. |
 | `SPEC28 E4.10-AC06` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Estado `Reabierto(vN)` y motivos separados; mecanismo retirado (`CIC-005`, `CIC-009`). |
 | `SPEC28 E4.10-AC07` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Inmutabilidad de v1 durante reapertura; sustituido por historial de validaciones (`CIC-006`). |
-| `SPEC28 E4.10-AC08` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Reclasificación T2 en ventana de reapertura; sustituido por `CIC-007`, `INF-006` (sin motivo en modificaciones: `CIC-009`). |
+| `SPEC28 E4.10-AC08` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Reclasificación T2 en ventana de reapertura; sustituido por `CIC-007`, `CIC-010` (sin motivo en modificaciones: `CIC-009`). |
 | `SPEC28 E4.10-AC09` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Escritura T1 en ventana de reapertura; retirado junto con `HISTORY_LOCKED`. |
 | `SPEC28 E4.10-AC10` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Creación de versión `vN+1` al re-cerrar; mecanismo de versiones de foto retirado. |
 | `SPEC28 E4.10-AC11` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Idempotencia de reapertura/re-cierre; mecanismo retirado. |
@@ -127,7 +127,7 @@
 | `SPEC28 E4.10-AC21` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Cancelación de reapertura; mecanismo retirado. |
 | `SPEC28 E4.10-AC22` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Prohibición de reabrir ciclo antiguo/backup; mecanismo retirado. |
 | `SPEC28 E4.10-AC23` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Reapertura secuencial `v3+`; mecanismo retirado. |
-| `SPEC28 E4.10-AC24` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Rechazo `SIN_CAMBIOS` al re-cerrar; sustituido por permanencia en `Pendiente` (`INF-008`). |
+| `SPEC28 E4.10-AC24` | `Acceptance checks` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Rechazo `SIN_CAMBIOS` al re-cerrar; sustituido por permanencia en `Pendiente de revisión` (`CIC-005`). |
 
 ---
 
@@ -138,5 +138,5 @@
 | `SPEC29 E4.11-AC01` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `INF-005` | Foto persistida frente a cálculo vivo; sustituido por recálculo vivo único. |
 | `SPEC29 E4.11-AC02` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `CIC-006` | Metadatos inmutables de foto; inmutabilidad pasa al historial de validaciones. |
 | `SPEC29 E4.11-AC03` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`) | Selección explícita de versión `v1`/`v2` de foto; sin versiones de foto. |
-| `SPEC29 E4.11-AC04` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `INF-010`..`INF-013` | Agregado persistido por fotos de ciclo; sustituido por consulta viva de periodos. |
-| `SPEC29 E4.11-AC05` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `INF-010` | Mezcla de versiones y ciclos reabiertos en periodo; sin versiones ni reapertura ni validación propia. |
+| `SPEC29 E4.11-AC04` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `INF-007`..`INF-010` | Agregado persistido por fotos de ciclo; sustituido por consulta viva de periodos. |
+| `SPEC29 E4.11-AC05` | `Criterios de aceptación` | `SUSTITUIDO` | `#547#issuecomment-7037207679` (`SPEC38 §8`); reemplazo en `INF-007` | Mezcla de versiones y ciclos reabiertos en periodo; sin versiones ni reapertura ni validación propia. |

@@ -25,12 +25,12 @@ La ausencia de información no esencial no impide validar el ciclo, pero debe ad
 - [ ] Revisado y aprobado por el propietario
 
 ## CIC-005 — Estados de validación de un ciclo y fallo ante error
-Cada ciclo presenta un estado de validación (`Sin validar`, `Validado` o `Pendiente de revisión`) independiente de su estado `Abierto` o `Cerrado`. Si el estado de validación no puede determinarse de forma íntegra, se informa del error y nunca se presenta un estado inventado ni se asume el ciclo como validado.
+Cada ciclo presenta un estado de validación (`Sin validar`, `Validado` o `Pendiente de revisión`) independiente de su estado `Abierto` o `Cerrado`. La revalidación voluntaria de un ciclo en estado `Validado` está permitida. El estado `Validado` se recupera únicamente mediante confirmación expresa del revisor autorizado; deshacer una modificación no elimina automáticamente la marca `Pendiente de revisión`. Si el estado de validación no puede determinarse de forma íntegra, se informa del error y nunca se presenta un estado inventado ni se asume el ciclo como validado.
 
 - [ ] Revisado y aprobado por el propietario
 
 ## CIC-006 — Historial de validaciones y revalidaciones
-Se conserva únicamente el historial inmutable de los actos de validación y revalidación de cada ciclo, registrando ciclo, revisión, revisor autorizado, instante, referencia de integridad y, cuando proceda, el motivo de revalidación. Las modificaciones sobre hechos, clasificación, planificación o parámetros no generan evento propio en este historial.
+Se conserva únicamente el historial inmutable de los actos de validación y revalidación de cada ciclo, registrando ciclo, revisión, revisor autorizado, instante y, cuando proceda, el motivo de revalidación. Las modificaciones sobre hechos, clasificación, planificación o parámetros no generan evento propio en este historial.
 
 - [ ] Revisado y aprobado por el propietario
 
@@ -46,5 +46,15 @@ Antes de confirmar una modificación que afecte a un ciclo validado se muestra u
 
 ## CIC-009 — Motivo obligatorio únicamente al revalidar
 El motivo humano se solicita únicamente al revalidar un ciclo y se conserva en el historial de validaciones; no se solicita motivo durante las modificaciones.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-010 — Marca pendiente de revisión por modificaciones financieras
+Una modificación de información financiera marca como `Pendiente de revisión` todos los ciclos validados afectados, directa o indirectamente. Las modificaciones sin efecto financiero no alteran el estado de validación del ciclo. No se comparan los resultados financieros completos antes y después de cada operación.
+
+- [ ] Revisado y aprobado por el propietario
+
+## CIC-011 — Estado pendiente no bloqueante y comportamiento ante incertidumbre
+El estado `Pendiente de revisión` es informativo y no bloquea operaciones ni consultas. Ante incertidumbre sobre el impacto de una modificación, se marcan como `Pendiente de revisión` los ciclos potencialmente afectados y se advierte al usuario, respetando siempre las reglas de integridad.
 
 - [ ] Revisado y aprobado por el propietario
