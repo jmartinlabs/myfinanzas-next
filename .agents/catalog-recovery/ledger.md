@@ -4,6 +4,14 @@
 > **Qué se leyó y qué no:** Se inspeccionaron únicamente la estructura de directorios, títulos, cabeceras y líneas de estado de los 261 ficheros markdown de `specs/`, los 2 ficheros de `docs/`, los listados de `apps/` y `tests/`, los 92 issues y [`requirements/README.md`](../../requirements/README.md), [`requirements/nomina.md`](../../requirements/nomina.md) e [`requirements/informes.md`](../../requirements/informes.md). **No** se leyeron las ~80 000 líneas completas de especificaciones ni el Excel de referencia.
 > **Privacidad:** Repositorio público. Este ledger no reproduce datos personales, identificadores privados ni cifras financieras reales.
 
+## Reglas de recuperación aprobadas
+
+Decisión del propietario registrada en `myfinanzas-next#4#issuecomment-7531402670`:
+
+- **Precedencia:** 1) decisiones aprobadas para Next; 2) últimas decisiones y enmiendas funcionales aprobadas de V1; 3) SPECs funcionales aprobadas de V1; 4) código y pruebas como evidencia del comportamiento implementado. La autoridad depende de aprobación y vigencia, no del soporte (`SPEC` o `Issue`). Ante contradicción material o duda financiera, se consulta al propietario.
+- **Excel:** no es necesario en esta fase y su ausencia **no bloquea `#4`**; el traspaso de datos y la validación de equivalencia se abordan cuando corresponda; cualquier fórmula o contradicción que requiera contraste se consulta.
+- **Áreas y destino:** se recuperan todas las épicas `01–39`, incluidas pendientes y experimentales; el destino (`conservar`, `modificar`, `retirar`, `aplazar`) se decide área por área durante su ola de recuperación; no se presupone que lo implementado en V1 se traslade a Next.
+
 ## 1. Inventario por área de catálogo
 
 | Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo |
@@ -523,12 +531,13 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ## 6. Entradas pendientes
 
-1. **Excel de referencia sin designar y protocolo A/B (`TRA`, F4.3):** Bloquea la verificación de equivalencia (`TRA`, P6/P7) y requiere decidir validación en copia privada o copia saneada e identificar la referencia vigente (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#426`).
+> Nota: El destino de las fuentes (`pendiente de decisión` en el ledger) se resuelve área por área durante cada ola de recuperación conforme a `myfinanzas-next#4#issuecomment-7531402670`.
+
+1. **Excel de referencia y protocolo A/B (`TRA`, F4.3 — dependencia diferida, no bloquea `#4`):** Su ausencia no bloquea la recuperación del catálogo; queda diferido al traspaso de datos y a la validación de equivalencia (`TRA`, P6/P7), donde se decidirá copia privada o saneada y la referencia vigente (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#426`).
 2. **Conservación de matriz de equivalencia y plantilla de caso dorado (F4.3):** Pendiente conservar de forma duradera la matriz y la plantilla definidas en F4.3 (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#627#issuecomment-7526053253`).
-3. **Precedencia formal entre fuentes de V1:** Pendiente fijar regla explícita cuando diverjan `functional-reference-v5.11.md`, `specs/NN-*.md`, `specs/investigations/*`, código en `bbdbe2ef` y comentarios de `#627`.
-4. **Márgenes DT8 (`D8-M`, `INF`):** Decidir si `margenMedio` y `margenRealPuntual` se mantienen sin fórmula o si se define una (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#425`, `#627#issuecomment-7526119966`).
-5. **Propiedad del GRE anual (`INF` / `PLA`):** Decidir si corresponde a Planificación/Plan anual o a Informes, con una única fuente de cálculo (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#610`, `#627#issuecomment-7526119966`).
-6. **Confirmación de `N-A`/`Z-A` (`INF`):** Confirmar `No aplica` frente a `No disponible` y el tratamiento `coste esencial = 0 → mesesCubiertos = No disponible` (`myfinanzas-next#4`, `#627#issuecomment-7526119966`).
-7. **Presentación de informes y protagonismo visual en Inicio (`INF`):** Diferidos al diseño de informes; no son requisitos actuales (`myfinanzas-next#4`, `#627#issuecomment-7525992375` y `#627#issuecomment-7527906264`).
-8. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
-9. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
+3. **Márgenes DT8 (`D8-M`, `INF`):** Decidir si `margenMedio` y `margenRealPuntual` se mantienen sin fórmula o si se define una (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#425`, `#627#issuecomment-7526119966`).
+4. **Propiedad del GRE anual (`INF` / `PLA`):** Decidir si corresponde a Planificación/Plan anual o a Informes, con una única fuente de cálculo (`myfinanzas-next#4`, `jmartinlabs/myfinanzas-app#610`, `#627#issuecomment-7526119966`).
+5. **Confirmación de `N-A`/`Z-A` (`INF`):** Confirmar `No aplica` frente a `No disponible` y el tratamiento `coste esencial = 0 → mesesCubiertos = No disponible` (`myfinanzas-next#4`, `#627#issuecomment-7526119966`).
+6. **Presentación de informes y protagonismo visual en Inicio (`INF`):** Diferidos al diseño de informes; no son requisitos actuales (`myfinanzas-next#4`, `#627#issuecomment-7525992375` y `#627#issuecomment-7527906264`).
+7. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
+8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
