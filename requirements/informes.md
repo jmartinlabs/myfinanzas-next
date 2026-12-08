@@ -12,7 +12,7 @@ El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo
 - [x] Revisado y aprobado por el propietario
 
 ## INF-002 — Cobertura simplificada por periodo y seguimiento
-Los indicadores habituales de seguimiento financiero se calculan desde el inicio del periodo consultado o desde la fecha de inicio del seguimiento (`INF-001`), si esta es posterior. Por ejemplo, si el seguimiento comienza en agosto, el gasto anual del primer ejercicio se calcula desde agosto: es un resultado válido dentro de su periodo de seguimiento, no un resultado parcial por falta de datos de enero a julio. La condición `Parcial` o `No disponible` solo se aplica cuando un indicador necesita expresamente información que no está disponible para su intervalo de cálculo. El histórico anterior complementa únicamente los indicadores que lo necesitan, como el seguimiento fiscal anual de Nómina o determinadas partidas de planificación. Los datos históricos y los Movimientos no se suman dos veces: cada hecho financiero se cuenta una sola vez en el cálculo. No se exige reconstruir el pasado ni introducir mecanismos innecesariamente complejos de cobertura histórica. Cuando un indicador cruce el inicio y necesite histórico no disponible para el tramo anterior, se muestra `Parcial` o `No disponible` con subtotal cuando proceda, nunca cero.
+Los indicadores habituales de seguimiento financiero se calculan desde el inicio del periodo consultado o desde la fecha de inicio del seguimiento (`INF-001`), si esta es posterior. Por ejemplo, si el seguimiento comienza en agosto, el gasto anual del primer ejercicio se calcula desde agosto: es un resultado válido dentro de su periodo de seguimiento, no un resultado parcial por falta de datos de enero a julio. La condición `Parcial` o `No disponible` solo se aplica cuando un indicador necesita expresamente información que no está disponible para su intervalo de cálculo. El histórico anterior complementa únicamente los indicadores que lo necesitan, como el seguimiento fiscal anual de Nómina o determinadas partidas de planificación. Los datos históricos y los Movimientos no se suman dos veces: cada hecho financiero se cuenta una sola vez en el cálculo. No se exige reconstruir el pasado ni introducir mecanismos innecesariamente complejos de cobertura histórica. Cuando un indicador cruce el inicio y necesite histórico no disponible para el tramo anterior, se muestra `Parcial` o `No disponible` con subtotal cuando proceda, nunca cero. En cualquier informe de periodo se distinguen de forma explícita la ausencia de ciclos en el periodo, la existencia de ciclos con falta de información verificada (declarando cobertura parcial, nunca completa) y un cero real acreditado, sin añadir mecanismos complejos de cobertura ni presentar ninguna ausencia como cero.
 
 - **Por qué:** Simplifica el seguimiento desde el inicio controlado sin exigir reconstrucción histórica global ni confundir la ausencia de datos con un valor de cero.
 
@@ -28,8 +28,41 @@ Inicio debe distinguir `GRE registrado` y `flujo bancario` y no tratarlos ni eti
 
 - [x] Revisado y aprobado por el propietario
 
+## INF-005 — Cálculo en vivo de los informes de ciclo
+Los informes de ciclo se calculan en vivo a partir de los hechos vigentes y sus relaciones actuales, sin utilizar fotografías persistidas ni crear un libro auxiliar o archivo paralelo de resultados históricos.
+
+- **Por qué:** Evita mantener instantáneas financieras congeladas que queden obsoletas o contradigan los hechos vigentes tras una rectificación.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-006 — Consulta viva de periodos sin instantáneas agregadas ni validación propia
+Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, sin generar ni persistir instantáneas agregadas de periodo y sin estado de validación propio.
+
+- **Por qué:** Sustituye las fotografías agregadas de periodo por consultas vivas coherentes con el recálculo permanente.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-007 — Aditividad de flujos dentro del mismo ámbito en periodos
+Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-008 — No aditividad de saldos ni posiciones entre ciclos en periodos
+Los informes de periodo nunca suman saldos o posiciones entre ciclos; muestran el valor en la fecha de corte correspondiente.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-009 — Año financiado para seguimiento financiero y año natural excepcional
+Para los informes de seguimiento financiero se utiliza exclusivamente el año financiado, agrupando los ciclos íntegros según su mes financiado. El año natural se mantiene únicamente para los cálculos que lo requieren por su propia naturaleza, como el seguimiento fiscal de Nómina.
+
+- [x] Revisado y aprobado por el propietario
+
 ---
 
 ## Procedencia de la semilla (temporal)
 
-Esta primera semilla se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible` y la prohibición de presentar un tramo sin histórico como cero.** Las referencias detalladas viven en #3 y en `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
+Esta primera semilla (`INF-001`..`INF-004`) se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible`, la distinción entre ausencia de ciclos, falta de información y cero real, y la prohibición de presentar un tramo sin histórico como cero.**
+
+La ampliación `INF-005`..`INF-009` (pendiente de revisión inicial) recupera la decisión aprobada **F1** en `jmartinlabs/myfinanzas-app#627`, junto con las reglas funcionales de `#547`, `#548` y las épicas V1 `27`, `28`, `29` y `38` bajo la precedencia aprobada en `jmartinlabs/myfinanzas-next#4` y las decisiones del propietario de los bloques 1, 2, 3 y 4: las reglas de validación, modificación y marca pendiente de ciclo se trasladan a `CIC-001`..`CIC-011`, y la preservación de hechos históricos propios se difiere a `ANT` e `INV`.
+
+Las referencias detalladas viven en #3, #4 y `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.
