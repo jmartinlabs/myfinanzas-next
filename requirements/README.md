@@ -10,7 +10,7 @@ Este catálogo es la **única fuente de verdad permanente** sobre qué necesita 
 
 ## Regla permanente propuesta
 
-> Ningún cambio de comportamiento visible ni ninguna regla financiera podrá implementarse sin que el requisito correspondiente esté vigente y aprobado en `main` dentro de este catálogo.
+> Ninguna funcionalidad nueva ni modificación del comportamiento funcional existente, incluidas las reglas financieras, podrá implementarse sin que el requisito correspondiente esté vigente y aprobado en `main` dentro de este catálogo.
 
 - Corregir un defecto que incumple un requisito existente o refactorizar sin alterar el comportamiento no exige crear un requisito nuevo; el cambio debe seguir respetando los requisitos aplicables.
 - Si el catálogo calla o resulta ambiguo ante una necesidad de negocio o regla financiera, se decide y registra en el catálogo **antes** de implementar.
@@ -68,8 +68,9 @@ Cada requisito expresa una única regla aprobable y comprobable, redactada en le
 Descripción clara, aprobable y comprobable de la necesidad o regla financiera.
 
 - **Por qué:** *(opcional; solo en decisiones materiales para explicar su razón de negocio).*
-- **Procedencia (temporal):** *(opcional; referencia temporal de transición a decisiones o fuentes de origen, a retirar al concluir la transición).*
 ```
+
+La procedencia de la semilla se registra temporalmente en la PR o en una sección final del área, no dentro de cada requisito.
 
 ## Mecanismo ligero de cambios y aprobación
 
