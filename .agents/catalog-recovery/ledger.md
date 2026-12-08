@@ -510,9 +510,9 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
   - `24` (`24-e46-*`): Resumen de inicio completo (4 ficheros).
   - `25` (`25-e47-*`): Resumen anual y flujo completo trazable (2 ficheros).
   - `26` (`26-e48-*`): Precierre y controles de consistencia (3 ficheros).
-  - `27` (`27-e49-*`): Cierre financiero y primera fotografía (3 ficheros — **afectada por `#627` F1**, revisar solo reglas de validación).
-  - `28` (`28-e410-*`): Reapertura del último cierre (3 ficheros — **afectada por `#627` F1**).
-  - `29` (`29-e411-*`): Fotografías consultables (2 ficheros — **afectada por `#627` F1 / `#548`**).
+  - `27` (`27-e49-*`): Cierre financiero y primera fotografía (3 ficheros — **afectada por `#627` F1 y `#547`/`#548`**; se retira la fotografía persistida y se recuperan validación, consistencia y controles).
+  - `28` (`28-e410-*`): Reapertura del último cierre (3 ficheros — **afectada por `#627` F1 y `#547`/`#548`**; se retiran reapertura y fotografía y se recuperan reglas de rectificación, consistencia y controles).
+  - `29` (`29-e411-*`): Fotografías consultables (2 ficheros — **afectada por `#627` F1 y `#547`/`#548`**; se retira la fotografía persistida y se recuperan reglas de consulta/validación y consistencia de periodos).
   - `30` (`30-e412-*`): Ensayo integral de recuperación y equivalencia (2 ficheros; cruce con `TRA`).
   - `38` (`38-e49b-*`): Cierre de validación operativa con recálculo vivo (3 ficheros — **alineada con `#627` F1**).
 - **Otras fuentes `INF`:**
