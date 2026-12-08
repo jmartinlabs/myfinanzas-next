@@ -35,7 +35,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 
 - **Propuesta a revisar:** tanto la lista de áreas como el mapa de prefijos están sujetos a revisión del propietario.
 - **Estabilidad de IDs:** si un requisito se mueve de área, **conserva su ID y prefijo original**; no se renumera por reorganizar secciones ni se reutilizan IDs retirados.
-- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. En esta semilla inicial solo existe [`nomina.md`](nomina.md).
+- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. En esta semilla inicial existen [`nomina.md`](nomina.md) e [`informes.md`](informes.md).
 
 | Prefijo | Área funcional | Documento | Estado inicial |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `COM` | Comida | `comida.md` | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
-| `INF` | Informes | `informes.md` | Pendiente de contenido |
+| `INF` | Informes | [`informes.md`](informes.md) | Sembrado (F4.1, F4.2.1, F4.2.2) |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | Pendiente de contenido |
 | `GAR` | Garantías | `garantias.md` | Pendiente de contenido |
