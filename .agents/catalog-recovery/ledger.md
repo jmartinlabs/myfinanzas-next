@@ -542,6 +542,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 7. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
 8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
 
+> **Condición de retirada:** este ledger y las matrices de recuperación no se retiran al cerrar `#4` hasta que cada regla diferida de las secciones 7, 8 y 9 tenga un requisito de destino vigente en `main`. Una fila diferida sin destino es un hueco, no una cobertura.
 
 ## 7. Reglas funcionales diferidas a otras áreas (desde la matriz INF-F1)
 
