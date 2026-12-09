@@ -26,9 +26,9 @@
 | `SPEC02 AC-06` | `Acceptance checks` | `CUBIERTO` | `CLA-004`, `CLA-005`, `CLA-006`, `CLA-007` | Cada nivel contiene solo sus atributos propios vigentes; planificación en `PLA`. |
 | `SPEC02 AC-07` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-004`) | Eliminado el atributo `Grupo` de `Categoría` sin sucesor. |
 | `SPEC02 AC-08 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
-| `SPEC02 AC-08 (reglas económicas y de agregación)` | `Acceptance checks` | `DIFERIDO` | `MOV`, `INF` | Las reglas económicas y de agregación se definen en Movimientos e Informes. |
+| `SPEC02 AC-08 (reglas económicas y de agregación)` | `Acceptance checks` | `CUBIERTO` | `MOV-005`..`MOV-011`, `INF-005`..`INF-009` | Reglas económicas cubiertas en `MOV` y cálculo vivo en `INF`. |
 | `SPEC02 AC-09 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
-| `SPEC02 AC-09 (reglas económicas y de agregación)` | `Acceptance checks` | `DIFERIDO` | `MOV`, `INF` | Las reglas económicas, de agregación y sus validaciones se definen en Movimientos e Informes. |
+| `SPEC02 AC-09 (reglas económicas y de agregación)` | `Acceptance checks` | `CUBIERTO` | `MOV-005`..`MOV-011`, `MOV-015`, `INF-005`..`INF-009` | Reglas económicas, validaciones y agregación cubiertas en `MOV` e `INF`. |
 | `SPEC02 AC-10 (advertencia de duplicados)` | `Acceptance checks` | `CUBIERTO` | `CLA-005`, `CLA-013` | Duplicados de nombre de `Subcategoría` advierten en todo el catálogo sin bloquear. |
 | `SPEC02 AC-10 (bloqueo y comparador técnico)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-005`) | Eliminados el bloqueo por duplicado y cualquier prescripción de implementación o comparador técnico. |
 | `SPEC02 AC-11` | `Acceptance checks` | `CUBIERTO` | `CLA-010` | Bloqueo de desactivación con descendientes activos identificados; sin desactivación en cascada. |
@@ -99,14 +99,14 @@
 
 | Clasificación | Filas |
 | --- | ---: |
-| `CUBIERTO` | 23 |
+| `CUBIERTO` | 25 |
 | `SUSTITUIDO` | 3 |
 | `NO VIGENTE` | 14 |
-| `DIFERIDO` | 12 |
+| `DIFERIDO` | 10 |
 | `FUERA DE CLA` | 9 |
 | `HUECO` | 0 |
 | **Total** | **61** |
 
-- **Criterios diferidos a otras áreas (`12` filas):** `MOV`/`INF` (`SPEC02 AC-08`, `AC-09`), `MOV` (`SPEC02 AC-22`, `AC-24`, `R1` Referencias), `MOV`/`INF`/`PLA` (evidencias `E1.2` agregación y exigencia de Referencia), `INF`/`CMP`/`PLA` (`SPEC02 AC-26`), `DEU` (`SPEC02 AC-21` Deuda, `R1` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
+- **Criterios diferidos a otras áreas (`10` filas):** `MOV` (`SPEC02 AC-22`, `AC-24`, `R1` Referencias — Ola 6b), `MOV`/`INF`/`PLA` (evidencias `E1.2` agregación y exigencia de Referencia), `INF`/`CMP`/`PLA` (`SPEC02 AC-26`), `DEU` (`SPEC02 AC-21` Deuda, `R1` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
 - **Pendientes de decisión:** `0`.
 - **Huecos:** `0`.

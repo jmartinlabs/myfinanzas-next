@@ -50,12 +50,12 @@
 | `SPEC38 AC-32` | `§9` (`§6.2`) | `CUBIERTO` | `INF-007`, `INF-009` | Suma de trimestres reconcilia con el anual financiado sin doble cómputo. |
 | `SPEC38 AC-33` | `§9` (`§6.2`) | `CUBIERTO` | `INF-002` | Periodo financiado sin ciclos se declara vacío explícito, nunca cero inventado. |
 | `SPEC38 AC-34` | `§9` (`§6.3`) | `NO VIGENTE` | Decisión del propietario, bloque 4, 2026-12-08 | Eliminada la comparación obligatoria entre dos ámbitos anuales; el marcado de ciclos afectados por devolución tardía queda en `CIC-010`. |
-| `SPEC38 AC-35` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de creación de siguiente inicio sin alterar `mes_financiado` de ciclos previos. |
-| `SPEC38 AC-36` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Regla de corrección de inicio de ciclo entre vecinos y reasignación derivada. |
+| `SPEC38 AC-35` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-013`, `CIC-014` | Regla de creación de siguiente inicio sin alterar `mes_financiado` de ciclos previos. |
+| `SPEC38 AC-36` | `§9` (`§4.1`) | `NO VIGENTE` | Decisión del propietario, ola 3 (`CIC-017`) | No se permite reasignación automática al mover inicios ni insertar ciclos intermedios (`CIC-017`). |
 | `SPEC38 AC-37` | `§9` (`§3.4`, `§4.1`) | `CUBIERTO` | `CIC-007`, `CIC-008` | Modificación ordinaria de inicio de ciclo respetando integridad y advertencia simple (sin motivo en modificaciones: `CIC-009`). |
 | `SPEC38 AC-38` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-007` | Rechazo de operaciones que vulneren la integridad del maestro de ciclos; la definición de ventanas/mes financiado pertenece a `CIC`. |
 | `SPEC38 AC-39` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-007`, `CIC-008`, `CIC-010` | Modificación estructural ordinaria con advertencia simple y marcado de ciclos afectados (sin motivo en modificaciones: `CIC-009`). |
-| `SPEC38 AC-40` | `§9` (`§4.1`) | `DIFERIDO` | `CIC` (Ciclos) | Inmutabilidad de IDs/fechas/importes de hechos al reasignar pertenencia derivada por cambio de `Inicio`. |
+| `SPEC38 AC-40` | `§9` (`§4.1`) | `CUBIERTO` | `CIC-017`, `CIC-018` | Inmutabilidad de IDs/fechas/importes de hechos y coherencia del maestro de ciclos. |
 | `SPEC38 AC-41` | `§9` (`§4.2`, `§8`) | `DIFERIDO` | `ANT` / `INV` | Preservación de hechos históricos propios (neto de anticipos al inicio del ciclo en `ANT`; posiciones de inversión en `INV`), decisión del propietario, bloque 4, 2026-12-08. |
 | `SPEC38 AC-42` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reanclaje automático Clase A y autorizaciones transaccionales de Anticipos. |
 | `SPEC38 AC-43` | `§9` (`§4.2`, `§4.3`) | `DIFERIDO` | `ANT` (Anticipos) | Reacreditación Clase B de Anticipos con evidencia al cambiar `Inicio`. |

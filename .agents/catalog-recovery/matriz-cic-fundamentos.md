@@ -28,7 +28,7 @@
 | `SPEC03 AC-08` | `Acceptance checks` | `CUBIERTO` | `CIC-021` | Máxima fecha civil entre hechos reales conservada como fecha de última actividad independiente (no sustituye a la fecha del sistema). |
 | `SPEC03 AC-09` | `Acceptance checks` | `FUERA DE CIC` | `Estado transitorio E1.3 / Infra` | Identificación de fuentes pendientes en la entrega inicial E1.3 (histórico). |
 | `SPEC03 AC-10` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, ola 3, 2026-12-09 | La referencia temporal pasa a ser la fecha actual del sistema (`CIC-021`); una fuente caída ya no condiciona la referencia temporal. |
-| `SPEC03 AC-11` | `Acceptance checks` | `DIFERIDO` | `MOV`, `COM`, `INV` | Integración de proveedores reales de Movimientos, Revisión Comida e Inversión como fuentes de hechos y de última actividad (`CIC-021`, `CIC-022`). |
+| `SPEC03 AC-11` | `Acceptance checks` | `DIFERIDO` | `COM`, `INV` (`MOV` ya `CUBIERTO` en `CIC-021`, `CIC-022`, `MOV-013`) | Proveedor real de `MOV` cubierto; quedan pendientes de integración Revisión Comida e Inversión como fuentes de hechos y última actividad. |
 | `SPEC03 AC-12` | `Acceptance checks` | `CUBIERTO` | `CIC-012`, `CIC-014`, `CIC-015`, `CIC-019` | Rechaza inicio omitido/duplicado, alta no posterior y mes financiado duplicado; admite meses distintos sin distancia mínima ni veto por reloj. |
 | `SPEC03 AC-13` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, ledger) | No existe saldo inicial de Comida ni se introduce manualmente al abrir el ciclo. |
 | `SPEC03 AC-14` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, ledger) | Precisión de entrada de saldo inicial de Comida al abrir el ciclo; campo eliminado. |
@@ -116,14 +116,14 @@
 
 ---
 
-## 5. Criterios diferidos a `MOV` (resumen de interfaz)
+## 5. Criterios de interfaz con `MOV` (estado tras consolidación)
 
-Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución temporal, las siguientes reglas de Movimientos quedan explícitamente fuera de `CIC` y **diferidas a `MOV`**:
+Las reglas de Movimientos de interfaz con `SPEC03` y `SPEC07` quedan cubiertas o acotadas así:
 
-1. **Bloqueo o reglas de fechas futuras de Movimientos** y uso de la fecha civil de operación al registrar Movimientos (`SPEC04`).
-2. **Rechazo de Movimientos sin ciclo asignable** (`MOV-002`, `CIC-016`: los hechos anteriores al primer inicio se representan mediante saldos de apertura).
-3. **Distinción entre Movimientos vigentes y anulados** y prohibición de sumar importes de tipos heterogéneos en una sola cifra (`SPEC07 AC-07`, `SPEC07 AC-09`).
-4. **Reglas de neteo o efectos indirectos económicos** entre Movimientos, Deudas, Anticipos o Planificación (`SPEC38 AC-15`, ya anotado en `matriz-inf-f1.md`).
+1. **Bloqueo de fechas futuras de Movimientos y fecha civil de referencia:** `CUBIERTO` en `MOV-002`, `MOV-015` y `CIC-021` (`Europe/Madrid` en esta instalación).
+2. **Rechazo de Movimientos sin ciclo asignable:** `CUBIERTO` en `MOV-002` y `CIC-016` (los hechos anteriores al primer inicio se representan mediante saldos de apertura).
+3. **Distinción entre Movimientos vigentes y anulados (`MOV-013`)**; la prohibición de sumar importes heterogéneos en presentación/informes corresponde a `INF` (`DIFERIDO` en su detalle de presentación).
+4. **Efectos indirectos sobre ciclos (`CIC-010`, `CIC-023`)** cubiertos en `CIC`; las reglas de neteo/devoluciones, Deudas, Anticipos y Planificación permanecen `DIFERIDO` (`MOV` Ola 6b, `DEU`, `ANT`, `PLA`).
 
 ---
 

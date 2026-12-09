@@ -35,7 +35,7 @@ Se conserva únicamente el historial inmutable de los actos de validación y rev
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-007 — Modificación ordinaria de ciclos validados sin reapertura
-Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos.
+Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos; en particular, las altas, modificaciones y anulaciones directas de Movimientos están sujetas a la ventana permitida en `CIC-023`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -87,7 +87,7 @@ La pertenencia de cada hecho económico con fecha a su ciclo se determina autom�
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-017 — Modificación de inicio condicionada a no alterar movimientos
-Solo se permite modificar la fecha de inicio de un ciclo cuando la nueva ventana resultante no altera la asignación de ningún movimiento, incluidos los de los ciclos vecinos. No se permite insertar ciclos intermedios ni reasignar hechos de forma masiva al mover inicios. Las correcciones de movimientos individuales se rigen por las reglas de modificación ya aprobadas (`CIC-007`).
+Solo se permite modificar la fecha de inicio de un ciclo cuando la nueva ventana resultante no altera la asignación de ningún movimiento, incluidos los de los ciclos vecinos, ni devuelve editabilidad a movimientos ya bloqueados conforme a `CIC-023`. No se permite insertar ciclos intermedios ni reasignar hechos de forma masiva al mover inicios. Las correcciones de movimientos individuales se rigen por las reglas de modificación ya aprobadas (`CIC-007`, `CIC-023`), y únicamente los cambios con impacto financiero marcan ciclos como `Pendiente de revisión` (`CIC-010`).
 
 - [x] Revisado y aprobado por el propietario
 
@@ -112,7 +112,7 @@ Un ciclo solo se declara sin hechos registrados cuando todas las fuentes aplicab
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-023 — Ventana permitida para altas, modificaciones y anulaciones de Movimientos
-Las altas, modificaciones y anulaciones directas de Movimientos se admiten únicamente en el ciclo actual y en el inmediatamente anterior; si se modifica la fecha de un Movimiento, tanto el ciclo de origen como el de destino deben estar dentro de esa ventana permitida. Los ciclos validados afectados quedan en estado `Pendiente de revisión` conforme a `CIC-007`..`CIC-011`. Antes de confirmar la creación de un nuevo ciclo se advierte claramente de la fecha de corte a partir de la cual los movimientos anteriores dejarán de admitir altas, modificaciones y anulaciones; este bloqueo se hace efectivo cuando el nuevo ciclo comienza realmente, no al crearlo anticipadamente. No existen excepciones, reaperturas, duración mínima ni periodos de gracia. Este bloqueo restringe únicamente las operaciones directas sobre Movimientos; los cambios de otras áreas (Saldos, Clasificación o futuras devoluciones tardías) siguen marcando los ciclos afectados como `Pendiente de revisión` conforme a `CIC-010`, sin constituir una excepción al bloqueo. Los informes siguen siendo vivos (`INF-005`): el bloqueo protege frente a cambios directos y no implica fotografías inmutables.
+Las altas, modificaciones y anulaciones directas de Movimientos se admiten únicamente en el ciclo actual y en el inmediatamente anterior; si se modifica la fecha de un Movimiento, tanto el ciclo de origen como el de destino deben estar dentro de esa ventana permitida. La ventana se determina por el ciclo al que pertenece el Movimiento y la fecha civil del sistema en el momento de la operación (`CIC-021`), y ninguna modificación del maestro de ciclos la amplía ni devuelve editabilidad a movimientos ya bloqueados. Los ciclos validados afectados quedan en estado `Pendiente de revisión` conforme a `CIC-007`..`CIC-011`. Antes de confirmar la creación de un nuevo ciclo se advierte claramente de la fecha de corte a partir de la cual los movimientos anteriores dejarán de admitir altas, modificaciones y anulaciones; este bloqueo se hace efectivo cuando el nuevo ciclo comienza realmente, no al crearlo anticipadamente. No existen excepciones, reaperturas, duración mínima ni periodos de gracia. Este bloqueo restringe únicamente las operaciones directas sobre Movimientos; los cambios de otras áreas (Saldos, Clasificación o futuras devoluciones tardías) siguen marcando los ciclos afectados como `Pendiente de revisión` conforme a `CIC-010`, sin constituir una excepción al bloqueo. Los informes siguen siendo vivos (`INF-005`): el bloqueo protege frente a cambios directos y no implica fotografías inmutables.
 
 - [x] Revisado y aprobado por el propietario
 

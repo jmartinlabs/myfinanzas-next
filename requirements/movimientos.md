@@ -69,7 +69,7 @@ Todo Movimiento se encuentra en estado `Vigente` o `Anulado`, sin borrado físic
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-014 — Corrección de un movimiento vigente
-Se permite corregir cualquier dato de un Movimiento en estado `Vigente` excepto su identidad, incluido el `Tipo de movimiento`, dentro de la ventana permitida (`CIC-023`). Las relaciones existentes pueden conservarse aunque estén inactivas, mientras que las nuevas relaciones seleccionadas deben estar activas; se validan íntegramente las restantes reglas del tipo resultante, sin reactivaciones artificiales, movimientos compensatorios ficticios ni comparación detallada de impacto financiero. Cuando afecte a ciclos validados, se aplican la advertencia simple y el marcado de ciclos afectados (`CIC-007`..`CIC-011`).
+Se permite corregir cualquier dato de un Movimiento en estado `Vigente` excepto su identidad, incluido el `Tipo de movimiento`, dentro de la ventana permitida (`CIC-023`). Al corregir un movimiento existente pueden conservarse las relaciones ya presentes aunque estén inactivas, mientras que toda relación nueva seleccionada debe estar activa; las reglas del tipo resultante se validan íntegramente sobre las relaciones vigentes tras la corrección, sin reactivaciones artificiales, movimientos compensatorios ficticios ni comparación detallada de impacto financiero. El estado `Anulado` solo puede alcanzarse mediante el procedimiento de anulación de `MOV-013`, nunca por edición ordinaria. Cuando la corrección afecte a ciclos validados, se aplican la advertencia simple y el marcado de ciclos afectados (`CIC-007`..`CIC-011`).
 
 - [x] Revisado y aprobado por el propietario
 

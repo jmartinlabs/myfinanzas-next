@@ -28,7 +28,7 @@
 | `SPEC01 AC-07 (independencia de atributos)` | `Acceptance checks` | `CUBIERTO` | `SAL-004` | Independencia entre `Liquidez`, `Bolsa`, `Permite salida a Exterior`, `Finalidad` y `Estado`. |
 | `SPEC01 AC-08` | `Acceptance checks` | `CUBIERTO` | `SAL-004`, `SAL-012` | Independencia de `Permite salida a Exterior`; no reescribe validez de hechos históricos. |
 | `SPEC01 AC-09 (control Terminal)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Eliminado el control `Terminal` del modelo de Saldos. |
-| `SPEC01 AC-09 (compras sin duplicar)` | `Acceptance checks` | `DIFERIDO` | `MOV` | La regla operativa de no duplicar compras corresponde a Movimientos. |
+| `SPEC01 AC-09 (compras sin duplicar)` | `Acceptance checks` | `CUBIERTO` | `MOV-008` | La regla operativa de no duplicar compras y reconocer el gasto al ocurrir queda en `MOV-008`. |
 | `SPEC01 AC-10 (control No controlado)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Eliminado el control `No controlado` del modelo de Saldos. |
 | `SPEC01 AC-10 (Exterior sin saldo calculable)` | `Acceptance checks` | `CUBIERTO` | `SAL-002`, `SAL-007`, `SAL-013` | `Exterior` sin saldo calculable ni posición cero ficticia. |
 | `SPEC01 AC-11` | `Acceptance checks` | `CUBIERTO` | `SAL-003`, `SAL-007`, `SAL-013` | `Cartera de inversión` con valoración global manual opcional informada o `Sin informar`/`No disponible`, sin inventar cero. |
@@ -65,7 +65,7 @@
 | `SPEC01 AC-35` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 (`SAL-005` retirado) | Defaults POST/PATCH de indicadores pasan al diseño; el rechazo de datos inválidos técnicos pasa al diseño. |
 | `SPEC01 AC-36` | `Acceptance checks` | `FUERA DE SAL` | `UI / Diseño de pantallas` | Trazabilidad de aprobación visual de pantallas E1.1. |
 | `SPEC01 AC-37` | `Acceptance checks` | `FUERA DE SAL` | `UI / Diseño de pantallas` | Disposición de listado, ficha y edición a 390/1440 px. |
-| `SPEC01 AC-38` | `Acceptance checks` | `DIFERIDO` | `CIC` (`CIC-005`, `CIC-013`, `CIC-021`, `CIC-022`) | Estado de cabecera de ciclos según disponibilidad del maestro único de ciclos; UI es `FUERA DE SAL`. |
+| `SPEC01 AC-38` | `Acceptance checks` | `CUBIERTO` | `CIC-005`, `CIC-013`, `CIC-021`, `CIC-022` | Estado de cabecera de ciclos cubierto en `CIC`; UI es `FUERA DE SAL`. |
 | `SPEC01 AC-39` | `Acceptance checks` | `FUERA DE SAL` | `UI / Diseño de pantallas` | Estructura de formulario E1.1 (las reglas funcionales están en `SAL-003`, `SAL-004`). |
 | `SPEC01 AC-40` | `Acceptance checks` | `FUERA DE SAL` | `UI / Verificación visual` | Capturas 390/1440 px y pruebas de accesibilidad visual. |
 | `SPEC01 AC-41` | `Acceptance checks` | `CUBIERTO` | `SAL-006`, `SAL-013` | Ausencia distinguible (`Sin informar`), nunca convertida silenciosamente en `No` ni en cero. |
@@ -83,7 +83,8 @@
 | Fórmulas de Saldo actual (`Efectivo`, `Cartera de inversión` manual opcional, `Exterior` no aplicable) | `R2`, `F3` | `CUBIERTO` | `SAL-007` | Fórmulas simplificadas en vivo; `Efectivo` acumula desde `Fecha apertura` inclusive (o todos desde cero si no hay fecha). |
 | No representar un saldo no calculable como cero | `R2`, `F3` | `CUBIERTO` | `SAL-013` | Distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real. |
 | Independencia de atributos y regla de `Liquidez = Sí`, `Bolsa = Sí` y `Permite salida a Exterior` | `R2`, `F2` | `CUBIERTO` | `SAL-004` | Solo `Liquidez = Sí` integra colchón; `Bolsa = Sí` determina apartado de bolsas del Resumen; `Permite salida a Exterior` habilita salida directa. |
-| Reglas operativas de Movimientos y Terminal (`Ingreso`, `Gasto`, `Transferencia`, `Amortización deuda`, compras desde Terminal sin duplicar) | `R2` | `DIFERIDO` | `MOV` (Movimientos) | Tipología y validaciones operativas de movimientos. |
+| Reglas operativas de Movimientos (`Ingreso`, `Gasto`, `Transferencia`, compras sin duplicar; `Terminal` eliminado) | `R2` | `CUBIERTO` | `MOV-006`..`MOV-009` | Tipología y reglas operativas cubiertas en `MOV` (`Terminal` es `NO VIGENTE` en `SAL-003`/`MOV-008`). |
+| Reglas específicas de `Amortización deuda` | `R2` | `DIFERIDO` | `DEU` | El tipo base está en `MOV-006`; las reglas específicas de principal, intereses y vínculo con deuda corresponden a `DEU`. |
 | Reglas de cantidad, precio, valoración y resultado abierto de instrumentos | `R5` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 | Eliminadas las reglas de inversión por instrumento (cantidad, precio, valoración y resultado abierto); `Cartera de inversión` usa valoración global manual opcional en `SAL-003` y `SAL-007`. |
 | Saldo inicial de Comida confirmado manualmente al abrir ciclo | `R3`, `R4` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, `CIC-004`) | Eliminado el saldo inicial manual de Comida; su seguimiento pertenece a Movimientos (`SAL-008` sin referencia a Comida). |
 
@@ -109,13 +110,13 @@
 
 | Clasificación | Recuento |
 | --- | --- |
-| `CUBIERTO` | 32 |
+| `CUBIERTO` | 35 |
 | `NO VIGENTE` | 17 |
-| `DIFERIDO` | 3 |
+| `DIFERIDO` | 1 |
 | `FUERA DE SAL` | 17 |
 | `SUSTITUIDO` | 0 |
 | `HUECO` | 0 |
-| **Total de filas evaluadas** | **69** |
+| **Total de filas evaluadas** | **70** |
 
 - **HUECO:** `0`
 - **PENDIENTE DE DECISIÓN sin reportar:** `0`
