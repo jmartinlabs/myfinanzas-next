@@ -572,6 +572,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `pendiente de recuperación en su área`.
 - Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `pendiente de recuperación en su área`.
 - Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `pendiente de recuperación en su área`.
+- No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `decisión aprobada por el propietario el 2026-12-09; pendiente de incorporar al área de Movimientos`.
 
 ### Comida
 
