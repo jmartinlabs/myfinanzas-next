@@ -562,3 +562,35 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 | `COM` | Decisión del propietario (bloques 1 y 4) | El saldo inicial de Comida no se introduce manualmente al abrir el ciclo; se controla mediante Movimientos (2026-12-08, bloque 1). | pendiente de recuperación en su área |
 
 > Procedencia: esta sección procede de la matriz de `INF-F1` (commit `315c1f5`) y se retira cuando esas áreas se recuperen.
+
+
+## 8. Decisiones transversales pendientes (revisión de Saldos, 2026-12-09)
+
+### Movimientos
+
+- Eliminar el modelo de doble movimiento de los terminales — estado: `pendiente de recuperación en su área`.
+- Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `pendiente de recuperación en su área`.
+- Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `pendiente de recuperación en su área`.
+- Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `pendiente de recuperación en su área`.
+
+### Comida
+
+- Su saldo se controla mediante Movimientos reales, como cualquier cuenta de efectivo — estado: `pendiente de recuperación en su área`.
+- Sin saldo inicial manual al abrir cada ciclo y sin duplicar los gastos registrados en Movimientos — estado: `pendiente de recuperación en su área`.
+- La eliminación de Terminal afecta también a otras cuentas que usaban ese modelo, como Ocio y Niños — estado: `pendiente de recuperación en su área`.
+
+### Inversiones
+
+- Módulo simplificado: no se gestionan carteras — estado: `pendiente de recuperación en su área`.
+- Inversión = salida de dinero de una cuenta de efectivo hacia Exterior; Recuperación de inversión = entrada desde Exterior hacia una cuenta de efectivo — estado: `pendiente de recuperación en su área`.
+- Ninguna de las dos computa como ingreso o gasto ordinario — estado: `pendiente de recuperación en su área`.
+- Total invertido = suma de aportaciones; total recuperado = suma de recuperaciones; capital neto aportado = total invertido − total recuperado — estado: `pendiente de recuperación en su área`.
+- Identificación opcional del activo asociado y valoración global manual opcional por bróker o cartera — estado: `pendiente de recuperación en su área`.
+- El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
+- No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
+
+### Informes y patrimonio
+
+- Mantener separadas la validación de ciclos y la valoración patrimonial — estado: `pendiente de recuperación en su área`.
+- No exigir actualizar inversiones ni fotografías patrimoniales para validar un ciclo — estado: `pendiente de recuperación en su área`.
+- La utilidad y el mecanismo de conservación de valoraciones patrimoniales históricas se revisarán en Informes; no hay decisión aprobada sobre fotografías patrimoniales — estado: `pendiente de recuperación en su área`.
