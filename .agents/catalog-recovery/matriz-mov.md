@@ -142,7 +142,7 @@
 | `matriz-sal.md` (`SPEC01 AC-09`, `R2`) | Compras sin duplicar y reglas operativas de Movimientos | `CUBIERTO` | `MOV-006`..`MOV-009` | Cubierto en el modelo de hechos; reglas específicas de deuda diferidas a `DEU`. |
 | `matriz-cla.md` (`SPEC02 AC-08`, `AC-09`) | Reglas económicas y de agregación retiradas de `Categoría` | `CUBIERTO` | `MOV-005`..`MOV-011` | La parte de agregación en informes corresponde a `INF`. |
 | `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1`) | Exigencia y reglas de Referencias en operaciones | `DIFERIDO` | `MOV` (Referencias — Ola 6b) | Fuera de la Ola 6a. |
-| Consolidación `MOV` 6a (cuestión abierta 1) | Identificación inequívoca de nóminas y bonus en `Ingreso` sin `Subtipo` y sin depender del nombre de la `Partida`: las fuentes V1 dependían de `Subtipo` y no acreditan mecanismo alternativo cuando el ingreso aún no tiene paga asociada | `PENDIENTE DE DECISIÓN` | Propietario (`MOV-007`, `NOM`) | Afecta a `MOV-007` y la trazabilidad con `NOM-006`. |
+| Consolidación `MOV` 6a (identificación nóminas y bonus) | Identificación inequívoca de nóminas y bonus en `Ingreso` sin `Subtipo` y sin depender del nombre de la `Partida` | `CUBIERTO` | `MOV-007` | Regla de identificación inequívoca recogida en `MOV-007`; el mecanismo concreto se define en el diseño. |
 | Consolidación `MOV` 6a (cuestión abierta 2) | Fecha civil de referencia y su zona horaria para bloquear fechas futuras (`Europe/Madrid` de V1 vs. zona configurable) | `PENDIENTE DE DECISIÓN` | Propietario (`MOV-002`, `CIC-021`) | Sigue sin decisión expresa del propietario. |
 | Consolidación `MOV` 6a (cuestión abierta 3) | Movimientos `Sin ciclo asignable` (`CIC-016`, `SPEC04 AC-14`) frente al bloqueo directo de altas, modificaciones y anulaciones en `CIC-023` (solo ciclo actual y anterior, sin excepciones) | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-016`, `CIC-023`) | Contradicción/ambigüedad pendiente sobre si los hechos anteriores al primer inicio quedan bloqueados. |
 | Consolidación `MOV` 6a (cuestión abierta 4) | Efectos indirectos sobre ciclos antiguos (p. ej. cambios de `SAL`/`CLA` o futuras devoluciones tardías) frente al bloqueo de cambios directos en `CIC-023` | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-010`, `CIC-023`) | Confirmar que los cambios indirectos siguen marcando ciclos antiguos como `Pendiente de revisión` aunque estén bloqueados para cambios directos. |
@@ -153,12 +153,12 @@
 
 | Clasificación | Filas |
 | --- | ---: |
-| `CUBIERTO` | 53 |
+| `CUBIERTO` | 54 |
 | `SUSTITUIDO` | 1 |
 | `NO VIGENTE` | 11 |
 | `DIFERIDO` | 12 |
 | `FUERA DE MOV` | 10 |
-| `PENDIENTE DE DECISIÓN` | 4 |
+| `PENDIENTE DE DECISIÓN` | 3 |
 | `HUECO` | 0 |
 | **Total** | **91** |
 
@@ -168,5 +168,5 @@
   - `MOV` (Ola 6b — Conciliación): `R2` (conciliación de posiciones).
   - `DEU`: `SPEC04 AC-31` (reglas específicas de deuda), `R2` (`Amortización deuda`).
   - `PLA` / `COM` / `SAL-008`: `SPEC04 AC-33` (histórico mensual, ejecución presupuestaria y seguimiento de Comida).
-- **Pendientes de decisión (`4` filas):** identificación inequívoca de nóminas y bonus sin `Subtipo` ni dependencia del nombre de la `Partida` (`MOV-007`), fecha civil de referencia y su zona horaria (`MOV-002`), tratamiento de movimientos `Sin ciclo asignable` bajo `CIC-023`, y alcance de efectos indirectos sobre ciclos antiguos frente a `CIC-023`.
+- **Pendientes de decisión (`3` filas):** fecha civil de referencia y su zona horaria (`MOV-002`), tratamiento de movimientos `Sin ciclo asignable` bajo `CIC-023`, y alcance de efectos indirectos sobre ciclos antiguos frente a `CIC-023`.
 - **Huecos:** `0`.

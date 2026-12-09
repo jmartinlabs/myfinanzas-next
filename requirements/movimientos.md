@@ -35,9 +35,9 @@ El modelo económico de Movimientos comprende seis tipos base no configurables l
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-007 — Ingreso: estructura y efecto económico
-Un `Ingreso` representa una entrada real de dinero desde `Exterior` (`SAL-002`) hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`. Exige seleccionar una `Partida` obligatoria, computa como ingreso económico y suma su importe al saldo del receptor.
+Un `Ingreso` representa una entrada real de dinero desde `Exterior` (`SAL-002`) hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`. Exige seleccionar una `Partida` obligatoria, computa como ingreso económico y suma su importe al saldo del receptor. Debe preservarse la identificación inequívoca de los ingresos de nómina y bonus sin depender del nombre de la `Partida`; el mecanismo concreto se define en el diseño.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## MOV-008 — Gasto: estructura, reconocimiento y efecto económico
 Un `Gasto` representa una salida real de dinero desde un Saldo ordinario origen activo de naturaleza `Efectivo` con `Permite salida a Exterior = Sí` (`SAL-004`) hacia `Exterior`. Exige seleccionar una `Partida` obligatoria de comportamiento `Single` o `Hija`, nunca `Padre` (`CLA-006`), y no exige financiación planificada ni disponibilidad presupuestaria. Las cuotas ordinarias de préstamos e hipotecas computan íntegramente como gasto. El gasto se reconoce únicamente cuando ocurre el hecho real hacia `Exterior`, sin modelo de doble movimiento de terminales ni duplicación de compras, y resta su importe del saldo de origen.
