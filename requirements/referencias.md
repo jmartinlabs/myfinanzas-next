@@ -1,0 +1,76 @@
+# Referencias (`REF`)
+
+Requisitos funcionales y reglas de negocio vigentes del área de Referencias y su vinculación con Movimientos.
+
+---
+
+## REF-001 — Naturaleza de la Referencia
+Una `Referencia` es un maestro transversal único que identifica un expediente, caso o ámbito operativo concreto al que pueden vincularse Movimientos. No es un `Tipo de movimiento`, una `Partida`, una `Categoría`, una `Subcategoría`, un `Saldo` ni texto libre informativo como `Concepto`, y nunca modifica por sí misma el tratamiento económico ni la imputación de un Movimiento (`MOV-005`, `MOV-006`).
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-003 — Identidad estable y nombre editable de la Referencia
+Toda `Referencia` posee una identidad única, estable e inmutable que nunca se reutiliza. Dispone de un `Nombre` obligatorio y editable; no se exige unicidad global sobre los nombres y los posibles homónimos se distinguen mediante su identidad estable.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-004 — Estado de la Referencia
+Toda `Referencia` es genérica (sin `Tipo` ni ficha específica) y dispone únicamente de identidad, `Nombre` obligatorio (`REF-003`) y `Estado` (`Activa` por defecto al crearse, o `Inactiva`).
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-005 — Prohibición de borrado físico y desactivación
+Una `Referencia` nunca se elimina físicamente, ni siquiera cuando carece de movimientos asociados; su retiro operativo se realiza mediante desactivación (`Inactiva`). Una `Referencia` `Inactiva` queda excluida de nuevas selecciones, pero permanece consultable, conserva intactos sus vínculos históricos y puede desactivarse incluso con recuperaciones pendientes en `ANT` o `CMP` sin impedir las recuperaciones vinculadas.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-006 — Reactivación sin creación ni modificación de hechos
+Reactivar una `Referencia` (`Activa`) únicamente la vuelve elegible para nuevos vínculos y nunca crea ni modifica movimientos.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-009 — Relación entre Movimiento y Referencia y consulta de uso
+Cada Movimiento puede vincular como máximo una única `Referencia` (cardinalidad `0..1`), realizada mediante su identidad estable, nunca por copia de nombre ni texto provisional; la ausencia de `Referencia` se representa como ausencia real, sin valores de relleno ni referencias ficticias. La consulta de uso de una `Referencia` muestra los Movimientos vinculados por su identidad (permitiendo consultar vigentes y anulados) y no suma importes de tipos de movimiento distintos en un mismo total.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-010 — Conservación histórica ante cambios de la Referencia o de Clasificación
+Renombrar o desactivar una `Referencia` conserva intactos todos los vínculos históricos de los Movimientos existentes: las consultas e informes en vivo reflejan el nombre vigente de la Referencia sin alterar los hechos ni los ciclos ya validados (`CIC-010`). Los cambios en la jerarquía de Clasificación (`CLA-004`, `CLA-008`) no invalidan referencias históricas de Movimientos ya registrados. La conservación de vínculos inactivos al corregir un Movimiento vigente se rige por `MOV-014` y `CIC-023`.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-011 — Exigencia de Referencia por tipo y subtipo de Movimiento
+La obligatoriedad, opcionalidad o prohibición de vincular una `Referencia` no depende de la `Categoría`, la `Subcategoría` ni la `Partida` (`CLA-004`, `MOV-005`), sino del `Tipo de movimiento` y su `Subtipo` (`MOV-006`):
+- **Obligatoria:** `Transferencia` con subtipo `Anticipo` y `Gasto` con subtipo `Compartido`.
+- **Heredada (conservada automáticamente de la operación original, aunque esté `Inactiva`):** `Transferencia` con subtipo `Recuperación de anticipo` y `Transferencia` con subtipo `Recuperación de gasto compartido`.
+- **Opcional:** `Ingreso` (ordinario o con cualquiera de sus subtipos) y `Gasto` ordinario (`Subtipo` vacío).
+- **No aplicable (prohibida):** `Transferencia` ordinaria (`Subtipo` vacío), `Inversión`, `Recuperación de inversión` y `Amortización de deuda`.
+
+La obligatoriedad de `Referencia` nunca puede eludirse mediante texto libre en `Concepto` (`MOV-004`).
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-012 — Validación de Referencias en Movimientos
+Al registrar o corregir (`MOV-014`) un Movimiento que informe una `Referencia`, se valida que exista como máximo una única `Referencia`, que conste en el maestro, que cumpla las reglas de estado vigente (`Activa` en nuevas selecciones, salvo conservación permitida por `MOV-014` y herencia automática de la `Referencia` —aunque esté `Inactiva`— en `Recuperación de anticipo` y `Recuperación de gasto compartido`) y que sea compatible con el `Tipo` y `Subtipo` del Movimiento (`REF-011`). Cuando sea obligatoria, se valida que esté informada; cuando no sea aplicable, se rechaza su inclusión; y cuando la operación original tenga recuperaciones vigentes, su `Referencia` queda protegida conforme a `MOV-014`.
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-013 — Rechazo íntegro de operaciones inválidas
+Se rechaza de forma íntegra y sin efectos parciales, informando claramente del motivo, cualquier operación que incumpla las reglas `REF-003`..`REF-006` y `REF-009`..`REF-012` o intente eliminar físicamente una `Referencia`. Cuando una corrección sobre un Movimiento afecte a ciclos validados, se aplican `CIC-007`..`CIC-011` y `CIC-023`.
+
+- [x] Revisado y aprobado por el propietario
+
+---
+
+## Requisitos retirados
+
+### REF-002 — Tipos de Referencia del dominio
+- **Motivo:** Decisión del propietario, consolidación del modelo simplificado (`2026-12-09`): la `Referencia` es genérica y carece de atributo `Tipo` y de fichas específicas.
+- **Sustituto:** `REF-001`, `REF-004`.
+
+### REF-007 — Protección del Tipo de Referencia
+- **Motivo:** Decisión del propietario, consolidación del modelo simplificado (`2026-12-09`): al desaparecer el `Tipo` de Referencia (`REF-002`, `REF-004`), no existe atributo `Tipo` que proteger.
+
+### REF-008 — Exigencia de ficha específica en tipos con área propia
+- **Motivo:** Decisión del propietario, consolidación del modelo simplificado (`2026-12-09`): las referencias carecen de fichas específicas; las reglas operativas de anticipos y gastos compartidos residen en `ANT`, `CMP` y `MOV`.
+- **Sustituto:** `MOV-008`, `MOV-009`, `ANT`, `CMP`.

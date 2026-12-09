@@ -37,14 +37,15 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 
 | Prefijo | Área funcional | Documento | Estado inicial |
 | --- | --- | --- | --- |
-| `SAL` | Saldos | `saldos.md` | Pendiente de contenido |
-| `CLA` | Clasificación | `clasificacion.md` | Pendiente de contenido |
-| `MOV` | Movimientos | `movimientos.md` | Pendiente de contenido |
-| `CIC` | Ciclos | `ciclos.md` | Pendiente de contenido |
-| `PLA` | Planificación | `planificacion.md` | Pendiente de contenido |
+| `SAL` | Saldos | [`saldos.md`](saldos.md) | Vigente |
+| `CLA` | Clasificación | [`clasificacion.md`](clasificacion.md) | Vigente; jerarquía de 2 niveles (`Categoría` → `Subcategoría`) para gastos, sin `Partida` |
+| `MOV` | Movimientos | [`movimientos.md`](movimientos.md) | Vigente |
+| `REF` | Referencias | [`referencias.md`](referencias.md) | Vigente; `Referencia` genérica sin `Tipo` ni fichas |
+| `CIC` | Ciclos | [`ciclos.md`](ciclos.md) | Vigente |
+| `PLA` | Planificación | [`planificacion.md`](planificacion.md) | Vigente para `Partida` y modelo D′ (`CLA-006`, `CLA-007` trasladados); reglas de financiación pendientes |
 | `NOM` | Nómina | [`nomina.md`](nomina.md) | Sembrado y aprobado; NOM-012 pendiente de definición |
-| `ANT` | Anticipos | `anticipos.md` | Pendiente de contenido |
-| `CMP` | Gastos compartidos | `gastos-compartidos.md` | Pendiente de contenido |
+| `ANT` | Anticipos | `anticipos.md` | Área de dominio sin maestro independiente (referencia subtipos de `MOV`) |
+| `CMP` | Gastos compartidos | `gastos-compartidos.md` | Área de dominio sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | `comida.md` | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |

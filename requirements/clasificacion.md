@@ -5,17 +5,17 @@ Requisitos funcionales y reglas financieras vigentes del área de Clasificación
 ---
 
 ## CLA-001 — Propósito y alcance de la clasificación
-La clasificación estructura los hechos económicos (ingresos, gastos y amortizaciones) mediante una jerarquía única de tres niveles (`Categoría` → `Subcategoría` → `Partida`). La `Partida` es la unidad de imputación económica y los niveles superiores organizan y agrupan. Al imputar un hecho económico se puede navegar por cualquiera de los tres niveles, filtrando los inferiores y completando automáticamente los superiores; el hecho referencia únicamente a la `Partida`. El texto libre y los nombres de las entidades nunca clasifican automáticamente ni crean catálogos paralelos.
+La clasificación responde exclusivamente a en qué se gasta el dinero y estructura los gastos (junto con las recuperaciones de gasto compartido derivadas de ellos) mediante una jerarquía única de dos niveles (`Categoría` → `Subcategoría`). La `Subcategoría` es la unidad de imputación clasificatoria del gasto y la `Categoría` organiza y agrupa. Al imputar un `Gasto` se puede navegar por cualquiera de los dos niveles, filtrando las subcategorías o completando automáticamente su `Categoría`; el `Gasto` referencia únicamente a la `Subcategoría`, y las `Recuperaciones de gasto compartido` derivan su clasificación de la relación con el `Gasto compartido` original sin duplicar el dato. No se crea una clasificación específica para gastos compartidos. Los `Ingresos` (identificados funcionalmente por `Subtipo`), las `Transferencias` restantes, las inversiones y las amortizaciones extraordinarias de deuda carecen de clasificación económica. La `Partida` es independiente de la clasificación y se gestiona en Planificación (`PLA`). El texto libre y los nombres de las entidades nunca clasifican automáticamente ni crean catálogos paralelos.
 
 - [x] Revisado y aprobado por el propietario
 
 ## CLA-002 — Identidad estable, inmutable y nombres editables
-Toda `Categoría`, `Subcategoría` y `Partida` posee una identidad única, estable e inmutable que nunca se reutiliza; el resto de atributos son modificables conforme a sus reglas funcionales. Las relaciones se establecen mediante identificadores, sin imponer formatos técnicos. Los nombres son editables, obligatorios y no actúan como clave identificativa; cambiar un nombre sin alterar su significado económico conserva intacta la identidad y todas sus relaciones.
+Toda `Categoría` y `Subcategoría` posee una identidad única, estable e inmutable que nunca se reutiliza; el resto de atributos son modificables conforme a sus reglas funcionales. Las relaciones se establecen mediante identificadores, sin imponer formatos técnicos. Los nombres son editables, obligatorios y no actúan como clave identificativa; cambiar un nombre sin alterar su significado económico conserva intacta la identidad y todas sus relaciones.
 
 - [x] Revisado y aprobado por el propietario
 
-## CLA-003 — Jerarquía única de tres niveles
-Cada `Subcategoría` pertenece exactamente a una `Categoría` y cada `Partida` pertenece exactamente a una `Subcategoría`. La pertenencia se establece por referencia única al padre inmediato; la `Categoría` de una `Partida` y sus atributos superiores se derivan automáticamente de esa cadena sin duplicarse ni admitir edición independiente.
+## CLA-003 — Jerarquía única de dos niveles
+Cada `Subcategoría` pertenece exactamente a una `Categoría`. La pertenencia se establece por referencia única al padre inmediato; la `Categoría` de una `Subcategoría` se deriva automáticamente de esa relación sin duplicarse ni admitir edición independiente.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -29,35 +29,20 @@ Cada `Subcategoría` dispone de identidad, `Nombre` obligatorio, referencia úni
 
 - [x] Revisado y aprobado por el propietario
 
-## CLA-006 — Atributos propios de Partida y modelo D′
-Cada `Partida` dispone de identidad, `Nombre` obligatorio, referencia única a su `Subcategoría` padre y `Estado` (`Activa` o `Inactiva`). Este requisito fija la semántica general del modelo **D′** como maestro único de `Partida`s y Presupuestos con tres comportamientos posibles, cuya relación `Padre`–`Hija` es independiente de la jerarquía `Categoría` → `Subcategoría` → `Partida`, mientras que Planificación (`PLA`) desarrolla sus reglas operativas:
-- `Single`: recibe financiación y admite consumo directo.
-- `Padre`: recibe financiación y agrega el consumo de sus hijas, sin consumo directo.
-- `Hija`: consume los recursos de su `Padre` mediante los movimientos imputados, sin financiación directa.
-
-Las reglas de vinculación con Deudas se definen en el área de Deudas (`DEU`).
-
-- [x] Revisado y aprobado por el propietario
-
-## CLA-007 — Separación de planificación y cálculo del consumo
-Planificación (`PLA`) desarrolla las reglas operativas y atributos de financiación, consumo y planificación de las `Partida`s, sin duplicar el maestro de `Partida`s. El consumo es siempre calculado a partir de los hechos imputados, nunca introducido manualmente, y no se contabiliza dos veces.
-
-- [x] Revisado y aprobado por el propietario
-
 ## CLA-008 — Conservación histórica ante renombrados y cambios estructurales
 El catálogo no mantiene versionado general ni fotografías históricas de nombres. Al renombrar una entidad de clasificación sin cambiar su significado económico, los informes y consultas en vivo reflejan el nombre vigente sin alterar el estado de validación de los ciclos. Cuando se modifica la jerarquía o la configuración de un elemento ya utilizado, la nueva definición reclasifica y recalcula en vivo los resultados históricos sin modificar los hechos registrados, rigiéndose por las reglas de Ciclos (`CIC-007`..`CIC-010`) cuando exista impacto financiero.
 
 - [x] Revisado y aprobado por el propietario
 
 ## CLA-009 — Reorganización frente a cambio de significado económico
-Reorganizar una entidad dentro de la jerarquía conserva su identidad y reclasifica el histórico en vivo; cuando cambia el significado económico de una `Partida`, se crea una nueva `Partida` (y los padres necesarios) y se desactiva la anterior cuando proceda. Las reglas de vinculación con Deudas se definen en el área de Deudas (`DEU`).
+Reorganizar una `Subcategoría` dentro de la jerarquía conserva su identidad y reclasifica el histórico en vivo; cuando cambia el significado económico de una `Subcategoría`, se crea una nueva `Subcategoría` (y la `Categoría` necesaria) y se desactiva la anterior cuando proceda.
 
 - [x] Revisado y aprobado por el propietario
 
 ## CLA-010 — Ciclo de vida sin eliminación ni fusión
-Las `Categoría`s, `Subcategoría`s y `Partida`s nunca se eliminan físicamente ni se fusionan entre sí; su ciclo de vida se gestiona mediante desactivación (`Inactiva`) y reactivación (`Activa`):
+Las `Categoría`s y `Subcategoría`s nunca se eliminan físicamente ni se fusionan entre sí; su ciclo de vida se gestiona mediante desactivación (`Inactiva`) y reactivación (`Activa`):
 - La desactivación se bloquea si existen descendientes activos (debe desactivarse de abajo arriba, sin cascadas ocultas) o dependencias activas en otros dominios que quedarían inoperables.
-- Un elemento inactivo permanece consultable en el histórico y en los informes correspondientes al uso existente, pero queda excluido de nuevas selecciones y de nuevas relaciones padre-hijo.
+- Un elemento inactivo permanece consultable en el histórico y en los informes correspondientes al uso existente, pero queda excluido de nuevas selecciones y de nuevas relaciones `Categoría` → `Subcategoría`.
 - La creación o reactivación bajo un padre inactivo queda bloqueada, y reactivar un padre nunca reactiva automáticamente a sus descendientes.
 - Editar el nombre de un elemento cuyo padre esté inactivo no obliga a sustituir dicho padre.
 
