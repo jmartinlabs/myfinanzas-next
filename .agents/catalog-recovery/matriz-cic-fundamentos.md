@@ -121,7 +121,7 @@
 Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución temporal, las siguientes reglas de Movimientos quedan explícitamente fuera de `CIC` y **diferidas a `MOV`**:
 
 1. **Bloqueo o reglas de fechas futuras de Movimientos** y uso de la fecha civil de operación al registrar Movimientos (`SPEC04`).
-2. **Registro de Movimientos en estado `Sin ciclo asignable`** (permitido en `MOV` sin impedir el alta del hecho).
+2. **Rechazo de Movimientos sin ciclo asignable** (`MOV-002`, `CIC-016`: los hechos anteriores al primer inicio se representan mediante saldos de apertura).
 3. **Distinción entre Movimientos vigentes y anulados** y prohibición de sumar importes de tipos heterogéneos en una sola cifra (`SPEC07 AC-07`, `SPEC07 AC-09`).
 4. **Reglas de neteo o efectos indirectos económicos** entre Movimientos, Deudas, Anticipos o Planificación (`SPEC38 AC-15`, ya anotado en `matriz-inf-f1.md`).
 
@@ -132,8 +132,8 @@ Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución t
 | Criterio / Cuestión | Origen | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
 | Ventana permitida para altas, modificaciones y anulaciones directas de Movimientos (ciclo actual y el inmediatamente anterior; advertencia de corte al crear ciclo efectiva al comenzar; sin excepciones ni fotografías) | Consolidación `MOV` 6a (`2026-12-09`) | `CUBIERTO` | `CIC-023` | Incorporado en `CIC-023` sin duplicar `CIC-007`..`CIC-011`. |
-| Tratamiento de movimientos `Sin ciclo asignable` (`CIC-016`) bajo el bloqueo directo de `CIC-023` | Comprobación (a) consolidación 6a | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-016`, `CIC-023`) | Ambigüedad/contradicción pendiente sobre si los hechos anteriores al primer inicio quedan bloqueados. |
-| Efectos indirectos sobre ciclos antiguos anteriores al inmediatamente anterior frente al bloqueo directo de `CIC-023` | Comprobación (c) consolidación 6a | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-010`, `CIC-023`) | Confirmar alcance del marcado `Pendiente de revisión` por cambios indirectos (`SAL`/`CLA`/devoluciones). |
+| Tratamiento de movimientos sin ciclo asignable (`CIC-016`, `MOV-002`): se rechazan los Movimientos sin ciclo asignable; los hechos previos al inicio se representan mediante saldos de apertura | Consolidación final 6a (`2026-12-09`) | `CUBIERTO` | `CIC-016`, `MOV-002` | `CIC-016` y `MOV-002` alineados; `CIC-023` se mantiene sin excepciones. |
+| Efectos indirectos sobre ciclos antiguos: `CIC-023` restringe solo cambios directos de Movimientos; cambios de `SAL`, `CLA` o devoluciones tardías siguen marcando `Pendiente de revisión` (`CIC-010`) | Consolidación final 6a (`2026-12-09`) | `CUBIERTO` | `CIC-023`, `CIC-010` | No constituye excepción al bloqueo directo. |
 
 ---
 
@@ -145,7 +145,7 @@ Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución t
 | `SPEC07` | 29 | 8 | 1 | 9 | 2 | 9 | 0 | 0 |
 | `SPEC38 §4.1` | 6 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
 | `SPEC27` (no sustituidos) | 13 | 6 | 0 | 1 | 3 | 3 | 0 | 0 |
-| Consolidación `MOV` 6a | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
-| **Total** | **75** | **29** | **1** | **17** | **6** | **20** | **2** | **0** |
+| Consolidación `MOV` 6a | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **75** | **31** | **1** | **17** | **6** | **20** | **0** | **0** |
 
-> `PENDIENTE DE DECISIÓN`: `2` filas (comprobaciones (a) y (c) de consolidación `MOV` 6a). `HUECO`: `0`.
+> Sin criterios en `PENDIENTE DE DECISIÓN` (`0`) ni `HUECO` (`0`).

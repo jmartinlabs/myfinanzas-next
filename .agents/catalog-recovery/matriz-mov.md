@@ -38,7 +38,8 @@
 | `SPEC04 AC-11` | `Acceptance checks` | `CUBIERTO` | `SAL-006`, `SAL-007`, `SAL-013` | `Saldo apertura` ausente actúa como cero neutro solo en cálculo sin mutar el dato ausente. |
 | `SPEC04 AC-12` | `Acceptance checks` | `CUBIERTO` | `MOV-011`, `SAL-002`, `SAL-003`, `SAL-007`, `SAL-013` | Los Saldos de `Cartera de inversión` y `Exterior` no adquieren saldo calculado por Movimientos; `Terminal` y `No controlado` son `NO VIGENTE` (`SAL-003`). |
 | `SPEC04 AC-13` | `Acceptance checks` | `CUBIERTO` | `MOV-002`, `CIC-016` | Asignación automática al ciclo por intervalo `[Inicio, Fin]` desde el maestro completo. |
-| `SPEC04 AC-14` | `Acceptance checks` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-016` | Bloqueo de fechas futuras (zona civil de referencia pendiente en §6); `Sin ciclo asignable` frente a `CIC-023` recogido en §6. |
+| `SPEC04 AC-14 (bloqueo de fechas futuras)` | `Acceptance checks` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-021` | Bloqueo de fechas futuras respecto a la fecha civil del sistema en la zona horaria configurada (`Europe/Madrid`). |
+| `SPEC04 AC-14 (admitir Sin ciclo asignable)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario (`MOV-002`, `CIC-016`) | Se rechaza todo Movimiento sin ciclo asignable; los hechos previos se representan mediante saldos de apertura. |
 | `SPEC04 AC-15` | `Acceptance checks` | `CUBIERTO` | `CIC-021`, `CIC-022` | Fuente Movimientos integrada para la fecha de última actividad. |
 | `SPEC04 AC-16` | `Acceptance checks` | `CUBIERTO` | `MOV-013`, `SAL-007`, `CIC-021` | Los movimientos `Anulados` se excluyen del saldo calculado, listados ordinarios (consultables con filtro «Incluir anulados») y fecha máxima. |
 | `SPEC04 AC-17 (Concepto)` | `Acceptance checks` | `CUBIERTO` | `MOV-004`, `MOV-005`, `CLA-001`, `CLA-008`, `SAL-012` | `Concepto` es el único texto libre opcional que no clasifica ni cambia el tipo; los nombres de maestros se reflejan en vivo. |
@@ -73,7 +74,8 @@
 | `Q1`: Elegibilidad de Saldos por dirección, estado activo y permiso Exterior | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-007`, `MOV-008`, `MOV-009`, `MOV-011`, `MOV-015` | `No controlado` eliminado (`NO VIGENTE` en `SAL-003`). |
 | `Q2`: Importe estrictamente positivo; cero/negativos rechazados | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-002`, `MOV-015` | La operativa específica de devoluciones queda `DIFERIDO` a Ola 6b. |
 | `Q3`: Apertura ausente como cero neutro solo en cálculo de `Efectivo` | `04-movimientos-brainstorming.md` | `CUBIERTO` | `SAL-006`, `SAL-007` | Ya cubierto en Saldos. |
-| `Q4`: Permitir hechos sin ciclo (`Sin ciclo asignable`) y bloquear fechas futuras | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-016` | Bloqueo de fecha futura (zona pendiente en §6); `Sin ciclo asignable` frente a `CIC-023` en §6. |
+| `Q4 (bloquear fechas futuras)` | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-021` | Bloqueo de fecha futura según fecha civil del sistema en la zona configurada (`Europe/Madrid`). |
+| `Q4 (permitir Sin ciclo asignable)` | `04-movimientos-brainstorming.md` | `NO VIGENTE` | Decisión del propietario (`MOV-002`, `CIC-016`) | Se rechaza todo Movimiento sin ciclo asignable; hechos anteriores al inicio mediante saldos de apertura. |
 | `Q5 (corrección y anulación irreversible sin DELETE)` | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-013`, `MOV-014` | Mismo ID, anulación irreversible sin borrado físico ni compensación ficticia; relaciones existentes inactivas conservables. |
 | `Q5 (motivo obligatorio y vista comparativa)` | `04-movimientos-brainstorming.md` | `NO VIGENTE` | Decisión del propietario (`CIC-008`, `CIC-009`) | Sin motivo obligatorio ni comparación financiera en modificaciones. |
 | `Q6`: Advertencia no bloqueante ante coincidencia de contenido | `04-movimientos-brainstorming.md` | `CUBIERTO` | `MOV-016` | Permite confirmar hechos reales distintos sin imponer unicidad de contenido. |
@@ -117,7 +119,7 @@
 | Evidencia V1 | Fuente | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
 | Esquema e invariantes de fila (`id` inmutable, sin `DELETE`, `anulado` inmutable) | `movement-schema.ts:L5-26` | `CUBIERTO` | `MOV-001`, `MOV-013`, `MOV-015` | Respalda inmutabilidad de identidad, no borrado y estado `Anulado` irreversible. |
-| Bloqueo de fecha futura según fecha civil de referencia (`spanishToday`) | `movimientos.ts:L90,145-148` | `CUBIERTO` | `MOV-002`, `MOV-015` | Rechazo de fechas futuras en servidor (zona horaria pendiente en §6). |
+| Bloqueo de fecha futura según fecha civil de referencia (`spanishToday`) | `movimientos.ts:L90,145-148` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-021` | Rechazo de fechas futuras en servidor (`Europe/Madrid` como zona configurada). |
 | Validación estricta por `tipo` y exclusión de `subtipo` | `movimientos.ts:L169-240` | `CUBIERTO` | `MOV-006`..`MOV-009`, `MOV-015` | Evidencia de estructura cerrada por tipo (`Subtipo` eliminado en consolidación 6a). |
 | `Transferencia`: origen ≠ destino, ambos distintos de `S000` | `movimientos.ts:L270-290` | `CUBIERTO` | `MOV-009`, `MOV-015` | Evidencia de traslado entre cuentas propias. |
 | Cálculo de posición en vivo (`positionCents`) excluyendo `anulado=1` | `movement-ledger.ts:L42-56` | `CUBIERTO` | `MOV-013`, `SAL-007` | Suma entradas y resta salidas solo de movimientos vigentes. |
@@ -143,9 +145,9 @@
 | `matriz-cla.md` (`SPEC02 AC-08`, `AC-09`) | Reglas económicas y de agregación retiradas de `Categoría` | `CUBIERTO` | `MOV-005`..`MOV-011` | La parte de agregación en informes corresponde a `INF`. |
 | `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1`) | Exigencia y reglas de Referencias en operaciones | `DIFERIDO` | `MOV` (Referencias — Ola 6b) | Fuera de la Ola 6a. |
 | Consolidación `MOV` 6a (identificación nóminas y bonus) | Identificación inequívoca de nóminas y bonus en `Ingreso` sin `Subtipo` y sin depender del nombre de la `Partida` | `CUBIERTO` | `MOV-007` | Regla de identificación inequívoca recogida en `MOV-007`; el mecanismo concreto se define en el diseño. |
-| Consolidación `MOV` 6a (cuestión abierta 2) | Fecha civil de referencia y su zona horaria para bloquear fechas futuras (`Europe/Madrid` de V1 vs. zona configurable) | `PENDIENTE DE DECISIÓN` | Propietario (`MOV-002`, `CIC-021`) | Sigue sin decisión expresa del propietario. |
-| Consolidación `MOV` 6a (cuestión abierta 3) | Movimientos `Sin ciclo asignable` (`CIC-016`, `SPEC04 AC-14`) frente al bloqueo directo de altas, modificaciones y anulaciones en `CIC-023` (solo ciclo actual y anterior, sin excepciones) | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-016`, `CIC-023`) | Contradicción/ambigüedad pendiente sobre si los hechos anteriores al primer inicio quedan bloqueados. |
-| Consolidación `MOV` 6a (cuestión abierta 4) | Efectos indirectos sobre ciclos antiguos (p. ej. cambios de `SAL`/`CLA` o futuras devoluciones tardías) frente al bloqueo de cambios directos en `CIC-023` | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-010`, `CIC-023`) | Confirmar que los cambios indirectos siguen marcando ciclos antiguos como `Pendiente de revisión` aunque estén bloqueados para cambios directos. |
+| Consolidación final `MOV` 6a (fecha civil de referencia) | Fecha civil del sistema en la zona horaria configurada para MyFinanzas (`Europe/Madrid`), común para Movimientos y Ciclos | `CUBIERTO` | `MOV-002`, `CIC-021` | Aprobado por el propietario; `MOV-002` y `CIC-021` alineados. |
+| Consolidación final `MOV` 6a (sin ciclo asignable) | Rechazo de todo Movimiento sin ciclo asignable; hechos anteriores al inicio mediante saldos de apertura | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-016` | `CIC-016` y `MOV-002` actualizados; `CIC-023` se mantiene sin excepciones. |
+| Consolidación final `MOV` 6a (efectos indirectos) | `CIC-023` restringe solo cambios directos de Movimientos; cambios de `SAL`, `CLA` o devoluciones tardías siguen marcando `Pendiente de revisión` (`CIC-010`) | `CUBIERTO` | `CIC-023`, `CIC-010` | No constituye excepción al bloqueo directo. |
 
 ---
 
@@ -153,14 +155,14 @@
 
 | Clasificación | Filas |
 | --- | ---: |
-| `CUBIERTO` | 54 |
+| `CUBIERTO` | 57 |
 | `SUSTITUIDO` | 1 |
-| `NO VIGENTE` | 11 |
+| `NO VIGENTE` | 13 |
 | `DIFERIDO` | 12 |
 | `FUERA DE MOV` | 10 |
-| `PENDIENTE DE DECISIÓN` | 3 |
+| `PENDIENTE DE DECISIÓN` | 0 |
 | `HUECO` | 0 |
-| **Total** | **91** |
+| **Total** | **93** |
 
 - **Criterios diferidos (`12` filas):**
   - `MOV` (Ola 6b — Referencias): `SPEC04 AC-07`, `SPEC04 AC-30`, `R1 Referencias`, `movement-impact.ts` (validación de Referencia), `Ledger §9` (obligatoriedad de Referencia), `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1 Referencias`).
@@ -168,5 +170,5 @@
   - `MOV` (Ola 6b — Conciliación): `R2` (conciliación de posiciones).
   - `DEU`: `SPEC04 AC-31` (reglas específicas de deuda), `R2` (`Amortización deuda`).
   - `PLA` / `COM` / `SAL-008`: `SPEC04 AC-33` (histórico mensual, ejecución presupuestaria y seguimiento de Comida).
-- **Pendientes de decisión (`3` filas):** fecha civil de referencia y su zona horaria (`MOV-002`), tratamiento de movimientos `Sin ciclo asignable` bajo `CIC-023`, y alcance de efectos indirectos sobre ciclos antiguos frente a `CIC-023`.
+- **Pendientes de decisión:** `0`.
 - **Huecos:** `0`.

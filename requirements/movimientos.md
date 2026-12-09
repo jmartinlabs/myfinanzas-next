@@ -10,9 +10,9 @@ Un Movimiento representa un hecho económico real ya ejecutado (entrada, salida,
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-002 — Fecha civil real e importe monetario del Movimiento
-Todo Movimiento registra una fecha civil real del hecho económico (no futura respecto a la fecha civil actual de referencia), a partir de la cual se determina automáticamente su asignación a un ciclo (`CIC-016`), y un importe en euros (`EUR`) estrictamente positivo con exactitud al céntimo y sin redondeo silencioso.
+Todo Movimiento registra una fecha civil real del hecho económico (no futura respecto a la fecha civil del sistema en la zona horaria configurada para MyFinanzas, `Europe/Madrid` en esta instalación) con un ciclo asignable (`CIC-016`), rechazándose todo Movimiento sin ciclo asignable, y un importe en euros (`EUR`) estrictamente positivo con exactitud al céntimo y sin redondeo silencioso.
 
-- [ ] Revisado y aprobado por el propietario
+- [x] Revisado y aprobado por el propietario
 
 ## MOV-003 — Tipo, estado y referencias estructurales del Movimiento
 Todo Movimiento registra un `Tipo de movimiento`, un estado (`Vigente` o `Anulado`), un Saldo de origen, un Saldo de destino y, según su tipo, la `Partida` correspondiente (`CLA-001`). Cuando incluye `Partida`, su `Subcategoría` y `Categoría` se derivan de ella sin duplicarse.
@@ -50,9 +50,9 @@ Una `Transferencia` representa un traslado real de dinero entre dos Saldos ordin
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-011 — Operaciones de inversión y carteras de inversión
-Los Saldos de naturaleza `Cartera de inversión` se controlan mediante valoración global manual opcional (`SAL-003`, `SAL-007`), sin crear un maestro adicional. Los flujos de dinero asociados se registran sobre cuentas de `Efectivo` asociando obligatoriamente una `Cartera de inversión` existente:
-- `Inversión`: salida real de dinero desde cualquier Saldo ordinario activo de naturaleza `Efectivo` con `Permite salida a Exterior = Sí`, con independencia de su `Finalidad` (`SAL-004`), hacia `Exterior`, asociada a una `Cartera de inversión`.
-- `Recuperación de inversión`: entrada real de dinero desde `Exterior` hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`, asociada a una `Cartera de inversión`.
+Los Saldos de naturaleza `Cartera de inversión` se controlan mediante valoración global manual opcional (`SAL-003`, `SAL-007`), sin crear un maestro adicional. En `Inversión` y `Recuperación de inversión`, la `Cartera de inversión` asociada es una relación adicional obligatoria y nunca actúa como origen ni destino del Movimiento; su valoración global es manual, opcional e independiente de las aportaciones y recuperaciones:
+- `Inversión`: salida real de dinero desde cualquier Saldo ordinario activo de naturaleza `Efectivo` con `Permite salida a Exterior = Sí`, con independencia de su `Finalidad` (`SAL-004`), hacia `Exterior`, con una `Cartera de inversión` asociada.
+- `Recuperación de inversión`: entrada real de dinero desde `Exterior` hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`, con una `Cartera de inversión` asociada.
 
 Ninguno de estos dos tipos admite `Partida` y ninguno computa como ingreso ni gasto económico ordinario.
 
@@ -74,7 +74,7 @@ Se permite corregir cualquier dato de un Movimiento en estado `Vigente` excepto 
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-015 — Rechazo íntegro de operaciones inválidas
-Se rechaza de forma íntegra y sin efectos parciales, informando del motivo, cualquier registro o modificación de un Movimiento que incumpla las reglas vigentes de este catálogo sin duplicarlas (`MOV-002`, `MOV-003`, `MOV-007`..`MOV-009`, `MOV-011`..`MOV-014`, `CIC-023`), así como cualquier intento de borrado físico.
+Se rechaza de forma íntegra y sin efectos parciales, informando del motivo, cualquier registro o modificación de un Movimiento que incumpla las reglas vigentes de este catálogo sin duplicarlas (`MOV-002`, `MOV-003`, `MOV-007`..`MOV-009`, `MOV-011`..`MOV-014`, `CIC-016`, `CIC-023`), así como cualquier intento de borrado físico.
 
 - [x] Revisado y aprobado por el propietario
 
