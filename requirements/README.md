@@ -44,8 +44,8 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `CIC` | Ciclos | [`ciclos.md`](ciclos.md) | Vigente |
 | `PLA` | Planificación | [`planificacion.md`](planificacion.md) | Vigente para `Partida` y modelo D′ (`CLA-006`, `CLA-007` trasladados); reglas de financiación pendientes |
 | `NOM` | Nómina | [`nomina.md`](nomina.md) | Sembrado y aprobado; NOM-012 pendiente de definición |
-| `ANT` | Anticipos | `anticipos.md` | Área de dominio sin maestro independiente (referencia subtipos de `MOV`) |
-| `CMP` | Gastos compartidos | `gastos-compartidos.md` | Área de dominio sin maestro independiente (referencia subtipos de `MOV`) |
+| `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
+| `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | `comida.md` | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
