@@ -77,7 +77,7 @@ El mes financiado identifica el mes y año naturales a los que da cobertura fina
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-015 — Duración real en ciclos con fin y provisional configurable en el abierto
-La duración real de un ciclo con fin temporal queda determinada exclusivamente por el intervalo cerrado entre su fecha de inicio y su fecha de fin derivada (`[Inicio, Fin]`), sin duración mínima fija ni coincidencia obligatoria con el mes natural. Para el último ciclo en estado `Abierto`, que carece de fecha de fin derivada, se utiliza una duración provisional configurable (30 días por defecto). Esta duración provisional no condiciona la validación del ciclo ni la asignación de movimientos.
+La duración real de un ciclo con fin temporal queda determinada exclusivamente por el intervalo cerrado entre su fecha de inicio y su fecha de fin derivada (`[Inicio, Fin]`), sin duración mínima fija ni coincidencia obligatoria con el mes natural. Para el último ciclo en estado `Abierto`, que carece de fecha de fin derivada, se utiliza una duración provisional configurable, con 30 días como valor predeterminado, para proyectar el fin del ciclo abierto y realizar previsiones. Superar la duración provisional no provoca el cierre automático del ciclo, los días restantes previstos nunca son negativos y esta duración provisional no condiciona la validación del ciclo ni la asignación de movimientos.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -102,7 +102,7 @@ Se rechaza de forma íntegra cualquier operación inválida sobre el maestro de 
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-021 — Referencia temporal del sistema y fecha de última actividad
-La referencia temporal del producto es la fecha actual del sistema, que determina el ciclo actual, el corte del ciclo abierto, los días transcurridos y el ritmo de gasto. El ciclo actual es el único ciclo cuya ventana contiene la fecha del sistema; si esta es anterior al primer inicio, no existe ciclo actual, y en el último ciclo `Abierto` el corte aplicable coincide con la fecha del sistema cuando es igual o posterior a su inicio. De forma independiente, se mantiene la fecha de última actividad (la fecha civil más reciente entre los hechos económicos reales disponibles) como indicador de actualidad de los datos, sin sustituir nunca a la fecha del sistema.
+La referencia temporal del producto es la fecha actual del sistema, que determina el ciclo actual, el corte del ciclo abierto, los días transcurridos y el ritmo de gasto; el ritmo de gasto utiliza los días transcurridos reales desde el inicio del ciclo hasta la fecha del sistema, sin limitarlos a la duración provisional. El ciclo actual es el único ciclo cuya ventana contiene la fecha del sistema; si esta es anterior al primer inicio, no existe ciclo actual, y en el último ciclo `Abierto` el corte aplicable coincide con la fecha del sistema cuando es igual o posterior a su inicio. De forma independiente, se mantiene la fecha de última actividad (la fecha civil más reciente entre los hechos económicos reales disponibles) como indicador de actualidad de los datos, sin sustituir nunca a la fecha del sistema.
 
 - [x] Revisado y aprobado por el propietario
 
