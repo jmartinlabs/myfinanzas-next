@@ -41,7 +41,7 @@ El saldo actual es un resultado derivado en vivo, nunca editable directamente ni
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-008 — Posición a fecha de corte y relación con el ciclo
-El sistema permite consultar la posición de un Saldo en una fecha determinada cuando exista información suficiente, y los informes pueden utilizar esa capacidad para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha hasta esa fecha inclusive, excluyendo los posteriores y sin doble cómputo; antes de la `Fecha apertura` no se presenta posición (`SAL-009`). Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
 
 - **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
 
@@ -53,17 +53,17 @@ No deben presentarse posiciones anteriores a la `Fecha apertura` de un Saldo, si
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-010 — Signos admitidos, precisión monetaria y rechazo de datos inválidos
-Los importes monetarios de Saldos admiten valores positivos, cero y negativos cuando representen posiciones reales, con exactitud al céntimo y sin redondeo silencioso. Se rechaza de forma íntegra cualquier dato estructural o financieramente inválido, como importes mal formados o fechas civiles inexistentes.
+Los importes monetarios de Saldos admiten valores positivos, cero y negativos cuando representen posiciones reales, con exactitud al céntimo y sin redondeo silencioso. Se rechaza de forma íntegra cualquier dato estructuralmente inválido, como importes mal formados, exceso de precisión decimal o fechas civiles inexistentes.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-011 — Ciclo de vida sin borrado físico
-Un Saldo nunca se elimina físicamente. Se permite desactivar (`Inactiva`) un Saldo aunque tenga dinero, sin exigir saldo cero ni generar movimientos ficticios; si su último valor conocido es distinto de cero, se muestra una advertencia cancelable con el importe e indicando que dejará de computar en la posición financiera actual. La desactivación excluye el Saldo de nuevas selecciones operativas conservando intactos su identidad, su historial y sus relaciones, y exige resolver antes cualquier dependencia activa que quedase inoperable. La reactivación devuelve el Saldo a `Activa` conservando su identidad, su apertura y sus relaciones, sin crear hechos nuevos ni reabrir ciclos.
+Un Saldo nunca se elimina físicamente. Se permite desactivar (`Inactiva`) un Saldo aunque tenga dinero, sin exigir saldo cero ni generar movimientos ficticios; si su último valor conocido es distinto de cero, se muestra una advertencia cancelable con el importe e indicando que dejará de computar en la posición financiera actual. La desactivación excluye el Saldo de nuevas selecciones operativas conservando intactos su identidad, su historial y sus relaciones, y exige resolver antes cualquier dependencia activa que quedase inoperable (cualquier operación o relación vigente que necesite seleccionar ese Saldo y no tuviera sustituto válido). La reactivación devuelve el Saldo a `Activa` conservando su identidad, su apertura y sus relaciones, sin crear hechos nuevos ni reabrir ciclos.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-012 — Modificación ordinaria e inmutabilidad de naturaleza con uso
-Se permite modificar el nombre y los atributos financieros de un Saldo conservando su identidad y su historial, reflejándose el nombre vigente en los informes vivos. No se permite cambiar la naturaleza de un Saldo que ya tenga operaciones registradas; para representar otra realidad financiera debe desactivarse y crearse uno nuevo. Toda modificación con efecto financiero se rige por las reglas de advertencia simple y marcado de ciclos afectados definidas en el área de Ciclos (`CIC-007`..`CIC-010`), sin duplicarlas.
+Se permite modificar el nombre y los atributos financieros de un Saldo conservando su identidad y su historial, reflejándose el nombre vigente en los informes vivos; las modificaciones nunca reescriben la validez de los hechos históricos. No se permite cambiar la naturaleza de un Saldo que ya tenga operaciones registradas (cualquier Movimiento u operación de inversión vinculado al Saldo); para representar otra realidad financiera debe desactivarse y crearse uno nuevo. Toda modificación con efecto financiero se rige por las reglas de advertencia simple y marcado de ciclos afectados definidas en el área de Ciclos (`CIC-007`..`CIC-010`), sin duplicarlas.
 
 - [x] Revisado y aprobado por el propietario
 
