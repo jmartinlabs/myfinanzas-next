@@ -15,23 +15,26 @@ Decisión del propietario registrada en `myfinanzas-next#4#issuecomment-75314026
 
 ## 1. Inventario por área de catálogo
 
-| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo |
+> Los recuentos de fuentes V1 (`Specs / Docs / Inv`, `Issues / Decisiones`, `Código`, `Pruebas`) corresponden al inventario inicial de Ola 1 (`bbdbe2ef`); la columna `Estado en catálogo` refleja el estado vigente en [`requirements/README.md`](../../requirements/README.md) (`main`, `52037f2`).
+
+| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo (`main`, `52037f2`) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `SAL` | Saldos | `saldos.md` | 4 | 0 | 1 | 1 | Pendiente de contenido |
-| `CLA` | Clasificación | `clasificacion.md` | 4 | 0 | 1 | 1 | Pendiente de contenido |
-| `MOV` | Movimientos | `movimientos.md` | 20 | 25 | 1 | 1 | Pendiente de contenido |
-| `CIC` | Ciclos | `ciclos.md` | 8 | 0 | 1 | 1 | Pendiente de contenido |
-| `PLA` | Planificación | `planificacion.md` | 20 | 24 | 1 | 1 | Pendiente de contenido |
-| `NOM` | Nómina | `nomina.md` | 4 | 1 | 1 | 1 | Sembrado (NOM-001..014; NOM-012 pendiente) |
-| `ANT` | Anticipos | `anticipos.md` | 18 | 6 | 1 | 1 | Pendiente de contenido |
-| `CMP` | Gastos compartidos | `gastos-compartidos.md` | 15 | 21 | 1 | 1 | Pendiente de contenido |
+| `SAL` | Saldos | `saldos.md` | 4 | 0 | 1 | 1 | Vigente (`SAL-001..004`, `SAL-006..013`) |
+| `CLA` | Clasificación | `clasificacion.md` | 4 | 0 | 1 | 1 | Vigente (`CLA-001..005`, `CLA-008..010`, `CLA-013`; jerarquía de 2 niveles para gastos, sin `Partida`) |
+| `MOV` | Movimientos | `movimientos.md` | 20 | 25 | 1 | 1 | Vigente (`MOV-001..009`, `MOV-011..016`; 6 tipos base y subtipos cerrados) |
+| `REF` | Referencias | `referencias.md` | — | — | — | — | Vigente (`REF-001`, `REF-003..006`, `REF-009..015`; fuentes V1 inventariadas en `MOV`/`N/A`) |
+| `CIC` | Ciclos | `ciclos.md` | 8 | 0 | 1 | 1 | Vigente (`CIC-001..019`, `CIC-021..023`) |
+| `PLA` | Planificación | `planificacion.md` | 20 | 24 | 1 | 1 | Vigente para `Partida` y modelo D′ (`CLA-006`, `CLA-007` trasladados, `PLA-001..002`); reglas de financiación pendientes |
+| `NOM` | Nómina | `nomina.md` | 4 | 1 | 1 | 1 | Vigente (`NOM-001..011`, `NOM-014`; `NOM-012` pendiente de definición; `NOM-013` retirado) |
+| `ANT` | Anticipos | `anticipos.md` | 18 | 6 | 1 | 1 | Vigente; sin maestro independiente (`ANT-001..005`, referencia subtipos de `MOV`) |
+| `CMP` | Gastos compartidos | `gastos-compartidos.md` | 15 | 21 | 1 | 1 | Vigente; sin maestro independiente (`CMP-001..005`, referencia subtipos de `MOV`) |
 | `COM` | Comida | `comida.md` | 7 | 19 | 1 | 1 | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | 13 | 0 | 1 | 1 | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | 15 | 0 | 1 | 1 | Pendiente de contenido |
-| `INF` | Informes | `informes.md` | 75 | 10 | 1 | 1 | Sembrado (INF-001..004) |
+| `INF` | Informes | `informes.md` | 75 | 10 | 1 | 1 | Vigente (`INF-001..009`; reglas avanzadas pendientes de su ola) |
 | `ADM` | Administración | `administracion.md` | 2 | 0 | 1 | 1 | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | 19 | 2 | 0 | 0 | Pendiente de contenido |
-| `GAR` | Garantías | `garantias.md` | 0 | 0 | 0 | 0 | Sin fuentes en V1 |
+| `GAR` | Garantías | `garantias.md` | 0 | 0 | 0 | 0 | Pendiente de contenido (sin fuentes en V1) |
 | `VIA` | Viajes | `viajes.md` | 4 | 0 | 0 | 0 | Pendiente de contenido |
 | `EVE` | Eventos | `eventos.md` | 4 | 0 | 0 | 0 | Pendiente de contenido |
 | `VEH` | Vehículos | `vehiculos.md` | 8 | 0 | 1 | 1 | Pendiente de contenido |
@@ -131,7 +134,7 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | specs/10-plan-anual-testplan.md | PLA | testplan | `bbdbe2ef` | `specs/10-plan-anual-testplan.md:L1` | pendiente | modificar | Estado declarado: no declarado. |
 | specs/11-nomina-prevision-brainstorming.md | NOM | brainstorming | `bbdbe2ef` | `specs/11-nomina-prevision-brainstorming.md:L3` | pendiente | modificar | Estado declarado: vigente. |
 | specs/11-nomina-prevision-progress.md | NOM | progress | `bbdbe2ef` | `specs/11-nomina-prevision-progress.md:L1` | pendiente | modificar | Estado declarado: no declarado. |
-| specs/11-nomina-prevision-specification.md | NOM | specification | `bbdbe2ef` | `specs/11-nomina-prevision-specification.md:L3` | pendiente | modificar | Estado declarado: vigente. Parcialmente sembrado en requirements/nomina.md (NOM-001..014); NOM-012 y 1:1 pendientes. |
+| specs/11-nomina-prevision-specification.md | NOM | specification | `bbdbe2ef` | `specs/11-nomina-prevision-specification.md:L3` | pendiente | modificar | Estado declarado: vigente. Recuperado parcialmente en `requirements/nomina.md` (`NOM-001..011`, `NOM-014`, incluido 1:1 en `NOM-006`; `NOM-012` pendiente; `NOM-013` retirado). |
 | specs/11-nomina-prevision-testplan.md | NOM | testplan | `bbdbe2ef` | `specs/11-nomina-prevision-testplan.md:L1` | pendiente | modificar | Estado declarado: no declarado. |
 | specs/12-flujo-mensual-brainstorming.md | INF | brainstorming | `bbdbe2ef` | `specs/12-flujo-mensual-brainstorming.md:L3` | pendiente | conservar | Estado declarado: vigente. |
 | specs/12-flujo-mensual-progress.md | INF | progress | `bbdbe2ef` | `specs/12-flujo-mensual-progress.md:L1` | pendiente | conservar | Estado declarado: no declarado. |
@@ -528,7 +531,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
   - `specs/functional-reference-v5.11.md:L134-L147` (R6 — Informes, cierre y puesta en marcha) y `L483-L496` (E2.6).
   - Investigaciones en `specs/investigations/`: `05-r6-*`, `dt5-e48-e49-*`, `e45-*`, `e46-*`, `e47-*`, `e48-*`, `e49-*`, `e410-*`, `e411-*`, `e412-*`, `pendientes-readonly-*`.
   - Issues: `#424`, `#425`, `#427`, `#462`, `#547`, `#548`, `#549`, `#555`, `#610`, y `#627` (comentarios F1, F4.1, F4.2, F4.2.1, F4.2.2).
-  - Ya sembrado y aprobado en Next: `INF-001`..`INF-004` en [`requirements/informes.md`](../../requirements/informes.md).
+  - Ya vigente en Next (`main`, `52037f2`): `INF-001`..`INF-009` en [`requirements/informes.md`](../../requirements/informes.md).
 
 ## 6. Entradas pendientes
 
@@ -541,7 +544,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 5. **Confirmación de `N-A`/`Z-A` (`INF`):** Confirmar `No aplica` frente a `No disponible` y el tratamiento `coste esencial = 0 → mesesCubiertos = No disponible` (`myfinanzas-next#4`, `#627#issuecomment-7526119966`).
 6. **Presentación de informes y protagonismo visual en Inicio (`INF`):** Diferidos al diseño de informes; no son requisitos actuales (`myfinanzas-next#4`, `#627#issuecomment-7525992375` y `#627#issuecomment-7527906264`).
 7. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
-8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
+8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538` (devoluciones); la regularización de gastos compartidos (`#561`/`#576`) quedó resuelta en `CMP-001..005` (`main`, `52037f2`).
 
 > **Condición de retirada:** este ledger y las matrices de recuperación no se retiran al cerrar `#4` hasta que cada regla diferida de las secciones 7, 8 y 9 tenga un requisito de destino vigente en `main`. Una fila diferida sin destino es un hueco, no una cobertura.
 > **Trazabilidad (secciones 7–9):** las secciones 7, 8 y 9 son trazabilidad de decisiones y reglas diferidas durante `#4`; no constituyen reglas ni requisitos vigentes por sí mismas (la fuente normativa es `requirements/` en `main`).
@@ -620,7 +623,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Informes
 
-- Las particularidades del cálculo mensual y anual se definen aquí, no como atributo configurable de la categoría — estado: `pendiente de recuperación en su área`.
+- Las particularidades del cálculo mensual y anual se definen aquí, no como atributo configurable de la categoría — estado: `recuperada parcialmente en INF-003, INF-007 e INF-009 (vigente en main (52037f2)) y CLA-004 (sin atributos de cálculo en Categoría); métricas avanzadas de INF pendientes en su área`.
 - El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `sustituido y recuperado en CMP-003, CMP-004, INF-003 e INF-007 (vigente en main (52037f2)): admite resultados negativos sin suelo en cero y su reflejo en informes está cubierto por INF-003 e INF-007`.
 
 ### Planificación
