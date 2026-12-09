@@ -558,7 +558,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 | `TRA` | `SPEC38 AC-46` | En la migración desde V1, las fotografías legibles, ilegibles, incompletas o ausentes quedan en Pendiente con su causa, sin inventar cifras ni validaciones limpias. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-47` | En la migración, se preservan identidades y relaciones de reaperturas activas y vínculos de cierre en eventos legados antes de retirar las tablas antiguas. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-48` | En la migración, los metadatos de periodos históricos conservan identidad, componentes y procedencia sin crear estado validado de periodo ni asumir paridad foto/vivo. | pendiente de recuperación en su área |
-| `ANT` | Decisión del propietario (bloques 1 y 4) | El neto de anticipos al inicio del ciclo es un hecho histórico con significado propio y se conserva aunque no existan fotografías de cierre; su reanclaje o reacreditación al mover el inicio se define en el área Anticipos (2026-12-08, bloque 4). | pendiente de recuperación en su área |
+| `ANT` | Decisión del propietario (bloques 1 y 4) | El neto de anticipos al inicio del ciclo es un hecho histórico con significado propio y se conserva aunque no existan fotografías de cierre; su reanclaje o reacreditación al mover el inicio se define en el área Anticipos (2026-12-08, bloque 4). | sustituida por decisión del propietario (2026-12-09): no existen anticipos anteriores al inicio del seguimiento; el pendiente se calcula en vivo. Recuperada en `ANT-005` (lote pendiente de merge) |
 | `INV` | Decisión del propietario (bloques 1 y 4) | Las posiciones de inversión se conservan como hecho histórico del dominio, no como fotografía de cierre (2026-12-08, bloque 4). | pendiente de recuperación en su área |
 | `COM` | Decisión del propietario (bloques 1 y 4) | El saldo inicial de Comida no se introduce manualmente al abrir el ciclo; se controla mediante Movimientos (2026-12-08, bloque 1). | pendiente de recuperación en su área |
 
@@ -595,6 +595,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
 - No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
 - La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (PR #11, pendiente de merge a main); la valoración manual sigue pendiente en su área`.
+- El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003 y CMP-004 (lote pendiente de merge) e INF (pendiente de recuperación en su área)`.
 
 ### Informes y patrimonio
 
@@ -629,3 +630,12 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 ### Deudas
 
 - La vinculación entre Partidas y Deudas se define en el área de Deudas — estado: `pendiente de recuperación en su área`.
+
+### Modelo simplificado (2026-12-09)
+
+- Clasificación de dos niveles (`Categoría → Subcategoría`) — estado: `recuperada en CLA-003 (lote pendiente de merge)`.
+- `Partida` en `PLA` (modelo `D′`, separada de la clasificación) — estado: `recuperada en CLA-006, CLA-007, PLA-001 y PLA-002 (lote pendiente de merge)`.
+- `REF` genérica (`Referencia` transversal reutilizable) — estado: `recuperada en REF-001, REF-003..006 y REF-009..013 (lote pendiente de merge)`.
+- Subtipos con identidad (`Tipo` y `Subtipo` con código estable e inmutable) — estado: `recuperada en MOV-003, MOV-004, MOV-005 y MOV-006 (lote pendiente de merge)`.
+- Anticipo como transferencia (sin maestro independiente y con cálculo vivo de recuperaciones) — estado: `recuperada en MOV-006, MOV-009 y ANT-001..005 (lote pendiente de merge)`.
+- Amortización extraordinaria fuera del gasto (sin cómputo como gasto, sin `Partida` ni `Subcategoría`) — estado: `recuperada en MOV-006 y MOV-008 (lote pendiente de merge)`.
