@@ -32,9 +32,9 @@ Las guardias están incluidas en la nómina `Ordinaria` y contempladas en su est
 - [x] Revisado y aprobado por el propietario
 
 ## NOM-006 — Asociación bancaria 1:1 entre paga e ingreso
-La asociación entre paga y movimiento bancario de ingreso es estrictamente 1:1: una paga tiene como máximo un ingreso asociado y un ingreso tiene como máximo una paga asociada. Un ingreso bancario sin paga asociada sigue siendo un hecho bancario válido y no genera asociación inventada.
+La asociación entre paga y movimiento bancario de ingreso es estrictamente 1:1: una paga tiene como máximo un ingreso asociado y un ingreso tiene como máximo una paga asociada. Un ingreso bancario sin paga asociada sigue siendo un hecho bancario válido y no genera asociación inventada. La asociación exige compatibilidad estricta con el `Subtipo` del `Ingreso` (`MOV-006`, `MOV-007`): el `Subtipo` `Nómina` solo puede asociarse con una paga `Ordinaria`, y el `Subtipo` `Bonus` solo con una paga `Bonus`; el `Subtipo` `Intereses` y la ausencia de subtipo (`Subtipo` vacío) no admiten asociación salarial.
 
-- **Por qué:** Garantiza un vínculo directo, único y verificable entre cada paga y su ingreso bancario.
+- **Por qué:** Garantiza un vínculo directo, único y verificable entre cada paga y su ingreso bancario sin depender de clasificación económica ni de texto libre.
 
 - [x] Revisado y aprobado por el propietario
 

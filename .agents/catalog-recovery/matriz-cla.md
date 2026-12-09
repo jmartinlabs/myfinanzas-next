@@ -17,12 +17,12 @@
 
 | Criterio | Sección | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
-| `SPEC02 AC-01` | `Acceptance checks` | `CUBIERTO` | `CLA-001`, `CLA-002`, `CLA-003` | Alta en los tres niveles (`Categoría`, `Subcategoría`, `Partida`) con ID estable y cadena única por ID. |
+| `SPEC02 AC-01` | `Acceptance checks` | `CUBIERTO` | `CLA-001`, `CLA-002`, `CLA-003`, `CLA-006` | Alta en dos niveles (`Categoría`, `Subcategoría`) en `CLA` para gastos y `Partida` independiente en `PLA` (`CLA-006`). |
 | `SPEC02 AC-02 (unicidad y no reutilización)` | `Acceptance checks` | `CUBIERTO` | `CLA-002` | Identificadores únicos y nunca reutilizables, sin imponer formatos técnicos. |
 | `SPEC02 AC-02 (concurrencia y formato >999)` | `Acceptance checks` | `FUERA DE CLA` | `Infra / Diseño` | Generación atómica concurrente y formato técnico de identificadores. |
 | `SPEC02 AC-03` | `Acceptance checks` | `CUBIERTO` | `CLA-002`, `CLA-008` | Renombrar conserva ID y refleja nombre vigente en consultas vivas. |
 | `SPEC02 AC-04` | `Acceptance checks` | `CUBIERTO` | `CLA-013` | Rechazo íntegro sin escritura parcial ante padre inexistente. |
-| `SPEC02 AC-05` | `Acceptance checks` | `CUBIERTO` | `CLA-003`, `CLA-006` | `Categoría` derivada desde `Subcategoría` en `Partida`, sin copias independientes editables. |
+| `SPEC02 AC-05` | `Acceptance checks` | `CUBIERTO` | `CLA-003`, `CLA-006` | `Categoría` derivada desde `Subcategoría` en `CLA-003`; `Partida` independiente en `PLA` (`CLA-006`), sin copias independientes editables. |
 | `SPEC02 AC-06` | `Acceptance checks` | `CUBIERTO` | `CLA-004`, `CLA-005`, `CLA-006`, `CLA-007` | Cada nivel contiene solo sus atributos propios vigentes; planificación en `PLA`. |
 | `SPEC02 AC-07` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-004`) | Eliminado el atributo `Grupo` de `Categoría` sin sucesor. |
 | `SPEC02 AC-08 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
@@ -47,10 +47,10 @@
 | `SPEC02 AC-21 (vínculo Presupuesto)` | `Acceptance checks` | `SUSTITUIDO` | `CLA-006` | Sustituido por el modelo **D′** (maestro único de Partidas y Presupuestos, sin vínculo independiente a Presupuesto). |
 | `SPEC02 AC-21 (vínculo Deuda)` | `Acceptance checks` | `DIFERIDO` | `DEU` | Las reglas de vinculación de `Partida` con `Deudas` se definen en `DEU`. |
 | `SPEC02 AC-22 (obligatoriedad en Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-012` retirado) | Eliminada la obligatoriedad de referencias determinada por `Categoría`. |
-| `SPEC02 AC-22 (obligatoriedad en operaciones)` | `Acceptance checks` | `DIFERIDO` | `MOV` | La obligatoriedad de referencias se traslada a Movimientos y áreas funcionales. |
+| `SPEC02 AC-22 (obligatoriedad en operaciones)` | `Acceptance checks` | `CUBIERTO` | `REF-011` | La obligatoriedad de referencias se consolida en `REF-011` por `Tipo` y `Subtipo` de Movimiento. |
 | `SPEC02 AC-23` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-014`) | Retirado `CLA-014` sin sustituto al desaparecer los atributos de `Categoría` cuya ausencia regulaba. |
 | `SPEC02 AC-24 (herencia desde Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-012` retirado) | Eliminada la obligatoriedad de referencias determinada por `Categoría`. |
-| `SPEC02 AC-24 (validación y matriz en operaciones)` | `Acceptance checks` | `DIFERIDO` | `MOV` | Obligatoriedad, validación operativa y matriz de tipos de Referencia trasladadas a Movimientos y áreas funcionales. |
+| `SPEC02 AC-24 (validación y matriz en operaciones)` | `Acceptance checks` | `CUBIERTO` | `REF-011`, `REF-012` | Obligatoriedad y validación operativa consolidadas en `REF-011` y `REF-012` (sin `Tipo` ni fichas en `REF`). |
 | `SPEC02 AC-25` | `Acceptance checks` | `DIFERIDO` | `ANT`, `CMP` | Reglas específicas de operaciones de Anticipo y Gasto compartido. |
 | `SPEC02 AC-26 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
 | `SPEC02 AC-26 (reglas de agregación e informes)` | `Acceptance checks` | `DIFERIDO` | `INF`, `CMP`, `PLA` | Reglas económicas, de agregación y ejecución de informes trasladadas a sus áreas. |
@@ -99,14 +99,14 @@
 
 | Clasificación | Filas |
 | --- | ---: |
-| `CUBIERTO` | 25 |
+| `CUBIERTO` | 27 |
 | `SUSTITUIDO` | 3 |
 | `NO VIGENTE` | 14 |
-| `DIFERIDO` | 10 |
+| `DIFERIDO` | 8 |
 | `FUERA DE CLA` | 9 |
 | `HUECO` | 0 |
 | **Total** | **61** |
 
-- **Criterios diferidos a otras áreas (`10` filas):** `MOV` (`SPEC02 AC-22`, `AC-24`, `R1` Referencias — Ola 6b), `MOV`/`INF`/`PLA` (evidencias `E1.2` agregación y exigencia de Referencia), `INF`/`CMP`/`PLA` (`SPEC02 AC-26`), `DEU` (`SPEC02 AC-21` Deuda, `R1` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
+- **Criterios diferidos a otras áreas (`8` filas):** `MOV` (`R1` Referencias), `MOV`/`INF`/`PLA` (evidencias `E1.2` agregación y exigencia de Referencia), `INF`/`CMP`/`PLA` (`SPEC02 AC-26`), `DEU` (`SPEC02 AC-21` Deuda, `R1` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
 - **Pendientes de decisión:** `0`.
 - **Huecos:** `0`.
