@@ -61,7 +61,7 @@ Se rechaza de forma íntegra y sin efectos parciales, informando claramente del 
 - [x] Revisado y aprobado por el propietario
 
 ## REF-014 — Alta de Referencia desde el registro de Movimientos
-Durante el flujo de registro de un `Movimiento` que admita o requiera `Referencia` (`REF-011`), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`).
+Durante el flujo de registro de un `Movimiento` en el que el usuario selecciona la `Referencia` (`REF-011`: obligatoria en `Anticipo` y `Gasto compartido`, y opcional en `Ingreso` y `Gasto` ordinario), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`). En `Recuperación de anticipo` y `Recuperación de gasto compartido`, la `Referencia` se hereda automáticamente de la operación original (`REF-011`) y no puede crearse ni seleccionarse durante el registro.
 
 - [x] Revisado y aprobado por el propietario
 
