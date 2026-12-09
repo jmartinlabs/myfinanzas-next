@@ -558,7 +558,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 | `TRA` | `SPEC38 AC-46` | En la migración desde V1, las fotografías legibles, ilegibles, incompletas o ausentes quedan en Pendiente con su causa, sin inventar cifras ni validaciones limpias. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-47` | En la migración, se preservan identidades y relaciones de reaperturas activas y vínculos de cierre en eventos legados antes de retirar las tablas antiguas. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-48` | En la migración, los metadatos de periodos históricos conservan identidad, componentes y procedencia sin crear estado validado de periodo ni asumir paridad foto/vivo. | pendiente de recuperación en su área |
-| `ANT` | Decisión del propietario (bloques 1 y 4) | El neto de anticipos al inicio del ciclo es un hecho histórico con significado propio y se conserva aunque no existan fotografías de cierre; su reanclaje o reacreditación al mover el inicio se define en el área Anticipos (2026-12-08, bloque 4). | sustituida por decisión del propietario (2026-12-09): no existen anticipos anteriores al inicio del seguimiento; el pendiente se calcula en vivo. Recuperada en `ANT-005` (lote pendiente de merge) |
+| `ANT` | Decisión del propietario (bloques 1 y 4) | El neto de anticipos al inicio del ciclo es un hecho histórico con significado propio y se conserva aunque no existan fotografías de cierre; su reanclaje o reacreditación al mover el inicio se define en el área Anticipos (2026-12-08, bloque 4). | sustituida por decisión del propietario (2026-12-09): no existen anticipos anteriores al inicio del seguimiento; el pendiente se calcula en vivo. Recuperada en `ANT-005` (vigente en `main` (`52037f2`)) |
 | `INV` | Decisión del propietario (bloques 1 y 4) | Las posiciones de inversión se conservan como hecho histórico del dominio, no como fotografía de cierre (2026-12-08, bloque 4). | pendiente de recuperación en su área |
 | `COM` | Decisión del propietario (bloques 1 y 4) | El saldo inicial de Comida no se introduce manualmente al abrir el ciclo; se controla mediante Movimientos (2026-12-08, bloque 1). | pendiente de recuperación en su área |
 
@@ -569,15 +569,15 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Movimientos
 
-- Eliminar el modelo de doble movimiento de los terminales — estado: `recuperada en MOV-008 (PR #11, pendiente de merge a main; ver también SAL-004 en main)`.
-- Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `recuperada en MOV-009 (PR #11, pendiente de merge a main)`.
-- Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `recuperada en MOV-008 y MOV-009 (PR #11, pendiente de merge a main)`.
-- Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `recuperada en MOV-006 y MOV-011 (PR #11, pendiente de merge a main)`.
-- No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `recuperada en MOV-012 (PR #11, pendiente de merge a main)`.
-- No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `recuperada en MOV-012 (PR #11, pendiente de merge a main)`.
-- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área (tipo base en MOV-006, PR #11; reglas específicas pendientes en Deudas)`.
-- No se admite ningún Movimiento sin ciclo asignable; los hechos anteriores al inicio del seguimiento se representan con saldos de apertura — estado: `recuperada en MOV-002 (PR #11, pendiente de merge a main) y CIC-016 (main)`.
-- Bloqueo histórico: altas, modificaciones y anulaciones de Movimientos solo en el ciclo actual y el anterior — estado: `recuperada en CIC-023 (PR #11, pendiente de merge a main)`.
+- Eliminar el modelo de doble movimiento de los terminales — estado: `recuperada en MOV-008 (vigente en main (1a6fcfa); ver también SAL-004 en main)`.
+- Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `recuperada en MOV-009 (vigente en main (1a6fcfa))`.
+- Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `recuperada en MOV-008 y MOV-009 (vigente en main (1a6fcfa))`.
+- Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `recuperada en MOV-006 y MOV-011 (vigente en main (1a6fcfa))`.
+- No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `recuperada en MOV-012 (vigente en main (1a6fcfa))`.
+- No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `recuperada en MOV-012 (vigente en main (1a6fcfa))`.
+- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área (tipo base en MOV-006, vigente en main (1a6fcfa); reglas específicas pendientes en Deudas)`.
+- No se admite ningún Movimiento sin ciclo asignable; los hechos anteriores al inicio del seguimiento se representan con saldos de apertura — estado: `recuperada en MOV-002 (vigente en main (1a6fcfa)) y CIC-016 (main)`.
+- Bloqueo histórico: altas, modificaciones y anulaciones de Movimientos solo en el ciclo actual y el anterior — estado: `recuperada en CIC-023 (vigente en main (1a6fcfa))`.
 
 ### Comida
 
@@ -594,8 +594,8 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Identificación opcional del activo asociado y valoración global manual opcional por bróker o cartera — estado: `pendiente de recuperación en su área`.
 - El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
 - No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
-- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (PR #11, pendiente de merge a main); la valoración manual sigue pendiente en su área`.
-- El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003 y CMP-004 (lote pendiente de merge) e INF (pendiente de recuperación en su área)`.
+- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa)); la valoración manual sigue pendiente en su área`.
+- El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003 y CMP-004 (vigente en main (52037f2)) e INF (pendiente de recuperación en su área)`.
 
 ### Informes y patrimonio
 
@@ -613,7 +613,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Movimientos
 
-- El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `recuperada en MOV-005 (PR #11, pendiente de merge a main)`.
+- El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `recuperada en MOV-005 (vigente en main (1a6fcfa))`.
 - La obligatoriedad de referencia se decide por la operación y el caso funcional, no por la categoría — estado: `pendiente de recuperación en su área`.
 
 ### Informes
@@ -633,9 +633,9 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Modelo simplificado (2026-12-09)
 
-- Clasificación de dos niveles (`Categoría → Subcategoría`) — estado: `recuperada en CLA-003 (lote pendiente de merge)`.
-- `Partida` en `PLA` (modelo `D′`, separada de la clasificación) — estado: `recuperada en CLA-006, CLA-007, PLA-001 y PLA-002 (lote pendiente de merge)`.
-- `REF` genérica (`Referencia` transversal reutilizable) — estado: `recuperada en REF-001, REF-003..006 y REF-009..013 (lote pendiente de merge)`.
-- Subtipos con identidad (`Tipo` y `Subtipo` con código estable e inmutable) — estado: `recuperada en MOV-003, MOV-004, MOV-005 y MOV-006 (lote pendiente de merge)`.
-- Anticipo como transferencia (sin maestro independiente y con cálculo vivo de recuperaciones) — estado: `recuperada en MOV-006, MOV-009 y ANT-001..005 (lote pendiente de merge)`.
-- Amortización extraordinaria fuera del gasto (sin cómputo como gasto, sin `Partida` ni `Subcategoría`) — estado: `recuperada en MOV-006 y MOV-008 (lote pendiente de merge)`.
+- Clasificación de dos niveles (`Categoría → Subcategoría`) — estado: `recuperada en CLA-003 (vigente en main (52037f2))`.
+- `Partida` en `PLA` (modelo `D′`, separada de la clasificación) — estado: `recuperada en CLA-006, CLA-007, PLA-001 y PLA-002 (vigente en main (52037f2))`.
+- `REF` genérica (`Referencia` transversal reutilizable) — estado: `recuperada en REF-001, REF-003..006 y REF-009..013 (vigente en main (52037f2))`.
+- Subtipos con identidad (`Tipo` y `Subtipo` con código estable e inmutable) — estado: `recuperada en MOV-003, MOV-004, MOV-005 y MOV-006 (vigente en main (52037f2))`.
+- Anticipo como transferencia (sin maestro independiente y con cálculo vivo de recuperaciones) — estado: `recuperada en MOV-006, MOV-009 y ANT-001..005 (vigente en main (52037f2))`.
+- Amortización extraordinaria fuera del gasto (sin cómputo como gasto, sin `Partida` ni `Subcategoría`) — estado: `recuperada en MOV-006 y MOV-008 (vigente en main (52037f2))`.
