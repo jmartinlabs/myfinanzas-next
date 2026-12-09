@@ -20,8 +20,8 @@
 
 | Criterio | Sección | Clasificación | Destino | Nota breve |
 | --- | --- | --- | --- | --- |
-| `SPEC04 AC-01 (Ingreso con Subtipo)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, consolidación 6a (`MOV-003`, `MOV-007`) | Eliminado `Subtipo`; `Ingreso` pasa a exigir `Partida` obligatoria (`MOV-007`). |
-| `SPEC04 AC-01 (estructura de Ingreso)` | `Acceptance checks` | `CUBIERTO` | `MOV-007` | `Ingreso` desde `Exterior` a receptor `Efectivo` activo con `Partida` obligatoria. |
+| `SPEC04 AC-01 (Ingreso con Subtipo)` | `Acceptance checks` | `CUBIERTO` | `MOV-006`, `MOV-007` | `Subtipo` cerrado reintroducido en el modelo simplificado (`Nómina`, `Bonus`, `Intereses`, o vacío); `Ingreso` sin `Partida` ni clasificación. |
+| `SPEC04 AC-01 (estructura de Ingreso)` | `Acceptance checks` | `CUBIERTO` | `MOV-007` | `Ingreso` desde `Exterior` a receptor `Efectivo` activo, sin `Partida` ni clasificación y con `Subtipo` opcional. |
 | `SPEC04 AC-02` | `Acceptance checks` | `CUBIERTO` | `MOV-008` | `Gasto` con `Partida` (`Single` o `Hija`, nunca `Padre`), salida a `Exterior` y sin exigir financiación planificada ni presupuesto. |
 | `SPEC04 AC-03` | `Acceptance checks` | `CUBIERTO` | `MOV-008`, `MOV-015`, `SAL-004`, `SAL-013` | Bloqueo de salida a `Exterior` sin `Permite salida a Exterior = Sí`, sin inferir ni convertir ausencia en verdadero/falso. |
 | `SPEC04 AC-04 (elegibilidad de Saldos)` | `Acceptance checks` | `CUBIERTO` | `MOV-007`, `MOV-008`, `MOV-009`, `MOV-011`, `MOV-015` | Reglas de origen/destino por tipo y selección exclusiva de Saldos activos de naturaleza `Efectivo` (y `Cartera de inversión` asociada en inversión). |
@@ -31,8 +31,8 @@
 | `SPEC04 AC-06 (importe positivo)` | `Acceptance checks` | `CUBIERTO` | `MOV-002`, `MOV-015` | Rechazo de importe cero o negativo; los movimientos exigen importe estrictamente positivo. |
 | `SPEC04 AC-06 (operativa de devolución)` | `Acceptance checks` | `DIFERIDO` | `MOV` (Devoluciones — Ola 6b) | La operativa específica de devoluciones de compras queda fuera de esta sub-ola. |
 | `SPEC04 AC-07 (Referencia por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-004`, `CLA-012`) | Eliminada la obligatoriedad de Referencia determinada por `Categoría`. |
-| `SPEC04 AC-07 (exigencia de Referencia)` | `Acceptance checks` | `DIFERIDO` | `MOV` (Referencias — Ola 6b) | El sistema de Referencias y su obligatoriedad por operación quedan fuera de esta sub-ola. |
-| `SPEC04 AC-08` | `Acceptance checks` | `CUBIERTO` | `MOV-003`, `MOV-015`, `CLA-001`, `CLA-003` | El hecho referencia únicamente la `Partida`; `Subcategoría`/`Categoría` se derivan (`Ingreso` también usa `Partida` tras eliminar `Subtipo`). |
+| `SPEC04 AC-07 (exigencia de Referencia)` | `Acceptance checks` | `CUBIERTO` | `REF-011`, `REF-012` | Consolidado en `REF` por `Tipo` y `Subtipo` de Movimiento (genérica, sin `Tipo` ni fichas). |
+| `SPEC04 AC-08` | `Acceptance checks` | `CUBIERTO` | `MOV-003`, `MOV-005`, `CLA-001`, `CLA-003` | `Gasto` referencia `Subcategoría` (con `Partida` opcional en `PLA`); `Ingreso` sin clasificación, identificado por `Subtipo`. |
 | `SPEC04 AC-09` | `Acceptance checks` | `CUBIERTO` | `MOV-007`, `MOV-008`, `MOV-009`, `SAL-007` | Posición de `Efectivo` calculada en vivo a partir de apertura más entradas menos salidas vigentes. |
 | `SPEC04 AC-10` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`MOV-012`, `SAL-007`) | La admisión de movimientos anteriores a `Fecha apertura` queda sustituida por su prohibición expresa (`MOV-012`). |
 | `SPEC04 AC-11` | `Acceptance checks` | `CUBIERTO` | `SAL-006`, `SAL-007`, `SAL-013` | `Saldo apertura` ausente actúa como cero neutro solo en cálculo sin mutar el dato ausente. |
@@ -88,11 +88,11 @@
 | --- | --- | --- | --- | --- |
 | Sistema EUR, continuidad entre ejercicios y separación hechos/maestros/cálculo | `R1` | `CUBIERTO` | `MOV-001`, `MOV-002`, `SAL-007`, `INF-005` | Movimientos como hechos reales en EUR; cálculo en vivo. |
 | Identidades únicas y estables sin reutilización; nombres editables no son clave | `R1` | `CUBIERTO` | `MOV-001`, `SAL-001`, `CLA-002` | Identidad inmutable de Movimientos, Saldos y Clasificación. |
-| `Partida` determina `Subcategoría` y `Categoría`; gasto válido sin Presupuesto | `R1` | `CUBIERTO` | `MOV-003`, `MOV-005`, `MOV-008`, `CLA-001`, `CLA-003` | Sin copias paralelas de jerarquía. |
+| `Partida` determina `Subcategoría` y `Categoría`; gasto válido sin Presupuesto | `R1` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-001`, `CLA-006`) | `Partida` pasa a `PLA` independiente de `CLA` y opcional solo en `Gasto`; `Gasto` válido sin Presupuesto en `MOV-008`. |
 | `Concepto` como texto libre que nunca clasifica (`Nota` eliminada) | `R1`, `R2` | `CUBIERTO` | `MOV-004`, `MOV-005`, `CLA-001` | Sin `tblConceptos` ni clasificación por descripción; `Nota` es `NO VIGENTE`. |
-| Referencias (`Anticipo`, `Gasto compartido`, `Viaje`, `Evento`, `Vehículo`) | `R1` | `DIFERIDO` | `MOV` (Referencias — Ola 6b), `ANT`, `CMP`, `VIA`, `EVE`, `VEH` | Fuera del alcance de la Ola 6a. |
-| `Ingreso`: `Exterior` → receptor `Efectivo`, `Subtipo` obligatorio | `R2` | `NO VIGENTE` | Decisión del propietario, consolidación 6a (`MOV-007`) | Eliminado `Subtipo`; sustituido por `Partida` obligatoria (`MOV-007`). |
-| `Gasto`: origen `Efectivo` con permiso Exterior → `Exterior`, `Partida` obligatoria | `R2` | `CUBIERTO` | `MOV-008` | `Partida` `Single` o `Hija`, nunca `Padre`; reconocido al ocurrir el hecho. |
+| Referencias (`Anticipo`, `Gasto compartido`, `Viaje`, `Evento`, `Vehículo`) | `R1` | `CUBIERTO` | `REF-001`..`REF-013`, `ANT`, `CMP` | Consolidado con `Referencia` genérica (sin `Tipo` ni fichas); anticipos y gastos compartidos en `ANT`, `CMP` y `MOV`. |
+| `Ingreso`: `Exterior` → receptor `Efectivo`, `Subtipo` obligatorio | `R2` | `CUBIERTO` | `MOV-006`, `MOV-007` | `Subtipo` opcional reintroducido (`Nómina`, `Bonus`, `Intereses` o vacío), sin `Partida` ni clasificación. |
+| `Gasto`: origen `Efectivo` con permiso Exterior → `Exterior`, `Partida` obligatoria | `R2` | `CUBIERTO` | `MOV-008` | `Subcategoría` obligatoria (`CLA-001`) y `Partida` opcional `Single` o `Hija` (`PLA`); reconocido al ocurrir el hecho. |
 | `Transferencia`: origen/destino distintos, sin `Partida`, sin ingreso ni gasto económico | `R2` | `CUBIERTO` | `MOV-009` | Mueve dinero real entre cuentas propias `Efectivo`. |
 | `Cuota ordinaria` de préstamos e hipotecas computa íntegramente como gasto | `R2` | `CUBIERTO` | `MOV-008` | El desglose de capital/intereses sobre principal corresponde a `DEU`. |
 | `Amortización deuda` (reglas de principal, intereses y vínculo deuda) | `R2` | `DIFERIDO` | `DEU` | El tipo base está en `MOV-006`; las reglas de deuda corresponden a `DEU`. |
@@ -120,12 +120,12 @@
 | --- | --- | --- | --- | --- |
 | Esquema e invariantes de fila (`id` inmutable, sin `DELETE`, `anulado` inmutable) | `movement-schema.ts:L5-26` | `CUBIERTO` | `MOV-001`, `MOV-013`, `MOV-015` | Respalda inmutabilidad de identidad, no borrado y estado `Anulado` irreversible. |
 | Bloqueo de fecha futura según fecha civil de referencia (`spanishToday`) | `movimientos.ts:L90,145-148` | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-021` | Rechazo de fechas futuras en servidor (`Europe/Madrid` como zona configurada). |
-| Validación estricta por `tipo` y exclusión de `subtipo` | `movimientos.ts:L169-240` | `CUBIERTO` | `MOV-006`..`MOV-009`, `MOV-015` | Evidencia de estructura cerrada por tipo (`Subtipo` eliminado en consolidación 6a). |
+| Validación estricta por `tipo` y exclusión de `subtipo` | `movimientos.ts:L169-240` | `CUBIERTO` | `MOV-006`..`MOV-009`, `MOV-015` | Catálogo cerrado de `Tipo`s y `Subtipo`s definido por el sistema (`MOV-006`). |
 | `Transferencia`: origen ≠ destino, ambos distintos de `S000` | `movimientos.ts:L270-290` | `CUBIERTO` | `MOV-009`, `MOV-015` | Evidencia de traslado entre cuentas propias. |
 | Cálculo de posición en vivo (`positionCents`) excluyendo `anulado=1` | `movement-ledger.ts:L42-56` | `CUBIERTO` | `MOV-013`, `SAL-007` | Suma entradas y resta salidas solo de movimientos vigentes. |
 | Uso de `Concepto` sin crear catálogos y advertencia de coincidencia sin veto | `movimientos.ts` / `04-movimientos-specification.md` | `CUBIERTO` | `MOV-004`, `MOV-016` | Texto libre informativo; duplicados advierten sin bloquear (`Nota` eliminada). |
 | Tabla de auditoría `movement_audit` y `movement_attempts` | `movement-schema.ts:L27-35` | `FUERA DE MOV` | `Infra / Auditoría` | Detalle técnico de persistencia e idempotencia. |
-| Guard de clasificación (`classificationMovementImpact`) y validación de `Referencia` | `movement-impact.ts:L19-102` | `DIFERIDO` | `MOV` (Referencias — Ola 6b), `CLA-008` | La revalidación de Referencias queda fuera de esta sub-ola. |
+| Guard de clasificación (`classificationMovementImpact`) y validación de `Referencia` | `movement-impact.ts:L19-102` | `CUBIERTO` | `REF-011`, `REF-012`, `CLA-008` | Validación de `Referencia` consolidada en `REF-011` y `REF-012`. |
 
 ---
 
@@ -139,12 +139,12 @@
 | `Ledger §8` (Saldos, 2026-12-09) | Nuevos tipos de movimiento: `Inversión` y `Recuperación de inversión` | `CUBIERTO` | `MOV-006`, `MOV-011` | Flujos entre `Efectivo` y `Exterior` asociados a una `Cartera de inversión`, sin computar como ingreso ni gasto ordinario. |
 | `Ledger §8` (Saldos, 2026-12-09) | Prohibición de registrar o modificar un Movimiento con fecha anterior a `Fecha apertura` de cualquier Saldo implicado (origen, destino o cartera) | `CUBIERTO` | `MOV-012`, `MOV-015` | Rechazo motivado cuando exista `Fecha apertura`. |
 | `Ledger §8` (Saldos, 2026-12-09) | No permitir modificar `Fecha apertura` de un Saldo si deja movimientos vigentes anteriores a la nueva apertura | `CUBIERTO` | `MOV-012` | Recogido en `MOV-012` en coherencia con la prohibición de movimientos anteriores a la apertura. |
-| `Ledger §9` (Clasificación, 2026-12-09) | El tratamiento económico lo determina el `Tipo de movimiento`, y la imputación la `Partida` (`CLA-011` retirado) | `CUBIERTO` | `MOV-005` | Independencia respecto a `Categoría`. |
-| `Ledger §9` (Clasificación, 2026-12-09) | Obligatoriedad de Referencia por operación y caso funcional (`CLA-012` retirado) | `DIFERIDO` | `MOV` (Referencias — Ola 6b) | Se recupera en la ola de Referencias. |
+| `Ledger §9` (Clasificación, 2026-12-09) | El tratamiento económico lo determina el `Tipo de movimiento`, y la imputación clasificatoria la `Subcategoría` en gastos (`CLA-011` retirado) | `CUBIERTO` | `MOV-005` | Independencia respecto a `Categoría`; `Partida` opcional en `Gasto` (`PLA`). |
+| `Ledger §9` (Clasificación, 2026-12-09) | Obligatoriedad de Referencia por operación y caso funcional (`CLA-012` retirado) | `CUBIERTO` | `REF-011`, `REF-012` | Consolidado en `REF` por `Tipo` y `Subtipo`. |
 | `matriz-sal.md` (`SPEC01 AC-09`, `R2`) | Compras sin duplicar y reglas operativas de Movimientos | `CUBIERTO` | `MOV-006`..`MOV-009` | Cubierto en el modelo de hechos; reglas específicas de deuda diferidas a `DEU`. |
 | `matriz-cla.md` (`SPEC02 AC-08`, `AC-09`) | Reglas económicas y de agregación retiradas de `Categoría` | `CUBIERTO` | `MOV-005`..`MOV-011` | La parte de agregación en informes corresponde a `INF`. |
-| `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1`) | Exigencia y reglas de Referencias en operaciones | `DIFERIDO` | `MOV` (Referencias — Ola 6b) | Fuera de la Ola 6a. |
-| Consolidación `MOV` 6a (identificación nóminas y bonus) | Identificación inequívoca de nóminas y bonus en `Ingreso` sin `Subtipo` y sin depender del nombre de la `Partida` | `CUBIERTO` | `MOV-007` | Regla de identificación inequívoca recogida en `MOV-007`; el mecanismo concreto se define en el diseño. |
+| `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1`) | Exigencia y reglas de Referencias en operaciones | `CUBIERTO` | `REF-011`, `REF-012` | Consolidado en `REF`. |
+| Consolidación `MOV` 6a (identificación nóminas y bonus) | Identificación inequívoca de nóminas y bonus en `Ingreso` mediante `Subtipo` y compatibilidad 1:1 | `CUBIERTO` | `MOV-006`, `MOV-007`, `NOM-006` | `Subtipo` `Nómina`↔`Ordinaria` y `Bonus`↔`Bonus`. |
 | Consolidación final `MOV` 6a (fecha civil de referencia) | Fecha civil del sistema en la zona horaria configurada para MyFinanzas (`Europe/Madrid`), común para Movimientos y Ciclos | `CUBIERTO` | `MOV-002`, `CIC-021` | Aprobado por el propietario; `MOV-002` y `CIC-021` alineados. |
 | Consolidación final `MOV` 6a (sin ciclo asignable) | Rechazo de todo Movimiento sin ciclo asignable; hechos anteriores al inicio mediante saldos de apertura | `CUBIERTO` | `MOV-002`, `MOV-015`, `CIC-016` | `CIC-016` y `MOV-002` actualizados; `CIC-023` se mantiene sin excepciones. |
 | Consolidación final `MOV` 6a (efectos indirectos) | `CIC-023` restringe solo cambios directos de Movimientos; cambios de `SAL`, `CLA` o devoluciones tardías siguen marcando `Pendiente de revisión` (`CIC-010`) | `CUBIERTO` | `CIC-023`, `CIC-010` | No constituye excepción al bloqueo directo. |
@@ -155,17 +155,16 @@
 
 | Clasificación | Filas |
 | --- | ---: |
-| `CUBIERTO` | 57 |
+| `CUBIERTO` | 63 |
 | `SUSTITUIDO` | 1 |
-| `NO VIGENTE` | 13 |
-| `DIFERIDO` | 12 |
+| `NO VIGENTE` | 12 |
+| `DIFERIDO` | 7 |
 | `FUERA DE MOV` | 10 |
 | `PENDIENTE DE DECISIÓN` | 0 |
 | `HUECO` | 0 |
 | **Total** | **93** |
 
-- **Criterios diferidos (`12` filas):**
-  - `MOV` (Ola 6b — Referencias): `SPEC04 AC-07`, `SPEC04 AC-30`, `R1 Referencias`, `movement-impact.ts` (validación de Referencia), `Ledger §9` (obligatoriedad de Referencia), `matriz-cla.md` (`SPEC02 AC-22`, `AC-24`, `R1 Referencias`).
+- **Criterios diferidos (`7` filas):**
   - `MOV` (Ola 6b — Devoluciones de compras): `SPEC04 AC-06`, `SPEC38 §3.1/§3.3` (devolución tardía).
   - `MOV` (Ola 6b — Conciliación): `R2` (conciliación de posiciones).
   - `DEU`: `SPEC04 AC-31` (reglas específicas de deuda), `R2` (`Amortización deuda`).

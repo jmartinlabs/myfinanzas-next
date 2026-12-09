@@ -15,16 +15,16 @@ Cada recuperación de anticipo se genera desde un `Anticipo` vigente con importe
 - [x] Revisado y aprobado por el propietario
 
 ## ANT-003 — Cálculo en vivo del importe recuperado y pendiente
-El importe recuperado y el importe pendiente de cada `Anticipo` son resultados calculados en vivo exclusivamente a partir de las recuperaciones en estado `Vigente` vinculadas a él, sin almacenamiento autónomo editable ni redondeos silenciosos.
+El importe recuperado de cada `Anticipo` es la suma de sus recuperaciones en estado `Vigente` vinculadas a él, y su importe pendiente es el importe del `Anticipo` original menos la suma de esas recuperaciones vigentes, calculados en vivo sin almacenamiento autónomo editable ni redondeos silenciosos. Sin el importe del `Anticipo` original no existe pendiente calculable.
 
 - [x] Revisado y aprobado por el propietario
 
 ## ANT-004 — Protección de Saldos y desactivación permitida de Referencia
-Mientras un `Anticipo` tenga importe pendiente calculado, se bloquea la desactivación de cualquiera de sus dos Saldos `Efectivo` implicados como dependencia activa (`SAL-011`). En cambio, se permite desactivar la `Referencia` asociada (`REF-005`) sin impedir el registro ni la corrección de las recuperaciones vinculadas. La protección ante anulación o modificación del `Anticipo` con recuperaciones vigentes se rige por `MOV-013` y `MOV-014`.
+Mientras un `Anticipo` tenga importe pendiente calculado (`ANT-003`), se bloquea la desactivación de cualquiera de sus dos Saldos `Efectivo` implicados como dependencia activa (`SAL-011`). En cambio, se permite desactivar la `Referencia` asociada (`REF-005`) sin impedir el registro ni la corrección de las recuperaciones vinculadas. La protección ante anulación o modificación del `Anticipo` con recuperaciones vigentes se rige por `MOV-013` y `MOV-014`.
 
 - [x] Revisado y aprobado por el propietario
 
 ## ANT-005 — Cálculo en vivo del pendiente sin histórico, apertura manual ni fotografías por ciclo
-No existen anticipos anteriores al inicio del seguimiento (`INF-001`); todos los anticipos pertenecen a ciclos existentes. Tanto el pendiente actual como el pendiente al inicio de cada ciclo se calculan en vivo exclusivamente a partir de los Movimientos vigentes, sin importes de apertura manuales, sin fotografías por ciclo y sin dato histórico paralelo.
+No existen anticipos anteriores al inicio del seguimiento (`INF-001`); todos los anticipos pertenecen a ciclos existentes. Tanto el pendiente actual como el pendiente al inicio de cada ciclo se calculan en vivo a partir de los Movimientos vigentes (`ANT-003`: importe del anticipo original menos sus recuperaciones vigentes hasta la fecha correspondiente), sin importes de apertura manuales, sin fotografías por ciclo y sin dato histórico paralelo.
 
 - [x] Revisado y aprobado por el propietario
