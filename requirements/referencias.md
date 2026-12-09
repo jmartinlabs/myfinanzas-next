@@ -60,6 +60,16 @@ Se rechaza de forma íntegra y sin efectos parciales, informando claramente del 
 
 - [x] Revisado y aprobado por el propietario
 
+## REF-014 — Alta de Referencia desde el registro de Movimientos
+Durante el flujo de registro de un `Movimiento` que admita o requiera `Referencia` (`REF-011`), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`).
+
+- [x] Revisado y aprobado por el propietario
+
+## REF-015 — Aviso no bloqueante por nombre duplicado
+Dado que no existe unicidad global de `Nombre` (`REF-003`), al crear o renombrar una `Referencia` con un `Nombre` coincidente con el de otra `Referencia` existente, se muestra una advertencia no bloqueante informando de la coincidencia, sin impedir el alta ni el cambio de nombre.
+
+- [x] Revisado y aprobado por el propietario
+
 ---
 
 ## Requisitos retirados
