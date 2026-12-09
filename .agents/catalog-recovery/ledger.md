@@ -596,3 +596,26 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Mantener separadas la validación de ciclos y la valoración patrimonial — estado: `pendiente de recuperación en su área`.
 - No exigir actualizar inversiones ni fotografías patrimoniales para validar un ciclo — estado: `pendiente de recuperación en su área`.
 - La utilidad y el mecanismo de conservación de valoraciones patrimoniales históricas se revisarán en Informes; no hay decisión aprobada sobre fotografías patrimoniales — estado: `pendiente de recuperación en su área`.
+
+
+## 9. Decisiones transversales pendientes (revisión de Clasificación, 2026-12-09)
+
+### Movimientos
+
+- El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `pendiente de recuperación en su área`.
+- La obligatoriedad de referencia se decide por la operación y el caso funcional, no por la categoría — estado: `pendiente de recuperación en su área`.
+
+### Informes
+
+- Las particularidades del cálculo mensual y anual se definen aquí, no como atributo configurable de la categoría — estado: `pendiente de recuperación en su área`.
+- El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `pendiente de recuperación en su área`.
+
+### Planificación
+
+- Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `pendiente de recuperación en su área`.
+- La relación Padre–Hija es independiente de la jerarquía Categoría → Subcategoría → Partida — estado: `pendiente de recuperación en su área`.
+- Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `pendiente de recuperación en su área`.
+
+### Deudas
+
+- La vinculación entre Partidas y Deudas se define en el área de Deudas — estado: `pendiente de recuperación en su área`.
