@@ -10,7 +10,7 @@ Un Saldo representa una cuenta, un depósito de efectivo, una posición agregada
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-002 — Contraparte exterior al perímetro financiero
-Existe una contraparte exterior al perímetro financiero que representa el origen o destino externo de los flujos. No constituye una cuenta patrimonial disponible, no participa en el patrimonio ni presenta saldo calculable, y no admite alta, edición ni desactivación ordinaria.
+Existe una contraparte exterior propia del sistema, fuera del perímetro financiero, que representa el origen o destino externo de los flujos. No constituye una cuenta patrimonial disponible, no participa en el patrimonio ni presenta saldo calculable, no es gestionable por el usuario (no puede crearse, modificarse ni desactivarse) y no le aplican los atributos financieros de los saldos ordinarios.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -23,7 +23,7 @@ Cada Saldo responde a una naturaleza diferenciada según cómo se controla su po
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-004 — Atributos de control y clasificación independientes
-Cada Saldo dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Objetivo (€)` opcional, `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y la salida directa de gasto hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
+Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Objetivo (€)` opcional, `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y la salida directa de gasto hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -41,7 +41,7 @@ El saldo actual es un resultado derivado en vivo, nunca editable directamente ni
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-008 — Posición a fecha de corte y relación con el ciclo
-Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha hasta esa fecha inclusive, excluyendo los posteriores y sin doble cómputo; antes de la `Fecha apertura` no se presenta posición (`SAL-009`). Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha hasta esa fecha inclusive, excluyendo los posteriores y sin doble cómputo; antes de la `Fecha apertura` no se presenta posición (`SAL-009`). En `Inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
 
 - **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
 
@@ -58,7 +58,7 @@ Los importes monetarios de Saldos admiten valores positivos, cero y negativos cu
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-011 — Ciclo de vida sin borrado físico
-Un Saldo nunca se elimina físicamente. Se permite desactivar (`Inactiva`) un Saldo aunque tenga dinero, sin exigir saldo cero ni generar movimientos ficticios; si su último valor conocido es distinto de cero, se muestra una advertencia cancelable con el importe e indicando que dejará de computar en la posición financiera actual. La desactivación excluye el Saldo de nuevas selecciones operativas conservando intactos su identidad, su historial y sus relaciones, y exige resolver antes cualquier dependencia activa que quedase inoperable (cualquier operación o relación vigente que necesite seleccionar ese Saldo y no tuviera sustituto válido). La reactivación devuelve el Saldo a `Activa` conservando su identidad, su apertura y sus relaciones, sin crear hechos nuevos ni reabrir ciclos.
+Un Saldo nunca se elimina físicamente. Se permite desactivar (`Inactiva`) un Saldo aunque tenga dinero, sin exigir saldo cero ni generar movimientos ficticios; si su último valor conocido es distinto de cero, se muestra una advertencia cancelable con el importe e indicando que dejará de computar en la posición financiera actual. La desactivación excluye el Saldo de nuevas selecciones operativas conservando intactos su identidad, su historial, sus relaciones y su último saldo conocido; deja de computar en la posición financiera actual, en la liquidez y en las bolsas, pero la desactivación no lo excluye retroactivamente de los cálculos históricos correspondientes al periodo en que estuvo activo, y exige resolver antes cualquier dependencia activa que quedase inoperable (cualquier operación o relación vigente que necesite seleccionar ese Saldo y no tuviera sustituto válido). La reactivación devuelve el Saldo a `Activa` conservando su identidad, su apertura y sus relaciones, sin crear hechos nuevos ni reabrir ciclos.
 
 - [x] Revisado y aprobado por el propietario
 
