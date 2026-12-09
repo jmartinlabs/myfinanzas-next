@@ -4,11 +4,12 @@
 
 ## Leyenda de clasificación
 
-- **`CUBIERTO`**: recogido en un requisito del catálogo (`CIC-001`..`CIC-019`, `CIC-021`, `CIC-022` en `requirements/ciclos.md`, o `INF-0xx` cuando corresponde a Informes).
+- **`CUBIERTO`**: recogido en un requisito del catálogo (`CIC-001`..`CIC-019`, `CIC-021`..`CIC-023` en `requirements/ciclos.md`, o `INF-0xx` cuando corresponde a Informes).
 - **`SUSTITUIDO`**: retirado por el registro formal aprobado de `#547` (`SPEC38 §8`) o por una especificación posterior aprobada.
 - **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario (eliminación del saldo inicial de Comida al abrir ciclo; eliminación de motivo obligatorio en modificaciones; eliminación de fotografías de cierre, huellas y comparaciones detalladas; y decisiones de la ola 3 de `2026-12-09`: mes financiado sugerido y editable, prohibición de ciclos intermedios y de reasignación masiva al mover inicios, retirada de la vista previa de impacto `CIC-020` y referencia temporal en la fecha del sistema).
 - **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo pendiente de recuperación (se indica el área destino: `MOV`, `COM`, `INV`, `ANT`, `PLA`, `TRA`, `ADM`).
 - **`FUERA DE CIC`**: detalle técnico, infraestructura, persistencia SQLite/DDL, idempotencia HTTP, concurrencia, seguridad/MFA/CSRF, logs o diseño de pantalla/UI.
+- **`PENDIENTE DE DECISIÓN`**: cuestión abierta detectada en la consolidación `MOV` 6a pendiente de decisión expresa del propietario.
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ola).
 
 ---
@@ -27,7 +28,7 @@
 | `SPEC03 AC-08` | `Acceptance checks` | `CUBIERTO` | `CIC-021` | Máxima fecha civil entre hechos reales conservada como fecha de última actividad independiente (no sustituye a la fecha del sistema). |
 | `SPEC03 AC-09` | `Acceptance checks` | `FUERA DE CIC` | `Estado transitorio E1.3 / Infra` | Identificación de fuentes pendientes en la entrega inicial E1.3 (histórico). |
 | `SPEC03 AC-10` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, ola 3, 2026-12-09 | La referencia temporal pasa a ser la fecha actual del sistema (`CIC-021`); una fuente caída ya no condiciona la referencia temporal. |
-| `SPEC03 AC-11` | `Acceptance checks` | `DIFERIDO` | `MOV`, `COM`, `INV` | Integración de proveedores reales de Movimientos, Revisión Comida e Inversión como fuentes de hechos y de última actividad (`CIC-021`, `CIC-022`). |
+| `SPEC03 AC-11` | `Acceptance checks` | `DIFERIDO` | `COM`, `INV` (`MOV` ya `CUBIERTO` en `CIC-021`, `CIC-022`, `MOV-013`) | Proveedor real de `MOV` cubierto; quedan pendientes de integración Revisión Comida e Inversión como fuentes de hechos y última actividad. |
 | `SPEC03 AC-12` | `Acceptance checks` | `CUBIERTO` | `CIC-012`, `CIC-014`, `CIC-015`, `CIC-019` | Rechaza inicio omitido/duplicado, alta no posterior y mes financiado duplicado; admite meses distintos sin distancia mínima ni veto por reloj. |
 | `SPEC03 AC-13` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, ledger) | No existe saldo inicial de Comida ni se introduce manualmente al abrir el ciclo. |
 | `SPEC03 AC-14` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, ledger) | Precisión de entrada de saldo inicial de Comida al abrir el ciclo; campo eliminado. |
@@ -115,25 +116,36 @@
 
 ---
 
-## 5. Criterios diferidos a `MOV` (resumen de interfaz)
+## 5. Criterios de interfaz con `MOV` (estado tras consolidación)
 
-Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución temporal, las siguientes reglas de Movimientos quedan explícitamente fuera de `CIC` y **diferidas a `MOV`**:
+Las reglas de Movimientos de interfaz con `SPEC03` y `SPEC07` quedan cubiertas o acotadas así:
 
-1. **Bloqueo o reglas de fechas futuras de Movimientos** y uso de la fecha civil de operación al registrar Movimientos (`SPEC04`).
-2. **Registro de Movimientos en estado `Sin ciclo asignable`** (permitido en `MOV` sin impedir el alta del hecho).
-3. **Distinción entre Movimientos vigentes y anulados** y prohibición de sumar importes de tipos heterogéneos en una sola cifra (`SPEC07 AC-07`, `SPEC07 AC-09`).
-4. **Reglas de neteo o efectos indirectos económicos** entre Movimientos, Deudas, Anticipos o Planificación (`SPEC38 AC-15`, ya anotado en `matriz-inf-f1.md`).
+1. **Bloqueo de fechas futuras de Movimientos y fecha civil de referencia:** `CUBIERTO` en `MOV-002`, `MOV-015` y `CIC-021` (`Europe/Madrid` en esta instalación).
+2. **Rechazo de Movimientos sin ciclo asignable:** `CUBIERTO` en `MOV-002` y `CIC-016` (los hechos anteriores al primer inicio se representan mediante saldos de apertura).
+3. **Distinción entre Movimientos vigentes y anulados (`MOV-013`)**; la prohibición de sumar importes heterogéneos en presentación/informes corresponde a `INF` (`DIFERIDO` en su detalle de presentación).
+4. **Efectos indirectos sobre ciclos (`CIC-010`, `CIC-023`)** cubiertos en `CIC`; las reglas de neteo/devoluciones, Deudas, Anticipos y Planificación permanecen `DIFERIDO` (`MOV` Ola 6b, `DEU`, `ANT`, `PLA`).
+
+---
+
+## 5b. Decisiones de consolidación `MOV` 6a que afectan a Ciclos (`2026-12-09`)
+
+| Criterio / Cuestión | Origen | Clasificación | Destino | Nota breve |
+| --- | --- | --- | --- | --- |
+| Ventana permitida para altas, modificaciones y anulaciones directas de Movimientos (ciclo actual y el inmediatamente anterior; advertencia de corte al crear ciclo efectiva al comenzar; sin excepciones ni fotografías) | Consolidación `MOV` 6a (`2026-12-09`) | `CUBIERTO` | `CIC-023` | Incorporado en `CIC-023` sin duplicar `CIC-007`..`CIC-011`. |
+| Tratamiento de movimientos sin ciclo asignable (`CIC-016`, `MOV-002`): se rechazan los Movimientos sin ciclo asignable; los hechos previos al inicio se representan mediante saldos de apertura | Consolidación final 6a (`2026-12-09`) | `CUBIERTO` | `CIC-016`, `MOV-002` | `CIC-016` y `MOV-002` alineados; `CIC-023` se mantiene sin excepciones. |
+| Efectos indirectos sobre ciclos antiguos: `CIC-023` restringe solo cambios directos de Movimientos; cambios de `SAL`, `CLA` o devoluciones tardías siguen marcando `Pendiente de revisión` (`CIC-010`) | Consolidación final 6a (`2026-12-09`) | `CUBIERTO` | `CIC-023`, `CIC-010` | No constituye excepción al bloqueo directo. |
 
 ---
 
 ## 6. Recuento de cobertura
 
-| Fuente | Total AC | `CUBIERTO` | `SUSTITUIDO` | `NO VIGENTE` | `DIFERIDO` | `FUERA DE CIC` | `HUECO` |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `SPEC03` | 24 | 11 | 0 | 4 | 1 | 8 | 0 |
-| `SPEC07` | 29 | 8 | 1 | 9 | 2 | 9 | 0 |
-| `SPEC38 §4.1` | 6 | 3 | 0 | 3 | 0 | 0 | 0 |
-| `SPEC27` (no sustituidos) | 13 | 6 | 0 | 1 | 3 | 3 | 0 |
-| **Total** | **72** | **28** | **1** | **17** | **6** | **20** | **0** |
+| Fuente | Total | `CUBIERTO` | `SUSTITUIDO` | `NO VIGENTE` | `DIFERIDO` | `FUERA DE CIC` | `PENDIENTE DE DECISIÓN` | `HUECO` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `SPEC03` | 24 | 11 | 0 | 4 | 1 | 8 | 0 | 0 |
+| `SPEC07` | 29 | 8 | 1 | 9 | 2 | 9 | 0 | 0 |
+| `SPEC38 §4.1` | 6 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| `SPEC27` (no sustituidos) | 13 | 6 | 0 | 1 | 3 | 3 | 0 | 0 |
+| Consolidación `MOV` 6a | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **75** | **31** | **1** | **17** | **6** | **20** | **0** | **0** |
 
 > Sin criterios en `PENDIENTE DE DECISIÓN` (`0`) ni `HUECO` (`0`).

@@ -35,7 +35,7 @@ Se conserva únicamente el historial inmutable de los actos de validación y rev
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-007 — Modificación ordinaria de ciclos validados sin reapertura
-Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos.
+Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos; en particular, las altas, modificaciones y anulaciones directas de Movimientos están sujetas a la ventana permitida en `CIC-023`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -82,12 +82,12 @@ La duración real de un ciclo con fin temporal queda determinada exclusivamente 
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-016 — Asignación automática de movimientos por fecha
-La pertenencia de cada hecho económico con fecha a su ciclo se determina automáticamente a partir de su fecha civil real y de las ventanas del maestro completo de ciclos, sin almacenarse como un vínculo manual ni una copia paralela en el hecho. Un hecho con fecha civil `F` pertenece al único ciclo cuya ventana lo contiene de forma inclusiva (`Inicio <= F <= Fin`, o `Inicio <= F` en el último ciclo `Abierto`). En los límites, un hecho fechado en el `Inicio` o en el `Fin` de un ciclo pertenece a ese ciclo; un hecho fechado en la víspera de un `Inicio` pertenece al ciclo inmediatamente anterior si existe, y los hechos anteriores al primer `Inicio` del maestro quedan `Sin ciclo asignable`.
+La pertenencia de cada hecho económico con fecha a su ciclo se determina automáticamente a partir de su fecha civil real y de las ventanas del maestro completo de ciclos, sin almacenarse como un vínculo manual ni una copia paralela en el hecho. Un hecho con fecha civil `F` pertenece al único ciclo cuya ventana lo contiene de forma inclusiva (`Inicio <= F <= Fin`, o `Inicio <= F` en el último ciclo `Abierto`). En los límites, un hecho fechado en el `Inicio` o en el `Fin` de un ciclo pertenece a ese ciclo; un hecho fechado en la víspera de un `Inicio` pertenece al ciclo inmediatamente anterior si existe, y los hechos con fecha anterior al primer `Inicio` del maestro carecen de ciclo asignable y no pueden registrarse como Movimientos (`MOV-002`): los hechos anteriores al inicio del seguimiento financiero se representan mediante saldos de apertura (`SAL-006`).
 
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-017 — Modificación de inicio condicionada a no alterar movimientos
-Solo se permite modificar la fecha de inicio de un ciclo cuando la nueva ventana resultante no altera la asignación de ningún movimiento, incluidos los de los ciclos vecinos. No se permite insertar ciclos intermedios ni reasignar hechos de forma masiva al mover inicios. Las correcciones de movimientos individuales se rigen por las reglas de modificación ya aprobadas (`CIC-007`).
+Solo se permite modificar la fecha de inicio de un ciclo cuando la nueva ventana resultante no altera la asignación de ningún movimiento, incluidos los de los ciclos vecinos, ni devuelve editabilidad a movimientos ya bloqueados conforme a `CIC-023`. No se permite insertar ciclos intermedios ni reasignar hechos de forma masiva al mover inicios. Las correcciones de movimientos individuales se rigen por las reglas de modificación ya aprobadas (`CIC-007`, `CIC-023`), y únicamente los cambios con impacto financiero marcan ciclos como `Pendiente de revisión` (`CIC-010`).
 
 - [x] Revisado y aprobado por el propietario
 
@@ -102,12 +102,17 @@ Se rechaza de forma íntegra cualquier operación inválida sobre el maestro de 
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-021 — Referencia temporal del sistema y fecha de última actividad
-La referencia temporal del producto es la fecha actual del sistema, que determina el ciclo actual, el corte del ciclo abierto, los días transcurridos y el ritmo de gasto; el ritmo de gasto utiliza los días transcurridos reales desde el inicio del ciclo hasta la fecha del sistema, sin limitarlos a la duración provisional. El ciclo actual es el único ciclo cuya ventana contiene la fecha del sistema; si esta es anterior al primer inicio, no existe ciclo actual, y en el último ciclo `Abierto` el corte aplicable coincide con la fecha del sistema cuando es igual o posterior a su inicio. De forma independiente, se mantiene la fecha de última actividad (la fecha civil más reciente entre los hechos económicos reales disponibles) como indicador de actualidad de los datos, sin sustituir nunca a la fecha del sistema.
+La referencia temporal del producto es la fecha civil del sistema en la zona horaria configurada para MyFinanzas (`Europe/Madrid` en esta instalación), común para Movimientos y Ciclos, que determina el ciclo actual, el corte del ciclo abierto, los días transcurridos y el ritmo de gasto; el ritmo de gasto utiliza los días transcurridos reales desde el inicio del ciclo hasta la fecha del sistema, sin limitarlos a la duración provisional. El ciclo actual es el único ciclo cuya ventana contiene la fecha del sistema; si esta es anterior al primer inicio, no existe ciclo actual, y en el último ciclo `Abierto` el corte aplicable coincide con la fecha del sistema cuando es igual o posterior a su inicio. De forma independiente, se mantiene la fecha de última actividad (la fecha civil más reciente entre los hechos económicos reales disponibles) como indicador de actualidad de los datos, sin sustituir nunca a la fecha del sistema.
 
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-022 — Declaración de ciclo sin hechos registrados
 Un ciclo solo se declara sin hechos registrados cuando todas las fuentes aplicables se han consultado correctamente y ninguna contiene hechos asociados al ciclo. No se requieren certificaciones manuales ni mecanismos adicionales, y nunca se declara sin hechos cuando alguna fuente aplicable ha fallado o no ha podido consultarse.
+
+- [x] Revisado y aprobado por el propietario
+
+## CIC-023 — Ventana permitida para altas, modificaciones y anulaciones de Movimientos
+Las altas, modificaciones y anulaciones directas de Movimientos se admiten únicamente en el ciclo actual y en el inmediatamente anterior; si se modifica la fecha de un Movimiento, tanto el ciclo de origen como el de destino deben estar dentro de esa ventana permitida. La ventana se determina por el ciclo al que pertenece el Movimiento y la fecha civil del sistema en el momento de la operación (`CIC-021`), y ninguna modificación del maestro de ciclos la amplía ni devuelve editabilidad a movimientos ya bloqueados. Los ciclos validados afectados quedan en estado `Pendiente de revisión` conforme a `CIC-007`..`CIC-011`. Antes de confirmar la creación de un nuevo ciclo se advierte claramente de la fecha de corte a partir de la cual los movimientos anteriores dejarán de admitir altas, modificaciones y anulaciones; este bloqueo se hace efectivo cuando el nuevo ciclo comienza realmente, no al crearlo anticipadamente. No existen excepciones, reaperturas, duración mínima ni periodos de gracia. Este bloqueo restringe únicamente las operaciones directas sobre Movimientos; los cambios de otras áreas (Saldos, Clasificación o futuras devoluciones tardías) siguen marcando los ciclos afectados como `Pendiente de revisión` conforme a `CIC-010`, sin constituir una excepción al bloqueo. Los informes siguen siendo vivos (`INF-005`): el bloqueo protege frente a cambios directos y no implica fotografías inmutables.
 
 - [x] Revisado y aprobado por el propietario
 

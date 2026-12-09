@@ -17,13 +17,13 @@ Existe una contraparte exterior propia del sistema, fuera del perímetro financi
 ## SAL-003 — Clasificación simplificada por naturaleza
 Cada Saldo responde a una naturaleza diferenciada según cómo se controla su posición:
 - `Efectivo`: se controla mediante Movimientos.
-- `Inversión`: se controla mediante una valoración global manual opcional.
+- `Cartera de inversión`: se controla mediante una valoración global manual opcional.
 - `Exterior`: contraparte externa sin saldo calculable.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-004 — Atributos de control y clasificación independientes
-Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y cualquier salida directa de dinero hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
+Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Estado` (`Activa` o `Inactiva`), tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`) y `Finalidad` opcional según su naturaleza: los Saldos de naturaleza `Efectivo` admiten `Ahorro`, `Gastos planificados` o `Inversión` (o vacío), mientras que `Cartera de inversión` y `Exterior` no admiten `Finalidad`. La `Finalidad` es puramente informativa y de agrupación, y no condiciona operaciones financieras. Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y cualquier salida directa de dinero hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -35,13 +35,13 @@ El `Saldo apertura` representa la posición del Saldo inmediatamente antes del c
 ## SAL-007 — Cálculo del saldo actual según la naturaleza
 El saldo actual es un resultado derivado en vivo, nunca editable directamente ni persistido como verdad autónoma, y se determina según la naturaleza del Saldo:
 - `Efectivo`: `Saldo apertura` (o cero neutro si está ausente) más entradas menos salidas de los movimientos vigentes con fecha igual o posterior a la `Fecha apertura` (incluidos los del propio día de apertura); si no hay `Fecha apertura` informada, se acumulan todos los movimientos registrados desde cero.
-- `Inversión`: valoración global manual informada cuando exista.
+- `Cartera de inversión`: valoración global manual informada cuando exista.
 - `Exterior`: no aplicable.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-008 — Posición a fecha de corte y relación con el ciclo
-Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo. En `Inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo. En `Cartera de inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
 
 - **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
 
