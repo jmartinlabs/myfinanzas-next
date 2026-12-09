@@ -601,6 +601,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Mantener separadas la validación de ciclos y la valoración patrimonial — estado: `pendiente de recuperación en su área`.
 - No exigir actualizar inversiones ni fotografías patrimoniales para validar un ciclo — estado: `pendiente de recuperación en su área`.
 - La utilidad y el mecanismo de conservación de valoraciones patrimoniales históricas se revisarán en Informes; no hay decisión aprobada sobre fotografías patrimoniales — estado: `pendiente de recuperación en su área`.
+- Coherencia entre el inicio del seguimiento de flujo (`INF-001`) y el inicio del primer ciclo (`CIC-012`/`CIC-016`): revisar que no generen dos fronteras temporales contradictorias. El propietario confirma mantener `INF-001` por ahora; la revisión queda pendiente — estado: `pendiente de revisión (decisión del propietario, 2026-12-09)`.
 
 ### Planificación
 
