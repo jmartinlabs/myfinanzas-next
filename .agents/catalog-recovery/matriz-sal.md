@@ -24,7 +24,8 @@
 | `SPEC01 AC-05` | `Acceptance checks` | `CUBIERTO` | `SAL-011` | Reactivar conserva identidad/apertura, vuelve a selección y no crea hechos ni abre ciclo. |
 | `SPEC01 AC-06 (identificador S000)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Eliminada la obligación del identificador técnico `S000`. |
 | `SPEC01 AC-06 (contraparte exterior protegida)` | `Acceptance checks` | `CUBIERTO` | `SAL-002`, `SAL-013` | Contraparte exterior visible sin edición/desactivación ordinaria ni posición cero. |
-| `SPEC01 AC-07` | `Acceptance checks` | `CUBIERTO` | `SAL-004` | Independencia entre `Liquidez`, `Bolsa`, `Permite salida a Exterior`, `Finalidad`, `Objetivo (€)` y `Estado`. |
+| `SPEC01 AC-07 (Objetivo €)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 | Campo `Objetivo (€)` eliminado del catálogo. |
+| `SPEC01 AC-07 (independencia de atributos)` | `Acceptance checks` | `CUBIERTO` | `SAL-004` | Independencia entre `Liquidez`, `Bolsa`, `Permite salida a Exterior`, `Finalidad` y `Estado`. |
 | `SPEC01 AC-08` | `Acceptance checks` | `CUBIERTO` | `SAL-004`, `SAL-012` | Independencia de `Permite salida a Exterior`; no reescribe validez de hechos históricos. |
 | `SPEC01 AC-09 (control Terminal)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Eliminado el control `Terminal` del modelo de Saldos. |
 | `SPEC01 AC-09 (compras sin duplicar)` | `Acceptance checks` | `DIFERIDO` | `MOV` | La regla operativa de no duplicar compras corresponde a Movimientos. |
@@ -51,9 +52,11 @@
 | `SPEC01 AC-27 (naturalezas vigentes)` | `Acceptance checks` | `CUBIERTO` | `SAL-003` | Modelo simplificado a `Efectivo`, `Inversión` y `Exterior`. |
 | `SPEC01 AC-28 (valores predeterminados)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Retirado `SAL-005`: los valores predeterminados de alta (`Estado Activa`, switches `No`) pasan al diseño. |
 | `SPEC01 AC-28 (independencia de atributos)` | `Acceptance checks` | `CUBIERTO` | `SAL-004` | Independencia de `Finalidad`, `Estado` y los tres atributos booleanos. |
-| `SPEC01 AC-29` | `Acceptance checks` | `CUBIERTO` | `SAL-004`, `SAL-006`, `SAL-010`, `SAL-013` | `Objetivo (€)` opcional en céntimos exactos, ausencia preservada (nunca cero) y sin restricción de signo inventada. |
-| `SPEC01 AC-30` | `Acceptance checks` | `CUBIERTO` | `SAL-007` | El saldo actual de `Efectivo` suma apertura + entradas − salidas sin filtrar por `Fecha apertura`. |
-| `SPEC01 AC-31` | `Acceptance checks` | `CUBIERTO` | `SAL-009` | El histórico por periodo no presenta posiciones anteriores a `Fecha apertura`, sin borrar ni recortar hechos de saldo actual. |
+| `SPEC01 AC-29 (Objetivo €)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 | Campo `Objetivo (€)` eliminado del catálogo. |
+| `SPEC01 AC-29 (ausencia, precisión y signo)` | `Acceptance checks` | `CUBIERTO` | `SAL-006`, `SAL-010`, `SAL-013` | Ausencia preservada sin convertirse en cero, céntimos exactos y signos admitidos sin restricción inventada. |
+| `SPEC01 AC-30 (ausencia de filtro por Fecha apertura)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`SAL-007`) | Eliminada la regla de no filtrar por `Fecha apertura`; ahora se acumulan movimientos desde la apertura inclusive. |
+| `SPEC01 AC-30 (cálculo de saldo actual)` | `Acceptance checks` | `CUBIERTO` | `SAL-007` | El saldo actual de `Efectivo` suma apertura más entradas menos salidas vigentes desde `Fecha apertura` inclusive (o todos desde cero si no hay fecha). |
+| `SPEC01 AC-31` | `Acceptance checks` | `CUBIERTO` | `SAL-009` | El histórico no presenta posiciones anteriores a `Fecha apertura` y los movimientos anteriores a esa fecha no se recortan ni se borran. |
 | `SPEC01 AC-32 (valores predeterminados M2)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Retirado `SAL-005`: los valores predeterminados de los campos (`M2`) pasan al diseño. |
 | `SPEC01 AC-32 (opcionalidad de aperturas M1)` | `Acceptance checks` | `CUBIERTO` | `SAL-006` | La regla vigente de apertura opcional con `Fecha apertura` obligatoria si se informa `Saldo apertura` queda en `SAL-006`. |
 | `SPEC01 AC-33` | `Acceptance checks` | `CUBIERTO` | `SAL-006`, `SAL-010` | `Saldo apertura` opcional con `Fecha apertura` obligatoria si se informa apertura; admite cero y negativos; ausencia conservada y cero neutro en saldo actual. |
@@ -77,11 +80,11 @@
 | --- | --- | --- | --- | --- |
 | Definición de Saldo frente a Deudas (`Deudas no son Saldos`) | `R2` | `CUBIERTO` | `SAL-001` | Un Saldo representa cuenta, efectivo, posición agregada de inversión o contraparte exterior; las deudas no son Saldos (`DEU`). |
 | Clasificación `Efectivo`, `Inversión`, `Exterior` (eliminados `Terminal` y `No controlado`) | `R2`, `F1` | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 (`SAL-003`) | Eliminados `Terminal`, `No controlado` y taxonomías de V1; modelo simplificado en `SAL-003`. |
-| Fórmulas de Saldo actual (`Efectivo`, `Inversión` manual opcional, `Exterior` no aplicable) | `R2`, `F3` | `CUBIERTO` | `SAL-007` | Fórmulas simplificadas en vivo, sin filtro de `Fecha apertura` en saldo actual. |
+| Fórmulas de Saldo actual (`Efectivo`, `Inversión` manual opcional, `Exterior` no aplicable) | `R2`, `F3` | `CUBIERTO` | `SAL-007` | Fórmulas simplificadas en vivo; `Efectivo` acumula desde `Fecha apertura` inclusive (o todos desde cero si no hay fecha). |
 | No representar un saldo no calculable como cero | `R2`, `F3` | `CUBIERTO` | `SAL-013` | Distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real. |
 | Independencia de atributos y regla de `Liquidez = Sí`, `Bolsa = Sí` y `Permite salida a Exterior` | `R2`, `F2` | `CUBIERTO` | `SAL-004` | Solo `Liquidez = Sí` integra colchón; `Bolsa = Sí` determina apartado de bolsas del Resumen; `Permite salida a Exterior` habilita salida directa. |
 | Reglas operativas de Movimientos y Terminal (`Ingreso`, `Gasto`, `Transferencia`, `Amortización deuda`, compras desde Terminal sin duplicar) | `R2` | `DIFERIDO` | `MOV` (Movimientos) | Tipología y validaciones operativas de movimientos. |
-| Reglas de cantidad, precio, valoración y resultado abierto de instrumentos | `R5` | `DIFERIDO` | `INV` (Inversiones) | Cálculo de posiciones y valoración por instrumento; `SAL-003`/`SAL-007` usan valoración global manual opcional en `Inversión`. |
+| Reglas de cantidad, precio, valoración y resultado abierto de instrumentos | `R5` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 | Eliminadas las reglas de inversión por instrumento (cantidad, precio, valoración y resultado abierto); `Inversión` usa valoración global manual opcional en `SAL-003` y `SAL-007`. |
 | Saldo inicial de Comida confirmado manualmente al abrir ciclo | `R3`, `R4` | `NO VIGENTE` | Decisión del propietario (`CIC-003`, `CIC-004`) | Eliminado el saldo inicial manual de Comida; su seguimiento pertenece a Movimientos (`SAL-008` sin referencia a Comida). |
 
 ---
@@ -96,7 +99,7 @@
 | `SPEC38 AC-14` (renombrar cuenta con identidad estable refleja nombre vigente en informes vivos) | `§9` | `CUBIERTO` | `SAL-012` | Además de `CIC-010`/`INF-005`, el renombrado conserva identidad y se refleja en vivo. |
 | `SPEC38 AC-16`, `AC-18`, `AC-30` (stock en fecha de corte, no aditividad entre ciclos) | `§9` | `CUBIERTO` | `SAL-008`, `INF-008` | Consulta de posición a fecha de corte para informes, sin exigir valoraciones históricas para todos los tipos ni fotografías patrimoniales. |
 | `SPEC38` guardado de motivo/huella/comparación en cambios de Saldo (`apps/api/src/saldos.ts` `RECTIFICATION_REQUIRED`) | `§3.4` | `NO VIGENTE` | Decisión del propietario (`CIC-008`, `CIC-009`, `SAL-012`) | Eliminados el motivo obligatorio en modificaciones y la comparación detallada de impacto financiero. |
-| `SPEC27 AC-07`, `AC-16` (efectivo/posiciones a Fin incluyen hechos anteriores hasta Fin y excluyen posteriores) | `§9` | `CUBIERTO` | `SAL-008` | Consulta de posición en fecha determinada cuando exista información suficiente; fotografías persistidas son `NO VIGENTE` (`INF-005`). |
+| `SPEC27 AC-07`, `AC-16` (efectivo/posiciones a Fin incluyen hechos anteriores hasta Fin y excluyen posteriores) | `§9` | `CUBIERTO` | `SAL-008` | Consulta de posición a fecha determinada (`Efectivo` entre `Fecha apertura` y fecha de corte inclusive; `Inversión` con valoración informada o `No disponible`); fotografías persistidas son `NO VIGENTE` (`INF-005`). |
 | `SPEC39 §6 (restricción de Terminal)` | Código V1 | `NO VIGENTE` | Decisión del propietario, revisión de Saldos, 2026-12-09 | Eliminado el control `Terminal` y su restricción específica ante devoluciones. |
 | `SPEC39 §6 (inmutabilidad de naturaleza)` | Código V1 | `CUBIERTO` | `SAL-012` | La prohibición de cambiar la naturaleza de un Saldo con operaciones registradas queda en `SAL-012`. |
 
@@ -107,12 +110,12 @@
 | Clasificación | Recuento |
 | --- | --- |
 | `CUBIERTO` | 32 |
-| `NO VIGENTE` | 13 |
-| `DIFERIDO` | 4 |
+| `NO VIGENTE` | 17 |
+| `DIFERIDO` | 3 |
 | `FUERA DE SAL` | 17 |
 | `SUSTITUIDO` | 0 |
 | `HUECO` | 0 |
-| **Total de filas evaluadas** | **66** |
+| **Total de filas evaluadas** | **69** |
 
 - **HUECO:** `0`
 - **PENDIENTE DE DECISIÓN sin reportar:** `0`
