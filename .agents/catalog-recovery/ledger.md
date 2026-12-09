@@ -575,6 +575,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `pendiente de recuperación en su área`.
 - No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `decisión aprobada por el propietario el 2026-12-09; pendiente de incorporar al área de Movimientos`.
 - No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `pendiente de revisión conjunta con el área de Movimientos (decisión del propietario, 2026-12-09)`.
+- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área`.
 
 ### Comida
 
@@ -597,6 +598,10 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Mantener separadas la validación de ciclos y la valoración patrimonial — estado: `pendiente de recuperación en su área`.
 - No exigir actualizar inversiones ni fotografías patrimoniales para validar un ciclo — estado: `pendiente de recuperación en su área`.
 - La utilidad y el mecanismo de conservación de valoraciones patrimoniales históricas se revisarán en Informes; no hay decisión aprobada sobre fotografías patrimoniales — estado: `pendiente de recuperación en su área`.
+
+### Planificación
+
+- Las particularidades de financiación de cuentas, bolsillos y partidas se definen en Planificación; no son reglas de Movimientos — estado: `pendiente de recuperación en su área (decisión del propietario, 2026-12-09)`.
 
 
 ## 9. Decisiones transversales pendientes (revisión de Clasificación, 2026-12-09)
