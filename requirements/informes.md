@@ -18,8 +18,11 @@ Los indicadores habituales de seguimiento financiero se calculan desde el inicio
 
 - [x] Revisado y aprobado por el propietario
 
-## INF-003 — Magnitudes distintas en informes
-`GRE registrado`, `histórico conocido`, `Ejecutado` y `flujo bancario` tienen significados financieros distintos y estables, y no se identifican entre sí ni pueden etiquetarse de forma que los confunda. Se pueden sumar magnitudes compatibles cuando la semántica financiera lo permita, sin obligar a mostrar siempre todas las cifras por separado.
+## INF-003 — Magnitudes distintas y ejes de agregación en informes
+`GRE registrado`, `histórico conocido`, `Ejecutado` y `flujo bancario` tienen significados financieros distintos y estables, y no se identifican entre sí ni pueden etiquetarse de forma que los confunda. Se pueden sumar magnitudes compatibles cuando la semántica financiera lo permita, sin mezclar ejes ni sumar magnitudes incompatibles, y sin obligar a mostrar siempre todas las cifras por separado:
+- **Gastos:** se agregan por `Subcategoría` y `Categoría` (`CLA-001`), derivando la clasificación de las `Recuperaciones de gasto compartido` desde la relación con el `Gasto compartido` original sin duplicar el dato (`MOV-009`, `CMP-004`).
+- **Ingresos:** se agregan por `Subtipo` (`MOV-006`, `MOV-007`), sin clasificación económica (`Subcategoría`/`Categoría`).
+- **Amortización extraordinaria de deuda (`Amortización de deuda`, `MOV-006`):** no forma parte del agregado de gastos, pero debe poder reflejarse en los informes financieros que correspondan.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -43,7 +46,7 @@ Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-007 — Aditividad de flujos dentro del mismo ámbito en periodos
-Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio.
+Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. En particular, el gasto neto de cada clasificación (`Subcategoría` y `Categoría`) admite resultados negativos con signo y sin suelo en cero cuando las recuperaciones de gasto compartido recibidas en el periodo superan el gasto bruto de esa clasificación, y el gasto neto total del periodo es la suma de los gastos netos por clasificación, incluidos los negativos (`CMP-004`).
 
 - [x] Revisado y aprobado por el propietario
 
@@ -63,6 +66,6 @@ Para los informes de seguimiento financiero se utiliza exclusivamente el año fi
 
 Esta primera semilla (`INF-001`..`INF-004`) se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible`, la distinción entre ausencia de ciclos, falta de información y cero real, y la prohibición de presentar un tramo sin histórico como cero.**
 
-La ampliación `INF-005`..`INF-009` (pendiente de revisión inicial) recupera la decisión aprobada **F1** en `jmartinlabs/myfinanzas-app#627`, junto con las reglas funcionales de `#547`, `#548` y las épicas V1 `27`, `28`, `29` y `38` bajo la precedencia aprobada en `jmartinlabs/myfinanzas-next#4` y las decisiones del propietario de los bloques 1, 2, 3 y 4: las reglas de validación, modificación y marca pendiente de ciclo se trasladan a `CIC-001`..`CIC-011`, y la preservación de hechos históricos propios se difiere a `ANT` e `INV`.
+La ampliación `INF-005`..`INF-009` (pendiente de revisión inicial) recupera la decisión aprobada **F1** en `jmartinlabs/myfinanzas-app#627`, junto con las reglas funcionales de `#547`, `#548` y las épicas V1 `27`, `28`, `29` y `38` bajo la precedencia aprobada en `jmartinlabs/myfinanzas-next#4` y las decisiones del propietario de los bloques 1, 2, 3 y 4: las reglas de validación, modificación y marca pendiente de ciclo se trasladan a `CIC-001`..`CIC-011`, y la preservación de hechos históricos propios de inversión se difiere a `INV` (en `ANT` no existen anticipos históricos).
 
 Las referencias detalladas viven en #3, #4 y `#627`; no forman parte permanente de los requisitos. Al concluir la transición, esta sección se archiva.

@@ -33,23 +33,23 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 
 - **Punto de partida ajustable:** la lista de áreas y el mapa de prefijos son el punto de partida aprobado y pueden ajustarse con aprobación del propietario.
 - **Estabilidad de IDs:** si un requisito se mueve de área, **conserva su ID y prefijo original**; no se renumera por reorganizar secciones ni se reutilizan IDs retirados.
-- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. En esta semilla inicial existen [`nomina.md`](nomina.md) e [`informes.md`](informes.md).
+- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. Actualmente cuentan con documento [`saldos.md`](saldos.md), [`clasificacion.md`](clasificacion.md), [`movimientos.md`](movimientos.md), [`referencias.md`](referencias.md), [`ciclos.md`](ciclos.md), [`planificacion.md`](planificacion.md), [`nomina.md`](nomina.md), [`anticipos.md`](anticipos.md), [`gastos-compartidos.md`](gastos-compartidos.md) e [`informes.md`](informes.md).
 
-| Prefijo | Área funcional | Documento | Estado inicial |
+| Prefijo | Área funcional | Documento | Estado |
 | --- | --- | --- | --- |
 | `SAL` | Saldos | [`saldos.md`](saldos.md) | Vigente |
-| `CLA` | Clasificación | [`clasificacion.md`](clasificacion.md) | Vigente; jerarquía de 2 niveles (`Categoría` → `Subcategoría`) para gastos, sin `Partida` |
-| `MOV` | Movimientos | [`movimientos.md`](movimientos.md) | Vigente |
+| `CLA` | Clasificación | [`clasificacion.md`](clasificacion.md) | Vigente; jerarquía de 2 niveles (`Categoría` → `Subcategoría`) exclusiva para gastos, sin `Partida` |
+| `MOV` | Movimientos | [`movimientos.md`](movimientos.md) | Vigente; 6 tipos base y subtipos cerrados definidos por el sistema |
 | `REF` | Referencias | [`referencias.md`](referencias.md) | Vigente; `Referencia` genérica sin `Tipo` ni fichas |
 | `CIC` | Ciclos | [`ciclos.md`](ciclos.md) | Vigente |
 | `PLA` | Planificación | [`planificacion.md`](planificacion.md) | Vigente para `Partida` y modelo D′ (`CLA-006`, `CLA-007` trasladados); reglas de financiación pendientes |
-| `NOM` | Nómina | [`nomina.md`](nomina.md) | Sembrado y aprobado; NOM-012 pendiente de definición |
+| `NOM` | Nómina | [`nomina.md`](nomina.md) | Vigente; `NOM-012` pendiente de definición |
 | `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | `comida.md` | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
-| `INF` | Informes | [`informes.md`](informes.md) | Sembrado y aprobado |
+| `INF` | Informes | [`informes.md`](informes.md) | Vigente |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | Pendiente de contenido |
 | `GAR` | Garantías | `garantias.md` | Pendiente de contenido |
