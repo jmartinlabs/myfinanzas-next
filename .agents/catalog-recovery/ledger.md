@@ -547,9 +547,10 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 | Área destino | Criterio de origen | Regla | Estado |
 | --- | --- | --- | --- |
-| `CIC` | `SPEC38 AC-35` | Crear el inicio del ciclo siguiente mantiene inalterado el mes financiado de los ciclos previos y puede actualizar el fin derivado y la cobertura de los afectados. | pendiente de recuperación en su área |
-| `CIC` | `SPEC38 AC-36` | Corregir el inicio de un ciclo solo es válido entre sus vecinos, sin cruzar el sucesor, y reasigna la pertenencia derivada de los hechos en el tramo desplazado. | pendiente de recuperación en su área |
-| `CIC` | `SPEC38 AC-40` | Al reasignar hechos por un desplazamiento válido del inicio, los identificadores, fechas reales e importes de los hechos permanecen inmutables. | pendiente de recuperación en su área |
+| `CIC` | `SPEC38 AC-35` | Crear el inicio del ciclo siguiente mantiene inalterado el mes financiado de los ciclos previos y puede actualizar el fin derivado y la cobertura de los afectados. | recuperada en `CIC-013` y `CIC-014` |
+| `CIC` | `SPEC38 AC-36` | Corregir el inicio de un ciclo solo es válido entre sus vecinos, sin cruzar el sucesor, y reasigna la pertenencia derivada de los hechos en el tramo desplazado. | superada por decisión del propietario (ola 3, 2026-12-09): no se permite reasignación automática al mover inicios ni insertar ciclos intermedios; ver `CIC-017` |
+| `CIC` | `SPEC38 AC-40` | Al reasignar hechos por un desplazamiento válido del inicio, los identificadores, fechas reales e importes de los hechos permanecen inmutables. | recuperada en `CIC-017` y `CIC-018` |
+| `CIC` | Decisión del propietario (ola 3, 2026-12-09) | Ciclo sin hechos: solo se declara cuando todas las fuentes aplicables se han consultado correctamente y no contienen hechos del ciclo. | recuperada en `CIC-022` |
 | `ANT` | `SPEC38 AC-42` | Al mover el inicio sin cambios en hechos ni discrepancias (Clase A), la declaración de neto de apertura se reancla al nuevo corte con autorización transaccional no reutilizable. | pendiente de recuperación en su área |
 | `ANT` | `SPEC38 AC-43` | Al mover el inicio con entrada o salida de hechos o discrepancia (Clase B), la reacreditación exige importe, evidencia y motivo por referencia. | pendiente de recuperación en su área |
 | `ANT` | `SPEC38 AC-44` | Tras reanclar o reacreditar el corte, los consumidores y guardas de Anticipos aplican el nuevo corte coincidente con el inicio del ciclo. | pendiente de recuperación en su área |
