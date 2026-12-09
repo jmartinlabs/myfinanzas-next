@@ -3,6 +3,7 @@
 > **Alcance y método:** Inventario de solo lectura sobre `jmartinlabs/myfinanzas-app` en la revisión `bbdbe2ef` (`bbdbe2efdec65b83d3a91404b0938081e2c12b7e`), los 92 issues del repositorio (incluidos los 30 comentarios de `#627`) y el catálogo destino en [`requirements/README.md`](../../requirements/README.md).
 > **Qué se leyó y qué no:** Se inspeccionaron únicamente la estructura de directorios, títulos, cabeceras y líneas de estado de los 261 ficheros markdown de `specs/`, los 2 ficheros de `docs/`, los listados de `apps/` y `tests/`, los 92 issues y [`requirements/README.md`](../../requirements/README.md), [`requirements/nomina.md`](../../requirements/nomina.md) e [`requirements/informes.md`](../../requirements/informes.md). **No** se leyeron las ~80 000 líneas completas de especificaciones ni el Excel de referencia.
 > **Privacidad:** Repositorio público. Este ledger no reproduce datos personales, identificadores privados ni cifras financieras reales.
+> **Naturaleza y vigencia:** Instrumento temporal de recuperación de `#4`, **no normativo**. La única fuente de verdad de requisitos vigentes es [`requirements/`](../../requirements/README.md). Se retira al cerrar `#4`, una vez que cada regla diferida tenga requisito de destino vigente en `main`.
 
 ## Reglas de recuperación aprobadas
 
@@ -543,6 +544,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538`/`#561`/`#576` (devoluciones y compartidos).
 
 > **Condición de retirada:** este ledger y las matrices de recuperación no se retiran al cerrar `#4` hasta que cada regla diferida de las secciones 7, 8 y 9 tenga un requisito de destino vigente en `main`. Una fila diferida sin destino es un hueco, no una cobertura.
+> **Trazabilidad (secciones 7–9):** las secciones 7, 8 y 9 son trazabilidad de decisiones y reglas diferidas durante `#4`; no constituyen reglas ni requisitos vigentes por sí mismas (la fuente normativa es `requirements/` en `main`).
 
 ## 7. Reglas funcionales diferidas a otras áreas (desde la matriz INF-F1)
 
@@ -550,11 +552,11 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 | --- | --- | --- | --- |
 | `CIC` | `SPEC38 AC-35` | Crear el inicio del ciclo siguiente mantiene inalterado el mes financiado de los ciclos previos y puede actualizar el fin derivado y la cobertura de los afectados. | recuperada en `CIC-013` y `CIC-014` |
 | `CIC` | `SPEC38 AC-36` | Corregir el inicio de un ciclo solo es válido entre sus vecinos, sin cruzar el sucesor, y reasigna la pertenencia derivada de los hechos en el tramo desplazado. | superada por decisión del propietario (ola 3, 2026-12-09): no se permite reasignación automática al mover inicios ni insertar ciclos intermedios; ver `CIC-017` |
-| `CIC` | `SPEC38 AC-40` | Al reasignar hechos por un desplazamiento válido del inicio, los identificadores, fechas reales e importes de los hechos permanecen inmutables. | recuperada en `CIC-017` y `CIC-018` |
+| `CIC` | `SPEC38 AC-40` | Al reasignar hechos por un desplazamiento válido del inicio, los identificadores, fechas reales e importes de los hechos permanecen inmutables. | superada por `CIC-017` (`main`): no se permite reasignar hechos al mover el inicio de un ciclo; la inmutabilidad de identidad en correcciones individuales figura en `MOV-014` (vigente en `main` (`1a6fcfa`)) |
 | `CIC` | Decisión del propietario (ola 3, 2026-12-09) | Ciclo sin hechos: solo se declara cuando todas las fuentes aplicables se han consultado correctamente y no contienen hechos del ciclo. | recuperada en `CIC-022` |
-| `ANT` | `SPEC38 AC-42` | Al mover el inicio sin cambios en hechos ni discrepancias (Clase A), la declaración de neto de apertura se reancla al nuevo corte con autorización transaccional no reutilizable. | pendiente de recuperación en su área |
-| `ANT` | `SPEC38 AC-43` | Al mover el inicio con entrada o salida de hechos o discrepancia (Clase B), la reacreditación exige importe, evidencia y motivo por referencia. | pendiente de recuperación en su área |
-| `ANT` | `SPEC38 AC-44` | Tras reanclar o reacreditar el corte, los consumidores y guardas de Anticipos aplican el nuevo corte coincidente con el inicio del ciclo. | pendiente de recuperación en su área |
+| `ANT` | `SPEC38 AC-42` | Al mover el inicio sin cambios en hechos ni discrepancias (Clase A), la declaración de neto de apertura se reancla al nuevo corte con autorización transaccional no reutilizable. | superada por `ANT-005` (vigente en `main` (`52037f2`)): no hay neto de apertura manual ni reanclaje; el pendiente al inicio de cada ciclo se calcula en vivo (y `CIC-017` impide mover inicios alterando movimientos) |
+| `ANT` | `SPEC38 AC-43` | Al mover el inicio con entrada o salida de hechos o discrepancia (Clase B), la reacreditación exige importe, evidencia y motivo por referencia. | superada por `ANT-005` (vigente en `main` (`52037f2`)): no hay neto de apertura manual ni reacreditación; el pendiente se calcula en vivo |
+| `ANT` | `SPEC38 AC-44` | Tras reanclar o reacreditar el corte, los consumidores y guardas de Anticipos aplican el nuevo corte coincidente con el inicio del ciclo. | superada por `ANT-005` (vigente en `main` (`52037f2`)): el pendiente al inicio de cada ciclo se calcula en vivo sin corte manual |
 | `TRA` | `SPEC38 AC-46` | En la migración desde V1, las fotografías legibles, ilegibles, incompletas o ausentes quedan en Pendiente con su causa, sin inventar cifras ni validaciones limpias. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-47` | En la migración, se preservan identidades y relaciones de reaperturas activas y vínculos de cierre en eventos legados antes de retirar las tablas antiguas. | pendiente de recuperación en su área |
 | `TRA` | `SPEC38 AC-48` | En la migración, los metadatos de periodos históricos conservan identidad, componentes y procedencia sin crear estado validado de periodo ni asumir paridad foto/vivo. | pendiente de recuperación en su área |
@@ -587,14 +589,14 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Inversiones
 
-- Módulo simplificado: no se gestionan carteras — estado: `pendiente de recuperación en su área`.
-- Inversión = salida de dinero de una cuenta de efectivo hacia Exterior; Recuperación de inversión = entrada desde Exterior hacia una cuenta de efectivo — estado: `pendiente de recuperación en su área`.
-- Ninguna de las dos computa como ingreso o gasto ordinario — estado: `pendiente de recuperación en su área`.
+- Módulo simplificado: no se gestionan carteras — estado: `superada parcialmente por SAL-003, SAL-007 (main) y MOV-011 (vigente en main (1a6fcfa)): no hay maestro adicional, pero la Cartera de inversión existe como naturaleza de Saldo con valoración manual opcional; el resto del área INV sigue pendiente de recuperación`.
+- Inversión = salida de dinero de una cuenta de efectivo hacia Exterior; Recuperación de inversión = entrada desde Exterior hacia una cuenta de efectivo — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa))`.
+- Ninguna de las dos computa como ingreso o gasto ordinario — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa))`.
 - Total invertido = suma de aportaciones; total recuperado = suma de recuperaciones; capital neto aportado = total invertido − total recuperado — estado: `pendiente de recuperación en su área`.
-- Identificación opcional del activo asociado y valoración global manual opcional por bróker o cartera — estado: `pendiente de recuperación en su área`.
+- Identificación opcional del activo asociado y valoración global manual opcional por bróker o cartera — estado: `parcialmente recuperada en SAL-003, SAL-007 (main) y MOV-011 (vigente en main (1a6fcfa)) para la valoración global manual opcional por Cartera de inversión; identificación opcional del activo pendiente en INV`.
 - El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
 - No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
-- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa)); la valoración manual sigue pendiente en su área`.
+- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa)); valoración global manual opcional en SAL-003 y SAL-007 (main); reglas de cálculo y consulta de INV pendientes en su área`.
 - El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003 y CMP-004 (vigente en main (52037f2)) e INF (pendiente de recuperación en su área)`.
 
 ### Informes y patrimonio
@@ -614,18 +616,18 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 ### Movimientos
 
 - El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `recuperada en MOV-005 (vigente en main (1a6fcfa))`.
-- La obligatoriedad de referencia se decide por la operación y el caso funcional, no por la categoría — estado: `pendiente de recuperación en su área`.
+- La obligatoriedad de referencia se decide por la operación y el caso funcional, no por la categoría — estado: `recuperada en REF-011 (vigente en main (52037f2))`.
 
 ### Informes
 
 - Las particularidades del cálculo mensual y anual se definen aquí, no como atributo configurable de la categoría — estado: `pendiente de recuperación en su área`.
-- El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `pendiente de recuperación en su área`.
+- El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `sustituido en CMP-003 y CMP-004 (vigente en main (52037f2)): admite resultados negativos sin suelo en cero; reflejo en informes pendiente en INF`.
 
 ### Planificación
 
-- Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `pendiente de recuperación en su área`.
-- La relación Padre–Hija es independiente de la jerarquía Categoría → Subcategoría → Partida — estado: `pendiente de recuperación en su área`.
-- Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `pendiente de recuperación en su área`.
+- Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `recuperada en CLA-006 en PLA (vigente en main (52037f2)); reglas detalladas de financiación y presupuestos pendientes en PLA`.
+- La relación Padre–Hija es independiente de la jerarquía Categoría → Subcategoría → Partida — estado: `recuperada y superada en CLA-003 y CLA-006 en PLA (vigente en main (52037f2)): Partida es independiente de Categoría → Subcategoría (sin jerarquía Categoría → Subcategoría → Partida) y la relación Padre–Hija se gestiona en PLA`.
+- Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `recuperada parcialmente en CLA-007 en PLA (vigente en main (52037f2): maestro único y consumo calculado sin doble contabilización); reglas detalladas de financiación y presupuestos pendientes en PLA`.
 
 ### Deudas
 
