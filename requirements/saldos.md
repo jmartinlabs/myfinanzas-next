@@ -1,0 +1,81 @@
+# Saldos (`SAL`)
+
+Requisitos funcionales y reglas financieras vigentes del área de Saldos.
+
+---
+
+## SAL-001 — Naturaleza del Saldo e identidad estable
+Un Saldo representa una cuenta, un depósito de efectivo, una posición agregada de inversión o una contraparte exterior dentro del producto; las deudas no son Saldos. Todo Saldo posee una identidad única, estable e inmutable. En los saldos ordinarios (excluyendo el registro `Exterior`), el nombre es editable, no vacío y no actúa como clave; los nombres duplicados se advierten sin bloquear.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-002 — Contraparte exterior al perímetro financiero
+Existe una contraparte exterior propia del sistema, fuera del perímetro financiero, que representa el origen o destino externo de los flujos. No constituye una cuenta patrimonial disponible, no participa en el patrimonio ni presenta saldo calculable, no es gestionable por el usuario (no puede crearse, modificarse ni desactivarse) y no le aplican los atributos financieros de los saldos ordinarios.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-003 — Clasificación simplificada por naturaleza
+Cada Saldo responde a una naturaleza diferenciada según cómo se controla su posición:
+- `Efectivo`: se controla mediante Movimientos.
+- `Inversión`: se controla mediante una valoración global manual opcional.
+- `Exterior`: contraparte externa sin saldo calculable.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-004 — Atributos de control y clasificación independientes
+Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y cualquier salida directa de dinero hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-006 — Saldo de apertura y fecha de apertura como posición inicial
+El `Saldo apertura` representa la posición del Saldo inmediatamente antes del comienzo de la `Fecha apertura`: refleja los hechos anteriores a esa fecha y nunca genera un Movimiento ficticio. Si se informa `Saldo apertura`, la `Fecha apertura` es obligatoria. Cuando alguno de estos datos o atributos opcionales no está informado, su ausencia se conserva sin rellenarse automáticamente con cero ni con la fecha actual; en ausencia de `Saldo apertura`, se utiliza cero únicamente como elemento neutro en el cálculo del saldo actual, manteniendo la distinción entre ausencia y cero real.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-007 — Cálculo del saldo actual según la naturaleza
+El saldo actual es un resultado derivado en vivo, nunca editable directamente ni persistido como verdad autónoma, y se determina según la naturaleza del Saldo:
+- `Efectivo`: `Saldo apertura` (o cero neutro si está ausente) más entradas menos salidas de los movimientos vigentes con fecha igual o posterior a la `Fecha apertura` (incluidos los del propio día de apertura); si no hay `Fecha apertura` informada, se acumulan todos los movimientos registrados desde cero.
+- `Inversión`: valoración global manual informada cuando exista.
+- `Exterior`: no aplicable.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-008 — Posición a fecha de corte y relación con el ciclo
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo. En `Inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+
+- **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-009 — Comprobación histórica frente al saldo actual
+No se presentan posiciones anteriores a la `Fecha apertura` de un Saldo, sin borrar ni recortar los movimientos registrados anteriores a esa fecha. La ausencia de información histórica nunca equivale a cero.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-010 — Signos admitidos, precisión monetaria y rechazo de datos inválidos
+Los importes monetarios de Saldos admiten valores positivos, cero y negativos cuando representen posiciones reales, con exactitud al céntimo y sin redondeo silencioso. Se rechaza de forma íntegra cualquier dato estructuralmente inválido, como importes mal formados, exceso de precisión decimal o fechas civiles inexistentes.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-011 — Ciclo de vida sin borrado físico
+Un Saldo nunca se elimina físicamente. Se permite desactivar (`Inactiva`) un Saldo aunque tenga dinero, sin exigir saldo cero ni generar movimientos ficticios; si su último valor conocido es distinto de cero, se muestra una advertencia cancelable con el importe e indicando que dejará de computar en la posición financiera actual. La desactivación excluye el Saldo de nuevas selecciones operativas conservando intactos su identidad, su historial, sus relaciones y su último saldo conocido; deja de computar en la posición financiera actual, en la liquidez y en las bolsas, pero la desactivación no lo excluye retroactivamente de los cálculos históricos correspondientes al periodo en que estuvo activo, y exige resolver antes cualquier dependencia activa que quedase inoperable (cualquier operación o relación vigente que necesite seleccionar ese Saldo y no tuviera sustituto válido). La reactivación devuelve el Saldo a `Activa` conservando su identidad, su apertura y sus relaciones, sin crear hechos nuevos ni reabrir ciclos.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-012 — Modificación ordinaria e inmutabilidad de naturaleza con uso
+Se permite modificar el nombre y los atributos financieros de un Saldo conservando su identidad y su historial, reflejándose el nombre vigente en los informes vivos; las modificaciones nunca reescriben la validez de los hechos históricos. No se permite cambiar la naturaleza de un Saldo que ya tenga operaciones registradas (cualquier Movimiento u operación de inversión vinculado al Saldo); para representar otra realidad financiera debe desactivarse y crearse uno nuevo. Toda modificación con efecto financiero se rige por las reglas de advertencia simple y marcado de ciclos afectados definidas en el área de Ciclos (`CIC-007`..`CIC-010`), sin duplicarlas.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-013 — Declaración explícita ante ausencia de información
+El sistema mantiene la distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real. Ninguna ausencia de información o falta de valoración disponible se rellena automáticamente ni se presenta como cero.
+
+- [x] Revisado y aprobado por el propietario
+
+---
+
+## Requisitos retirados
+
+### SAL-005 — Valores iniciales en alta ordinaria y preservación en edición
+- **Motivo:** Decisión del propietario, revisión de Saldos, 2026-12-09: los valores predeterminados de los campos pasan al diseño; la regla financiera de no rellenar ausencias con cero ni con la fecha actual se conserva en `SAL-006` y `SAL-013`.
+- **Sustituto:** `SAL-006`, `SAL-013`.
