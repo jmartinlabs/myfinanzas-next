@@ -597,7 +597,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
 - No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
 - La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (vigente en main (1a6fcfa)); valoración global manual opcional en SAL-003 y SAL-007 (main); reglas de cálculo y consulta de INV pendientes en su área`.
-- El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003 y CMP-004 (vigente en main (52037f2)) e INF (pendiente de recuperación en su área)`.
+- El gasto compartido neto y el mínimo cero quedan sustituidos: la recuperación reduce el gasto neto de su clasificación en el ciclo de recuperación, admitiendo negativos — estado: `recuperada en CMP-003, CMP-004, INF-003 e INF-007 (vigente en main (52037f2))`.
 
 ### Informes y patrimonio
 
@@ -621,11 +621,11 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 ### Informes
 
 - Las particularidades del cálculo mensual y anual se definen aquí, no como atributo configurable de la categoría — estado: `pendiente de recuperación en su área`.
-- El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `sustituido en CMP-003 y CMP-004 (vigente en main (52037f2)): admite resultados negativos sin suelo en cero; reflejo en informes pendiente en INF`.
+- El tratamiento del gasto compartido neto, incluido el mínimo cero, queda pendiente de revisión en su área — estado: `sustituido y recuperado en CMP-003, CMP-004, INF-003 e INF-007 (vigente en main (52037f2)): admite resultados negativos sin suelo en cero y su reflejo en informes está cubierto por INF-003 e INF-007`.
 
 ### Planificación
 
-- Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `recuperada en CLA-006 en PLA (vigente en main (52037f2)); reglas detalladas de financiación y presupuestos pendientes en PLA`.
+- Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `recuperada parcialmente en CLA-006 en PLA (vigente en main (52037f2)): cubre el maestro único de Partidas y los tres comportamientos D′; lo relativo a Presupuestos y las reglas detalladas de financiación quedan pendientes en PLA`.
 - La relación Padre–Hija es independiente de la jerarquía Categoría → Subcategoría → Partida — estado: `recuperada y superada en CLA-003 y CLA-006 en PLA (vigente en main (52037f2)): Partida es independiente de Categoría → Subcategoría (sin jerarquía Categoría → Subcategoría → Partida) y la relación Padre–Hija se gestiona en PLA`.
 - Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `recuperada parcialmente en CLA-007 en PLA (vigente en main (52037f2): maestro único y consumo calculado sin doble contabilización); reglas detalladas de financiación y presupuestos pendientes en PLA`.
 
