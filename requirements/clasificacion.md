@@ -30,17 +30,17 @@ Cada `Subcategoría` dispone de identidad, `Nombre` obligatorio, referencia úni
 - [x] Revisado y aprobado por el propietario
 
 ## CLA-006 — Atributos propios de Partida y modelo D′
-Cada `Partida` dispone de identidad, `Nombre` obligatorio, referencia única a su `Subcategoría` padre y `Estado` (`Activa` o `Inactiva`). Se recupera el modelo **D′** como maestro único de `Partida`s y Presupuestos con tres comportamientos posibles:
+Cada `Partida` dispone de identidad, `Nombre` obligatorio, referencia única a su `Subcategoría` padre y `Estado` (`Activa` o `Inactiva`). Este requisito fija la semántica general del modelo **D′** como maestro único de `Partida`s y Presupuestos con tres comportamientos posibles, cuya relación `Padre`–`Hija` es independiente de la jerarquía `Categoría` → `Subcategoría` → `Partida`, mientras que Planificación (`PLA`) desarrolla sus reglas operativas:
 - `Single`: recibe financiación y admite consumo directo.
 - `Padre`: recibe financiación y agrega el consumo de sus hijas, sin consumo directo.
 - `Hija`: consume los recursos de su `Padre` mediante los movimientos imputados, sin financiación directa.
 
-La relación `Padre`–`Hija` es independiente de la jerarquía `Categoría` → `Subcategoría` → `Partida`. Las reglas de vinculación con Deudas se definen en el área de Deudas (`DEU`).
+Las reglas de vinculación con Deudas se definen en el área de Deudas (`DEU`).
 
 - [x] Revisado y aprobado por el propietario
 
 ## CLA-007 — Separación de planificación y cálculo del consumo
-Las reglas y atributos de financiación, consumo y planificación de las `Partida`s se definen en el área de Planificación (`PLA`), sin duplicar el maestro de `Partida`s. El consumo es siempre calculado a partir de los hechos imputados, nunca introducido manualmente, y no se contabiliza dos veces.
+Planificación (`PLA`) desarrolla las reglas operativas y atributos de financiación, consumo y planificación de las `Partida`s, sin duplicar el maestro de `Partida`s. El consumo es siempre calculado a partir de los hechos imputados, nunca introducido manualmente, y no se contabiliza dos veces.
 
 - [x] Revisado y aprobado por el propietario
 

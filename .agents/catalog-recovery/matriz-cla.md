@@ -25,8 +25,10 @@
 | `SPEC02 AC-05` | `Acceptance checks` | `CUBIERTO` | `CLA-003`, `CLA-006` | `Categoría` derivada desde `Subcategoría` en `Partida`, sin copias independientes editables. |
 | `SPEC02 AC-06` | `Acceptance checks` | `CUBIERTO` | `CLA-004`, `CLA-005`, `CLA-006`, `CLA-007` | Cada nivel contiene solo sus atributos propios vigentes; planificación en `PLA`. |
 | `SPEC02 AC-07` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-004`) | Eliminado el atributo `Grupo` de `Categoría` sin sucesor. |
-| `SPEC02 AC-08` | `Acceptance checks` | `DIFERIDO` | `INF`, `PLA` | Eliminados los métodos de cálculo configurables por `Categoría` (`CLA-011` retirado); reglas económicas y de agregación en `INF`/`PLA`. |
-| `SPEC02 AC-09` | `Acceptance checks` | `DIFERIDO` | `INF`, `PLA` | Validación de métodos de cálculo trasladada junto a su definición fuera de `CLA` (`CLA-011` retirado). |
+| `SPEC02 AC-08 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
+| `SPEC02 AC-08 (reglas económicas y de agregación)` | `Acceptance checks` | `DIFERIDO` | `MOV`, `INF` | Las reglas económicas y de agregación se definen en Movimientos e Informes. |
+| `SPEC02 AC-09 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
+| `SPEC02 AC-09 (reglas económicas y de agregación)` | `Acceptance checks` | `DIFERIDO` | `MOV`, `INF` | Las reglas económicas, de agregación y sus validaciones se definen en Movimientos e Informes. |
 | `SPEC02 AC-10 (advertencia de duplicados)` | `Acceptance checks` | `CUBIERTO` | `CLA-005`, `CLA-013` | Duplicados de nombre de `Subcategoría` advierten en todo el catálogo sin bloquear. |
 | `SPEC02 AC-10 (bloqueo y comparador técnico)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-005`) | Eliminados el bloqueo por duplicado y cualquier prescripción de implementación o comparador técnico. |
 | `SPEC02 AC-11` | `Acceptance checks` | `CUBIERTO` | `CLA-010` | Bloqueo de desactivación con descendientes activos identificados; sin desactivación en cascada. |
@@ -44,11 +46,14 @@
 | `SPEC02 AC-20` | `Acceptance checks` | `NO VIGENTE` | Estado transitorio E1.2 | Declaración de cobertura parcial sin consumidores instalados en V1; en Next los informes se calculan en vivo (`INF-005`). |
 | `SPEC02 AC-21 (vínculo Presupuesto)` | `Acceptance checks` | `SUSTITUIDO` | `CLA-006` | Sustituido por el modelo **D′** (maestro único de Partidas y Presupuestos, sin vínculo independiente a Presupuesto). |
 | `SPEC02 AC-21 (vínculo Deuda)` | `Acceptance checks` | `DIFERIDO` | `DEU` | Las reglas de vinculación de `Partida` con `Deudas` se definen en `DEU`. |
-| `SPEC02 AC-22` | `Acceptance checks` | `DIFERIDO` | `MOV` | Eliminada la obligatoriedad de referencias por `Categoría` (`CLA-012` retirado); se traslada a Movimientos y áreas funcionales. |
+| `SPEC02 AC-22 (obligatoriedad en Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-012` retirado) | Eliminada la obligatoriedad de referencias determinada por `Categoría`. |
+| `SPEC02 AC-22 (obligatoriedad en operaciones)` | `Acceptance checks` | `DIFERIDO` | `MOV` | La obligatoriedad de referencias se traslada a Movimientos y áreas funcionales. |
 | `SPEC02 AC-23` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-014`) | Retirado `CLA-014` sin sustituto al desaparecer los atributos de `Categoría` cuya ausencia regulaba. |
-| `SPEC02 AC-24` | `Acceptance checks` | `DIFERIDO` | `MOV` | Obligatoriedad, validación operativa y matriz de tipos de Referencia trasladadas a Movimientos y áreas funcionales (`CLA-012` retirado). |
+| `SPEC02 AC-24 (herencia desde Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-012` retirado) | Eliminada la obligatoriedad de referencias determinada por `Categoría`. |
+| `SPEC02 AC-24 (validación y matriz en operaciones)` | `Acceptance checks` | `DIFERIDO` | `MOV` | Obligatoriedad, validación operativa y matriz de tipos de Referencia trasladadas a Movimientos y áreas funcionales. |
 | `SPEC02 AC-25` | `Acceptance checks` | `DIFERIDO` | `ANT`, `CMP` | Reglas específicas de operaciones de Anticipo y Gasto compartido. |
-| `SPEC02 AC-26` | `Acceptance checks` | `DIFERIDO` | `INF`, `CMP`, `PLA` | Reglas económicas, de agregación y ejecución de informes trasladadas a sus áreas (`CLA-011` retirado). |
+| `SPEC02 AC-26 (métodos configurables por Categoría)` | `Acceptance checks` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011` retirado) | Eliminados los métodos de cálculo configurables por `Categoría`. |
+| `SPEC02 AC-26 (reglas de agregación e informes)` | `Acceptance checks` | `DIFERIDO` | `INF`, `CMP`, `PLA` | Reglas económicas, de agregación y ejecución de informes trasladadas a sus áreas. |
 | `SPEC02 AC-27` | `Acceptance checks` | `FUERA DE CLA` | `UI / Diseño de pantallas` | Listados, filtros, fichas y formularios en escritorio y móvil. |
 | `SPEC02 AC-28` | `Acceptance checks` | `FUERA DE CLA` | `UI / SEG` | Estados de carga, vacío, error, conflicto y sesión caducada. |
 | `SPEC02 AC-29` | `Acceptance checks` | `FUERA DE CLA` | `UI / Accesibilidad` | Navegación por teclado, contraste, tema claro y capturas 390/1440. |
@@ -63,12 +68,14 @@
 | --- | --- | --- | --- | --- |
 | IDs estables, no reutilizables; nombres editables no claves | `R1` | `CUBIERTO` | `CLA-002` | Identidad estable e inmutable frente a nombres editables, sin imponer formatos técnicos. |
 | `Partida` determina `Subcategoría` y `Categoría`; imputación única en `Partida` (ingresos, gastos y amortizaciones) | `R1`, `R2` | `CUBIERTO` | `CLA-001`, `CLA-003` | Cadena única y alcance ampliado a ingresos, gastos y amortizaciones. |
-| Vínculo opcional `Presupuesto` (0..1) y `Deuda` (0..1) en `Partida` | `R1` | `SUSTITUIDO` | `CLA-006`, `DEU` | Presupuesto sustituido por maestro único **D′** en `CLA-006`; vinculación con Deudas diferida a `DEU`. |
+| Vínculo opcional `Presupuesto` (0..1) en `Partida` | `R1` | `SUSTITUIDO` | `CLA-006` | Sustituido por maestro único **D′** en `CLA-006`. |
+| Vínculo opcional `Deuda` (0..1) en `Partida` | `R1` | `DIFERIDO` | `DEU` | Las reglas de vinculación con Deudas se definen en `DEU`. |
 | `Concepto` y `Nota` son texto libre: no crear catálogo de Conceptos ni clasificar por descripción | `R1`, `R2` | `CUBIERTO` | `CLA-001` | Clasificación exclusivamente por `Partida`; texto libre no clasifica. |
 | Fuente de ejecución pertenece al Presupuesto; Referencia tiene tipos específicos | `R1` | `DIFERIDO` | `PLA`, `MOV` | Reglas de ejecución presupuestaria (`PLA`) y tipología de Referencias (`MOV`). |
 | `P4`: desactivar/reactivar conservando historia; reorganización frente a nueva Partida; sin versionado de catálogo | `P4` | `CUBIERTO` | `CLA-008`, `CLA-009`, `CLA-010` | Ciclo de vida sin borrado ni versionado general; distinción reorganización vs. cambio de significado. |
 | Evidencias `E1.2`: `Grupo` en `Categoría` y `Control` derivado persistido/técnico | `Evidencias E1.2` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-004`, `CLA-005`) | Eliminados `Grupo` y prescripciones técnicas de integridad. |
-| Evidencias `E1.2`: métodos `Anual`/`Mensual` y `Referencia obligatoria` en `Categoría` | `Evidencias E1.2` | `DIFERIDO` | `INF`, `PLA`, `MOV` | Trasladados fuera de `CLA` (`CLA-011`, `CLA-012` retirados). |
+| Evidencias `E1.2`: métodos `Anual`/`Mensual` y `Referencia obligatoria` en `Categoría` | `Evidencias E1.2` | `NO VIGENTE` | Decisión del propietario, 2026-12-09 (`CLA-011`, `CLA-012` retirados) | Eliminados de `Categoría` (`CLA-004`). |
+| Evidencias `E1.2`: reglas de agregación y exigencia de Referencia en operaciones | `Evidencias E1.2` | `DIFERIDO` | `MOV`, `INF`, `PLA` | Funcionalidad trasladada a Movimientos, Informes y áreas funcionales. |
 | Evidencias `E1.2`: atributos de planificación (`Base`, `Esencial`, `Del mes`) fuera de maestros de Clasificación | `Evidencias E1.2` | `CUBIERTO` | `CLA-007` | Reglas de financiación, consumo y planificación definidas en `PLA` sin duplicar el maestro de Partidas. |
 
 ---
@@ -94,12 +101,12 @@
 | --- | ---: |
 | `CUBIERTO` | 23 |
 | `SUSTITUIDO` | 3 |
-| `NO VIGENTE` | 8 |
-| `DIFERIDO` | 11 |
+| `NO VIGENTE` | 14 |
+| `DIFERIDO` | 12 |
 | `FUERA DE CLA` | 9 |
 | `HUECO` | 0 |
-| **Total** | **54** |
+| **Total** | **61** |
 
-- **Criterios diferidos a otras áreas (`11` filas):** `INF`/`PLA` (`SPEC02 AC-08`, `AC-09`, `AC-26`, evidencias `Anual`/`Mensual`), `MOV` (`SPEC02 AC-22`, `AC-24`, `R1` Referencias, evidencia `Referencia obligatoria`), `DEU` (`SPEC02 AC-21` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
+- **Criterios diferidos a otras áreas (`12` filas):** `MOV`/`INF` (`SPEC02 AC-08`, `AC-09`), `MOV` (`SPEC02 AC-22`, `AC-24`, `R1` Referencias), `MOV`/`INF`/`PLA` (evidencias `E1.2` agregación y exigencia de Referencia), `INF`/`CMP`/`PLA` (`SPEC02 AC-26`), `DEU` (`SPEC02 AC-21` Deuda, `R1` Deuda, `clasificacion.ts` vínculo Deuda), `ANT`/`CMP` (`SPEC02 AC-25`), `PLA` (`R1` ejecución presupuestaria, `clasificacion.ts` planificación activa `D'`).
 - **Pendientes de decisión:** `0`.
 - **Huecos:** `0`.
