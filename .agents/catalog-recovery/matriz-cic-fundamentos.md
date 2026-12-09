@@ -4,11 +4,12 @@
 
 ## Leyenda de clasificación
 
-- **`CUBIERTO`**: recogido en un requisito del catálogo (`CIC-001`..`CIC-019`, `CIC-021`, `CIC-022` en `requirements/ciclos.md`, o `INF-0xx` cuando corresponde a Informes).
+- **`CUBIERTO`**: recogido en un requisito del catálogo (`CIC-001`..`CIC-019`, `CIC-021`..`CIC-023` en `requirements/ciclos.md`, o `INF-0xx` cuando corresponde a Informes).
 - **`SUSTITUIDO`**: retirado por el registro formal aprobado de `#547` (`SPEC38 §8`) o por una especificación posterior aprobada.
 - **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario (eliminación del saldo inicial de Comida al abrir ciclo; eliminación de motivo obligatorio en modificaciones; eliminación de fotografías de cierre, huellas y comparaciones detalladas; y decisiones de la ola 3 de `2026-12-09`: mes financiado sugerido y editable, prohibición de ciclos intermedios y de reasignación masiva al mover inicios, retirada de la vista previa de impacto `CIC-020` y referencia temporal en la fecha del sistema).
 - **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo pendiente de recuperación (se indica el área destino: `MOV`, `COM`, `INV`, `ANT`, `PLA`, `TRA`, `ADM`).
 - **`FUERA DE CIC`**: detalle técnico, infraestructura, persistencia SQLite/DDL, idempotencia HTTP, concurrencia, seguridad/MFA/CSRF, logs o diseño de pantalla/UI.
+- **`PENDIENTE DE DECISIÓN`**: cuestión abierta detectada en la consolidación `MOV` 6a pendiente de decisión expresa del propietario.
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ola).
 
 ---
@@ -126,14 +127,25 @@ Aunque `SPEC03` y `SPEC07` se centran en el maestro de Ciclos y su atribución t
 
 ---
 
+## 5b. Decisiones de consolidación `MOV` 6a que afectan a Ciclos (`2026-12-09`)
+
+| Criterio / Cuestión | Origen | Clasificación | Destino | Nota breve |
+| --- | --- | --- | --- | --- |
+| Ventana permitida para altas, modificaciones y anulaciones directas de Movimientos (ciclo actual y el inmediatamente anterior; advertencia de corte al crear ciclo efectiva al comenzar; sin excepciones ni fotografías) | Consolidación `MOV` 6a (`2026-12-09`) | `CUBIERTO` | `CIC-023` | Incorporado en `CIC-023` sin duplicar `CIC-007`..`CIC-011`. |
+| Tratamiento de movimientos `Sin ciclo asignable` (`CIC-016`) bajo el bloqueo directo de `CIC-023` | Comprobación (a) consolidación 6a | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-016`, `CIC-023`) | Ambigüedad/contradicción pendiente sobre si los hechos anteriores al primer inicio quedan bloqueados. |
+| Efectos indirectos sobre ciclos antiguos anteriores al inmediatamente anterior frente al bloqueo directo de `CIC-023` | Comprobación (c) consolidación 6a | `PENDIENTE DE DECISIÓN` | Propietario (`CIC-010`, `CIC-023`) | Confirmar alcance del marcado `Pendiente de revisión` por cambios indirectos (`SAL`/`CLA`/devoluciones). |
+
+---
+
 ## 6. Recuento de cobertura
 
-| Fuente | Total AC | `CUBIERTO` | `SUSTITUIDO` | `NO VIGENTE` | `DIFERIDO` | `FUERA DE CIC` | `HUECO` |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `SPEC03` | 24 | 11 | 0 | 4 | 1 | 8 | 0 |
-| `SPEC07` | 29 | 8 | 1 | 9 | 2 | 9 | 0 |
-| `SPEC38 §4.1` | 6 | 3 | 0 | 3 | 0 | 0 | 0 |
-| `SPEC27` (no sustituidos) | 13 | 6 | 0 | 1 | 3 | 3 | 0 |
-| **Total** | **72** | **28** | **1** | **17** | **6** | **20** | **0** |
+| Fuente | Total | `CUBIERTO` | `SUSTITUIDO` | `NO VIGENTE` | `DIFERIDO` | `FUERA DE CIC` | `PENDIENTE DE DECISIÓN` | `HUECO` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `SPEC03` | 24 | 11 | 0 | 4 | 1 | 8 | 0 | 0 |
+| `SPEC07` | 29 | 8 | 1 | 9 | 2 | 9 | 0 | 0 |
+| `SPEC38 §4.1` | 6 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| `SPEC27` (no sustituidos) | 13 | 6 | 0 | 1 | 3 | 3 | 0 | 0 |
+| Consolidación `MOV` 6a | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
+| **Total** | **75** | **29** | **1** | **17** | **6** | **20** | **2** | **0** |
 
-> Sin criterios en `PENDIENTE DE DECISIÓN` (`0`) ni `HUECO` (`0`).
+> `PENDIENTE DE DECISIÓN`: `2` filas (comprobaciones (a) y (c) de consolidación `MOV` 6a). `HUECO`: `0`.

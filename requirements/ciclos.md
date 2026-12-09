@@ -111,6 +111,11 @@ Un ciclo solo se declara sin hechos registrados cuando todas las fuentes aplicab
 
 - [x] Revisado y aprobado por el propietario
 
+## CIC-023 — Ventana permitida para altas, modificaciones y anulaciones de Movimientos
+Las altas, modificaciones y anulaciones directas de Movimientos se admiten únicamente en el ciclo actual y en el inmediatamente anterior; si se modifica la fecha de un Movimiento, tanto el ciclo de origen como el de destino deben estar dentro de esa ventana permitida. Los ciclos validados afectados quedan en estado `Pendiente de revisión` conforme a `CIC-007`..`CIC-011`. Antes de confirmar la creación de un nuevo ciclo se advierte claramente de la fecha de corte a partir de la cual los movimientos anteriores dejarán de admitir altas, modificaciones y anulaciones; este bloqueo se hace efectivo cuando el nuevo ciclo comienza realmente, no al crearlo anticipadamente. No existen excepciones, reaperturas, duración mínima ni periodos de gracia. Los informes siguen siendo vivos (`INF-005`): el bloqueo protege frente a cambios directos y no implica fotografías inmutables.
+
+- [x] Revisado y aprobado por el propietario
+
 ---
 
 ## Requisitos retirados
