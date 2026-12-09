@@ -28,27 +28,27 @@ Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-006 — Saldo de apertura y fecha de apertura como posición inicial
-El `Saldo apertura` representa la posición inicial del Saldo y nunca genera un Movimiento ficticio. Si se informa `Saldo apertura`, la `Fecha apertura` es obligatoria. Cuando alguno de estos datos o atributos opcionales no está informado, su ausencia se conserva sin rellenarse automáticamente con cero ni con la fecha actual; en ausencia de `Saldo apertura`, se utiliza cero únicamente como elemento neutro en el cálculo del saldo actual, manteniendo la distinción entre ausencia y cero real.
+El `Saldo apertura` representa la posición del Saldo inmediatamente antes del comienzo de la `Fecha apertura`: refleja los hechos anteriores a esa fecha y nunca genera un Movimiento ficticio. Si se informa `Saldo apertura`, la `Fecha apertura` es obligatoria. Cuando alguno de estos datos o atributos opcionales no está informado, su ausencia se conserva sin rellenarse automáticamente con cero ni con la fecha actual; en ausencia de `Saldo apertura`, se utiliza cero únicamente como elemento neutro en el cálculo del saldo actual, manteniendo la distinción entre ausencia y cero real.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-007 — Cálculo del saldo actual según la naturaleza
 El saldo actual es un resultado derivado en vivo, nunca editable directamente ni persistido como verdad autónoma, y se determina según la naturaleza del Saldo:
-- `Efectivo`: `Saldo apertura` (o cero neutro si está ausente) más entradas menos salidas de movimientos vigentes, sin filtrar movimientos por `Fecha apertura`.
+- `Efectivo`: `Saldo apertura` (o cero neutro si está ausente) más entradas menos salidas de los movimientos vigentes con fecha igual o posterior a la `Fecha apertura` (incluidos los del propio día de apertura); si no hay `Fecha apertura` informada, se acumulan todos los movimientos registrados desde cero.
 - `Inversión`: valoración global manual informada cuando exista.
 - `Exterior`: no aplicable.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-008 — Posición a fecha de corte y relación con el ciclo
-Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha hasta esa fecha inclusive, excluyendo los posteriores y sin doble cómputo; antes de la `Fecha apertura` no se presenta posición (`SAL-009`). En `Inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo. En `Inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
 
 - **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-009 — Comprobación histórica frente al saldo actual
-No deben presentarse posiciones anteriores a la `Fecha apertura` de un Saldo, sin borrar ni recortar los movimientos registrados. La ausencia de información histórica nunca equivale a cero.
+No se presentan posiciones anteriores a la `Fecha apertura` de un Saldo, sin borrar ni recortar los movimientos registrados anteriores a esa fecha. La ausencia de información histórica nunca equivale a cero.
 
 - [x] Revisado y aprobado por el propietario
 
