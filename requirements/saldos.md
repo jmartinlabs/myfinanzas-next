@@ -5,7 +5,7 @@ Requisitos funcionales y reglas financieras vigentes del área de Saldos.
 ---
 
 ## SAL-001 — Naturaleza del Saldo e identidad estable
-Un Saldo representa una cuenta, un depósito de efectivo, una posición agregada de inversión o una contraparte exterior dentro del producto; las deudas no son Saldos. Cada Saldo posee una identidad única, estable e inmutable y un nombre editable no vacío que no actúa como clave; los nombres duplicados se advierten sin bloquear.
+Un Saldo representa una cuenta, un depósito de efectivo, una posición agregada de inversión o una contraparte exterior dentro del producto; las deudas no son Saldos. Todo Saldo posee una identidad única, estable e inmutable. En los saldos ordinarios (excluyendo el registro `Exterior`), el nombre es editable, no vacío y no actúa como clave; los nombres duplicados se advierten sin bloquear.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -23,7 +23,7 @@ Cada Saldo responde a una naturaleza diferenciada según cómo se controla su po
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-004 — Atributos de control y clasificación independientes
-Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Objetivo (€)` opcional, `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y la salida directa de gasto hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
+Cada Saldo ordinario (excluyendo el registro `Exterior`) dispone de `Finalidad` opcional (`Vacío`, `Gastos planificados`, `Ahorro`, `Inversión`), `Estado` (`Activa` o `Inactiva`) y tres atributos booleanos independientes (`Liquidez`, `Bolsa` con valor Sí/No y `Permite salida a Exterior`). Ningún atributo se infiere o recalcula automáticamente a partir de otro: únicamente los Saldos con `Liquidez = Sí` integran el colchón de liquidez, `Bolsa = Sí` determina qué saldos aparecen en el apartado de bolsas del Resumen, y cualquier salida directa de dinero hacia el exterior depende exclusivamente de `Permite salida a Exterior = Sí`.
 
 - [x] Revisado y aprobado por el propietario
 
