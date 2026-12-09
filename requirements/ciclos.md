@@ -15,7 +15,7 @@ Antes de validar un ciclo existe una revisión previa de solo lectura que muestr
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-003 — Condiciones para validar un ciclo
-Para validar un ciclo se exige que el ciclo esté finalizado con ventana temporal determinada, coherencia financiera de sus datos y planificación consistente cuando exista.
+Para validar un ciclo se exige que el ciclo esté finalizado con ventana temporal determinada, que su fecha de fin haya transcurrido realmente, coherencia financiera de sus datos y planificación consistente cuando exista. Crear anticipadamente el ciclo siguiente no habilita la validación del anterior antes de que llegue su fecha de fin.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -67,7 +67,7 @@ El maestro único de ciclos es la única fuente para delimitar los periodos fina
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-013 — Fecha de inicio manual y fin derivado
-La única entrada temporal manual de un ciclo es su fecha de inicio, expresada como fecha civil real del calendario (incluidos los años bisiestos). La fecha de fin nunca se introduce ni edita manualmente: se deriva automáticamente como el día civil inmediatamente anterior a la fecha de inicio del ciclo cronológicamente siguiente en el maestro completo. El último ciclo permanece en estado temporal `Abierto` y sin fecha de fin hasta que exista un ciclo posterior; su fin no se completa con el reloj del sistema, con la fecha de última actividad ni por cambio de mes natural. Al crear o editar un ciclo se muestran las fechas resultantes. Crear un ciclo posterior deriva el fin del ciclo inmediatamente anterior sin alterar su identidad ni su mes financiado; los efectos sobre el estado de validación de los ciclos afectados se rigen por `CIC-010`.
+La fecha de inicio de cada ciclo se introduce manualmente como una fecha civil real del calendario (incluidos los años bisiestos). La fecha de fin nunca se introduce ni edita manualmente: se deriva automáticamente como el día civil inmediatamente anterior a la fecha de inicio del ciclo cronológicamente siguiente en el maestro completo. El último ciclo permanece en estado temporal `Abierto` y sin fecha de fin hasta que exista un ciclo posterior; su fin no se completa con el reloj del sistema, con la fecha de última actividad ni por cambio de mes natural. Al crear o editar un ciclo se muestran las fechas resultantes. Crear un ciclo posterior deriva el fin del ciclo inmediatamente anterior sin alterar su identidad ni su mes financiado; los efectos sobre el estado de validación de los ciclos afectados se rigen por `CIC-010`.
 
 - [x] Revisado y aprobado por el propietario
 
