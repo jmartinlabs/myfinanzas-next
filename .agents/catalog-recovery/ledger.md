@@ -569,15 +569,15 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Movimientos
 
-- Eliminar el modelo de doble movimiento de los terminales — estado: `pendiente de recuperación en su área`.
-- Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `pendiente de recuperación en su área`.
-- Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `pendiente de recuperación en su área`.
-- Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `pendiente de recuperación en su área`.
-- No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `recuperada en MOV-012`.
-- No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `recuperada en MOV-012`.
-- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área`.
-- No se admite ningún Movimiento sin ciclo asignable; los hechos anteriores al inicio del seguimiento se representan con saldos de apertura — estado: `recuperada en MOV-002 y CIC-016`.
-- Bloqueo histórico: altas, modificaciones y anulaciones de Movimientos solo en el ciclo actual y el anterior — estado: `recuperada en CIC-023`.
+- Eliminar el modelo de doble movimiento de los terminales — estado: `recuperada en MOV-008 (PR #11, pendiente de merge a main; ver también SAL-004 en main)`.
+- Las transferencias entre cuentas propias son movimientos reales de dinero — estado: `recuperada en MOV-009 (PR #11, pendiente de merge a main)`.
+- Los gastos se reconocen cuando ocurren realmente, no al financiar una cuenta — estado: `recuperada en MOV-008 y MOV-009 (PR #11, pendiente de merge a main)`.
+- Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `recuperada en MOV-006 y MOV-011 (PR #11, pendiente de merge a main)`.
+- No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `recuperada en MOV-012 (PR #11, pendiente de merge a main)`.
+- No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `recuperada en MOV-012 (PR #11, pendiente de merge a main)`.
+- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área (tipo base en MOV-006, PR #11; reglas específicas pendientes en Deudas)`.
+- No se admite ningún Movimiento sin ciclo asignable; los hechos anteriores al inicio del seguimiento se representan con saldos de apertura — estado: `recuperada en MOV-002 (PR #11, pendiente de merge a main) y CIC-016 (main)`.
+- Bloqueo histórico: altas, modificaciones y anulaciones de Movimientos solo en el ciclo actual y el anterior — estado: `recuperada en CIC-023 (PR #11, pendiente de merge a main)`.
 
 ### Comida
 
@@ -594,7 +594,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Identificación opcional del activo asociado y valoración global manual opcional por bróker o cartera — estado: `pendiente de recuperación en su área`.
 - El capital neto aportado no representa el valor actual de la cartera ni su rentabilidad — estado: `pendiente de recuperación en su área`.
 - No se gestionan participaciones, cantidades, precios unitarios, cotizaciones, divisas de cotización ni rentabilidades individuales — estado: `pendiente de recuperación en su área`.
-- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011; la valoración manual sigue pendiente en su área`.
+- La Cartera de inversión es relación adicional obligatoria en Inversión y Recuperación, nunca origen ni destino — estado: `recuperada en MOV-011 (PR #11, pendiente de merge a main); la valoración manual sigue pendiente en su área`.
 
 ### Informes y patrimonio
 
@@ -611,7 +611,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Movimientos
 
-- El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `pendiente de recuperación en su área`.
+- El tratamiento económico del hecho lo determina su Tipo de Movimiento y las reglas financieras aplicables, no la categoría de clasificación — estado: `recuperada en MOV-005 (PR #11, pendiente de merge a main)`.
 - La obligatoriedad de referencia se decide por la operación y el caso funcional, no por la categoría — estado: `pendiente de recuperación en su área`.
 
 ### Informes
