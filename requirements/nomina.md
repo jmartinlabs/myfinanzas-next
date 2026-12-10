@@ -85,15 +85,16 @@ El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retencio
 
 | ID | Título | Motivo | Sustituto |
 | --- | --- | --- | --- |
-| NOM-013 | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios se integra en NOM-012 | NOM-012 |
+| NOM-013 | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios queda descartada y no se recupera en NOM-012 | — |
 
 ## Requisitos pendientes de definición o aplazados
 
 ### NOM-012 — Pronóstico salarial
-El pronóstico salarial parte de las condiciones salariales de la última paga ordinaria válida, incorpora todas las ordinarias y bonus acumulados del ejercicio, las retenciones practicadas y las retribuciones previstas hasta final de año. Permite simular escenarios y estimar futuras retenciones y cobros netos al vuelo, sin guardar snapshots y sin modificar movimientos bancarios, histórico salarial, presupuesto ni ciclos.
+Mejora funcional futura para estimar el pronóstico salarial y fiscal anual a partir de las condiciones salariales vigentes y del seguimiento acumulado del ejercicio (`NOM-011`, `NOM-014`), sin modificar movimientos bancarios, histórico salarial, presupuesto ni ciclos. Aplazado como mejora futura y **no bloqueante para el cierre del catálogo funcional**, sin fórmulas provisionales ni simuladores.
 
-- **Qué queda pendiente:** definir y validar las fórmulas exactas del pronóstico y el tratamiento de los ajustes salariales negativos.
-- **Motivo:** el modelo se ha rediseñado y aún no tiene fórmulas aprobadas.
+- **Qué queda pendiente:** diseño específico del pronóstico salarial y fiscal antes de su eventual aprobación e implementación; hasta entonces permanece aplazado (no vigente y no bloqueante).
+- **Motivo:** decisión del propietario (`2026-12-10`): el pronóstico salarial y fiscal requiere un diseño específico propio que aborde la proyección anual, las retenciones acumuladas y su posible regularización, preservando íntegros `NOM-011` y `NOM-014`.
+- **Qué cubrirá cuando se diseñe:** la proyección anual salarial y fiscal, las retenciones acumuladas del ejercicio y su posible regularización, apoyándose en `NOM-011` y `NOM-014` sin duplicar cálculos.
 
 ## Procedencia de la semilla (temporal)
 

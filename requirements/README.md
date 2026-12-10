@@ -43,7 +43,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `REF` | Referencias | [`referencias.md`](referencias.md) | Vigente; `Referencia` genérica sin `Tipo` ni fichas |
 | `CIC` | Ciclos | [`ciclos.md`](ciclos.md) | Vigente |
 | `PLA` | Planificación | [`planificacion.md`](planificacion.md) | Vigente (`CLA-006`, `CLA-007`, `PLA-001..010`; modelo D′, presupuestos y financiación) |
-| `NOM` | Nómina | [`nomina.md`](nomina.md) | Vigente; `NOM-012` pendiente de definición |
+| `NOM` | Nómina | [`nomina.md`](nomina.md) | Vigente (`NOM-012` aplazado como mejora futura, no bloqueante) |
 | `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`) y la vista específica `INF-012` en [`informes.md`](informes.md); sin documento `comida.md` |
