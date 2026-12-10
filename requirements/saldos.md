@@ -17,7 +17,7 @@ Existe una contraparte exterior propia del sistema, fuera del perímetro financi
 ## SAL-003 — Clasificación simplificada por naturaleza
 Cada Saldo responde a una naturaleza diferenciada según cómo se controla su posición:
 - `Efectivo`: se controla mediante Movimientos.
-- `Cartera de inversión`: se controla mediante una valoración global manual opcional.
+- `Cartera de inversión`: se controla mediante valoraciones manuales fechadas por combinación de `Cartera` y `Referencia`, sin maestro de instrumentos ni valoración global manual paralela.
 - `Exterior`: contraparte externa sin saldo calculable.
 
 - [x] Revisado y aprobado por el propietario
@@ -35,13 +35,15 @@ El `Saldo apertura` representa la posición del Saldo inmediatamente antes del c
 ## SAL-007 — Cálculo del saldo actual según la naturaleza
 El saldo actual es un resultado derivado en vivo, nunca editable directamente ni persistido como verdad autónoma, y se determina según la naturaleza del Saldo:
 - `Efectivo`: `Saldo apertura` (o cero neutro si está ausente) más entradas menos salidas de los movimientos vigentes con fecha igual o posterior a la `Fecha apertura` (incluidos los del propio día de apertura); si no hay `Fecha apertura` informada, se acumulan todos los movimientos registrados desde cero.
-- `Cartera de inversión`: valoración global manual informada cuando exista.
+- `Cartera de inversión`: suma calculada en vivo de la última valoración manual conocida (en o antes de la fecha actual) de cada activo (`Cartera` + `Referencia`) perteneciente a la cartera (`SAL-014`). Si la cartera carece de activos, muestra `No aplicable`; si ningún activo tiene valoración, muestra `No disponible`; si algún activo presente carece de valoración, la valoración global completa de la cartera es `No disponible`, pudiendo mostrarse el subtotal de los activos valorados identificado explícitamente como `Parcial`, sin asumir cero (`SAL-013`).
 - `Exterior`: no aplicable.
 
 - [x] Revisado y aprobado por el propietario
 
 ## SAL-008 — Posición a fecha de corte y relación con el ciclo
-Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo. En `Cartera de inversión`, en una fecha consultada sin valoración informada se muestra `No disponible`, y nunca se utiliza la valoración actual como sustituto de una histórica. Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
+Para `Efectivo`, la posición de un Saldo en una fecha determinada es su `Saldo apertura` (o cero neutro si está ausente) más las entradas menos las salidas de los movimientos vigentes con fecha entre la `Fecha apertura` y la fecha consultada, ambos inclusive (o hasta la fecha consultada inclusive si no hay `Fecha apertura` informada), excluyendo los posteriores y sin doble cómputo.
+
+En `Cartera de inversión`, para una fecha consultada `D`, cada activo (`Cartera` + `Referencia`) presente en `D` toma su última valoración manual conocida con fecha igual o anterior a `D` (mostrando la fecha de dicha valoración), sin utilizar nunca valoraciones posteriores a `D` como sustituto histórico ni asumir cero cuando falte valoración. El total de la cartera en `D` se obtiene de esas valoraciones individuales siguiendo la misma regla de completitud, `Parcial` y `No disponible` (`SAL-007`, `SAL-013`). Los informes pueden utilizar esta consulta por fecha para obtener posiciones a fecha de corte del ciclo. No se exigen valoraciones históricas para todos los tipos de Saldo ni fotografías patrimoniales al validar ciclos.
 
 - **Por qué:** Mantiene el cálculo en vivo y la coherencia con la delimitación de ciclos por fecha y la no aditividad de saldos entre ciclos.
 
@@ -69,6 +71,13 @@ Se permite modificar el nombre y los atributos financieros de un Saldo conservan
 
 ## SAL-013 — Declaración explícita ante ausencia de información
 El sistema mantiene la distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real. Ninguna ausencia de información o falta de valoración disponible se rellena automáticamente ni se presenta como cero.
+
+- [x] Revisado y aprobado por el propietario
+
+## SAL-014 — Valoraciones manuales por activo y capital neto aportado anterior
+En cada `Cartera de inversión`, sus activos se derivan sin maestro independiente como las combinaciones `Cartera` + `Referencia` que cuenten con al menos un Movimiento vigente de inversión (`MOV-011`), un `Capital neto aportado anterior` informado o una valoración manual registrada:
+- **Valoraciones manuales por activo:** son importes en euros no negativos (`>= 0`), fechados e históricos por combinación `Cartera` + `Referencia`. Las aportaciones (`Inversión`) y recuperaciones (`Recuperación de inversión`) nunca modifican automáticamente las valoraciones. Se admite corregir la fecha o el importe y eliminar valoraciones erróneas; cuando afecten a ciclos validados se aplican la advertencia simple y el marcado `Pendiente de revisión` (`CIC-008`, `CIC-010`), sin estar bloqueadas por `CIC-023`.
+- **Capital neto aportado anterior al seguimiento:** dato opcional en euros por combinación `Cartera` + `Referencia` que representa el capital neto aportado antes del inicio del seguimiento (`INF-001`) sin inventar capital histórico ni movimientos de apertura. Admite valores positivos, cero y negativos, manteniendo la distinción explícita entre cero real y ausencia de información (`SAL-013`).
 
 - [x] Revisado y aprobado por el propietario
 

@@ -48,7 +48,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`) y la vista específica `INF-012` en [`informes.md`](informes.md); sin documento `comida.md` |
 | `DEU` | Deudas | [`deudas.md`](deudas.md) | Vigente |
-| `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
+| `INV` | Inversiones | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `REF`) y la pantalla específica `INF-013` en [`informes.md`](informes.md); sin documento `inversiones.md` |
 | `INF` | Informes | [`informes.md`](informes.md) | Vigente |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | Pendiente de contenido |
@@ -59,6 +59,8 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `SEG` | Seguridad | `seguridad.md` | Pendiente de contenido |
 
 > `COM` deja de existir como área funcional independiente (`2026-12-10`): no requiere maestro ni documento propio (`comida.md`), y su operativa y pantalla de seguimiento se cubren mediante `Saldo` ordinario de `Efectivo` (`SAL`), `Gasto` `Reponible` / `Reposición de fondos` (`MOV`), reglas generales de ciclos (`CIC`), planificación (`PLA`) y el requisito de pantalla `INF-012` en [`informes.md`](informes.md).
+
+> `INV` deja de existir como área funcional independiente (`2026-12-10`): no requiere maestro de instrumentos ni documento propio (`inversiones.md`), y su operativa y pantalla de seguimiento se cubren mediante `Saldo` de naturaleza `Cartera de inversión` (`SAL`), `Inversión` y `Recuperación de inversión` con `Referencia` obligatoria (`MOV`, `REF`) y el requisito de pantalla `INF-013` en [`informes.md`](informes.md). El efectivo en bróker puede representarse como un `Saldo` ordinario de naturaleza `Efectivo` (`SAL-003`, `SAL-004`).
 
 ## Formato de requisito
 
