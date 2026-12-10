@@ -46,7 +46,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `NOM` | Nómina | [`nomina.md`](nomina.md) | Vigente; `NOM-012` pendiente de definición |
 | `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
-| `COM` | Comida | `comida.md` | Pendiente de contenido |
+| `COM` | Comida | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`) y la vista específica `INF-012` en [`informes.md`](informes.md); sin documento `comida.md` |
 | `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
 | `INF` | Informes | [`informes.md`](informes.md) | Vigente |
@@ -57,6 +57,8 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `EVE` | Eventos | `eventos.md` | Pendiente de contenido |
 | `VEH` | Vehículos | `vehiculos.md` | Pendiente de contenido |
 | `SEG` | Seguridad | `seguridad.md` | Pendiente de contenido |
+
+> `COM` deja de existir como área funcional independiente (`2026-12-10`): no requiere maestro ni documento propio (`comida.md`), y su operativa y pantalla de seguimiento se cubren mediante `Saldo` ordinario de `Efectivo` (`SAL`), `Gasto` `Reponible` / `Reposición de fondos` (`MOV`), reglas generales de ciclos (`CIC`), planificación (`PLA`) y el requisito de pantalla `INF-012` en [`informes.md`](informes.md).
 
 ## Formato de requisito
 
