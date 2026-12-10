@@ -72,8 +72,8 @@ Las `Reposición de fondos` en estado `Activo` (`MOV-009`) nunca computan como `
 
 ## INF-012 — Pantalla específica de seguimiento de Comida
 El producto ofrece una pantalla específica de seguimiento de Comida para un ciclo sobre un `Saldo` ordinario de naturaleza `Efectivo` (`SAL-001`, `SAL-003`), sin maestro independiente, sin almacenamiento paralelo, sin saldo inicial manual por ciclo, sin clasificación específica ni fórmula temporal propia (`CIC-004`, `CIC-015`, `CIC-021`). Reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `CLA`, `CIC` e `INF`, muestra en vivo para el ciclo consultado:
-- Saldo de apertura y saldo de cierre (o corte) del `Saldo` (`SAL-008`).
-- Financiación recibida en el `Saldo` dentro del ciclo (`SAL-007`, `MOV-009`), derivada exclusivamente de hechos reales en estado `Activo` (`MOV-021`).
+- Saldo de apertura y saldo bancario real de cierre o corte del `Saldo` (`SAL-008`), diferenciados explícitamente de los **recursos presupuestarios del ciclo** (`PLA-010`), especialmente cuando existan `Anticipo`s pendientes de recuperar.
+- Financiación ordinaria neta recibida en el `Saldo`, recursos presupuestarios del ciclo y efecto neto de gastos `Reponible`s y `Reposición de fondos` integrados desde `PLA-010`, derivados exclusivamente de hechos reales en estado `Activo` (`SAL-007`, `MOV-009`, `MOV-021`, `INF-011`), sin duplicar devoluciones ni reposiciones y sin mezclar el gasto propio de Comida con otros gastos.
 - Gasto bruto, devoluciones de gasto (`INF-010`) y gasto neto (`GRE` neto, `INF-007`).
 - Gastos con `Subtipo = Reponible`, total repuesto y pendiente de reponer (`MOV-019`, `INF-011`), reflejando la regla de devoluciones en el saldo original frente a otros saldos receptores.
 - Ritmo semanal de gasto calculado con los días reales transcurridos del ciclo (`CIC-021`), mostrado como `No disponible` cuando los días transcurridos sean cero (sin división por cero ni valores ficticios) y visible cuando el ciclo abierto supere su duración provisional.
@@ -81,7 +81,7 @@ El producto ofrece una pantalla específica de seguimiento de Comida para un cic
 
 Desde esta misma pantalla y reutilizando exclusivamente las capacidades generales de `MOV`, sin diseño visual propio, se permite consultar los `Movimientos` de Comida del ciclo y gestionar las `Reposición de fondos` generándolas desde el `Gasto` `Reponible` con pendiente (`MOV-009`, `MOV-019`, `MOV-020`), sin alta independiente.
 
-Los indicadores de presupuesto y margen quedan definidos en `PLA` (`PLA-010`), integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
+Los indicadores de presupuesto, recursos presupuestarios y margen quedan definidos en `PLA` (`PLA-010`), integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
 
 - [x] Revisado y aprobado por el propietario
 
