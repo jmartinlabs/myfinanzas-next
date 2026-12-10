@@ -85,7 +85,7 @@ El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retencio
 
 | ID | Título | Motivo | Sustituto |
 | --- | --- | --- | --- |
-| NOM-013 | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios se integra en NOM-012 | NOM-012 |
+| NOM-013 | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios queda descartada y no se recupera en NOM-012 | — |
 
 ## Requisitos pendientes de definición o aplazados
 
