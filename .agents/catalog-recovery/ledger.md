@@ -15,23 +15,23 @@ Decisión del propietario registrada en `myfinanzas-next#4#issuecomment-75314026
 
 ## 1. Inventario por área de catálogo
 
-> Los recuentos de fuentes V1 (`Specs / Docs / Inv`, `Issues / Decisiones`, `Código`, `Pruebas`) corresponden al inventario inicial de Ola 1 (`bbdbe2ef`); la columna `Estado en catálogo` refleja el estado vigente en [`requirements/README.md`](../../requirements/README.md) (`main`, `52037f2`).
+> Los recuentos de fuentes V1 (`Specs / Docs / Inv`, `Issues / Decisiones`, `Código`, `Pruebas`) corresponden al inventario inicial de Ola 1 (`bbdbe2ef`); la columna `Estado en catálogo` refleja el estado vigente en [`requirements/README.md`](../../requirements/README.md) (`main`, `4bbd7bb`).
 
-| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo (`main`, `52037f2`) |
+| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo (`main`, `4bbd7bb`) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `SAL` | Saldos | `saldos.md` | 4 | 0 | 1 | 1 | Vigente (`SAL-001..004`, `SAL-006..013`) |
 | `CLA` | Clasificación | `clasificacion.md` | 4 | 0 | 1 | 1 | Vigente (`CLA-001..005`, `CLA-008..010`, `CLA-013`; jerarquía de 2 niveles para gastos, sin `Partida`) |
-| `MOV` | Movimientos | `movimientos.md` | 20 | 25 | 1 | 1 | Vigente (`MOV-001..009`, `MOV-011..016`; 6 tipos base y subtipos cerrados) |
+| `MOV` | Movimientos | `movimientos.md` | 20 | 25 | 1 | 1 | Vigente (`MOV-001..009`, `MOV-011..018`; 6 tipos base y subtipos cerrados) |
 | `REF` | Referencias | `referencias.md` | — | — | — | — | Vigente (`REF-001`, `REF-003..006`, `REF-009..015`; fuentes V1 inventariadas en `MOV`/`N/A`) |
 | `CIC` | Ciclos | `ciclos.md` | 8 | 0 | 1 | 1 | Vigente (`CIC-001..019`, `CIC-021..023`) |
-| `PLA` | Planificación | `planificacion.md` | 20 | 24 | 1 | 1 | Vigente para `Partida` y modelo D′ (`CLA-006`, `CLA-007` trasladados, `PLA-001..002`); reglas de financiación pendientes |
+| `PLA` | Planificación | `planificacion.md` | 20 | 24 | 1 | 1 | Vigente para `Partida`, modelo D′ y no retroactividad por devoluciones (`CLA-006`, `CLA-007` trasladados, `PLA-001..003`); reglas de financiación y efecto en consumo frente a presupuesto pendientes |
 | `NOM` | Nómina | `nomina.md` | 4 | 1 | 1 | 1 | Vigente (`NOM-001..011`, `NOM-014`; `NOM-012` pendiente de definición; `NOM-013` retirado) |
 | `ANT` | Anticipos | `anticipos.md` | 18 | 6 | 1 | 1 | Vigente; sin maestro independiente (`ANT-001..005`, referencia subtipos de `MOV`) |
-| `CMP` | Gastos compartidos | `gastos-compartidos.md` | 15 | 21 | 1 | 1 | Vigente; sin maestro independiente (`CMP-001..005`, referencia subtipos de `MOV`) |
+| `CMP` | Gastos compartidos | `gastos-compartidos.md` | 15 | 21 | 1 | 1 | Vigente; sin maestro independiente (`CMP-001..009`, referencia subtipos de `MOV`) |
 | `COM` | Comida | `comida.md` | 7 | 19 | 1 | 1 | Pendiente de contenido |
 | `DEU` | Deudas | `deudas.md` | 13 | 0 | 1 | 1 | Pendiente de contenido |
 | `INV` | Inversiones | `inversiones.md` | 15 | 0 | 1 | 1 | Pendiente de contenido |
-| `INF` | Informes | `informes.md` | 75 | 10 | 1 | 1 | Vigente (`INF-001..009`; reglas avanzadas pendientes de su ola) |
+| `INF` | Informes | `informes.md` | 75 | 10 | 1 | 1 | Vigente (`INF-001..010`; reglas avanzadas pendientes de su ola) |
 | `ADM` | Administración | `administracion.md` | 2 | 0 | 1 | 1 | Pendiente de contenido |
 | `TRA` | Traspaso y equivalencia Excel | `traspaso.md` | 19 | 2 | 0 | 0 | Pendiente de contenido |
 | `GAR` | Garantías | `garantias.md` | 0 | 0 | 0 | 0 | Pendiente de contenido (sin fuentes en V1) |
@@ -227,7 +227,7 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | specs/38-e49b-cierre-validacion-interfaces.md | INF | specification | `bbdbe2ef` | `specs/38-e49b-cierre-validacion-interfaces.md:L3` | pendiente | conservar | Estado declarado: vigente. |
 | specs/38-e49b-cierre-validacion-progress.md | INF | progress | `bbdbe2ef` | `specs/38-e49b-cierre-validacion-progress.md:L3` | pendiente | conservar | Estado declarado: no declarado. |
 | specs/38-e49b-cierre-validacion-specification.md | INF | specification | `bbdbe2ef` | `specs/38-e49b-cierre-validacion-specification.md:L3` | pendiente | conservar | Estado declarado: vigente. |
-| specs/39-devoluciones-compras-specification.md | MOV / COM / PLA / CMP | specification | `bbdbe2ef` | `specs/39-devoluciones-compras-specification.md:L3` | pendiente | modificar | Estado declarado: vigente. |
+| specs/39-devoluciones-compras-specification.md | MOV / COM / PLA / CMP | specification | `bbdbe2ef` | `specs/39-devoluciones-compras-specification.md:L3` | parcial | modificar | Estado declarado: vigente. Parcialmente cubierta en `main` (`4bbd7bb`) mediante `MOV-003/005/006/007/009/013/014/017/018`, `CMP-001/002/006..009`, `INF-003/007/010`, `PLA-003`, `REF-005/011/012/014` y `CLA-001`; pendiente el efecto sobre consumo frente a `Presupuesto` en `PLA` (`PLA-003`) y el área `COM`. |
 | specs/README.md | Sin área (Metodología/Proyecto) | documento raíz | `bbdbe2ef` | `specs/README.md:L10` | pendiente | pendiente de decisión | Estado declarado: vigente. |
 | specs/automated-checks.md | Sin área (Metodología/Proyecto) | documento raíz | `bbdbe2ef` | `specs/automated-checks.md:L1` | pendiente | pendiente de decisión | Estado declarado: no declarado. |
 | specs/backlog/dt6-t-bkp-encargo.md | ADM / SEG | backlog | `bbdbe2ef` | `specs/backlog/dt6-t-bkp-encargo.md:L3` | pendiente | pendiente de decisión | Estado declarado: no declarado. |
@@ -409,7 +409,7 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | Issue #525 (https://github.com/jmartinlabs/myfinanzas-app/issues/525) | Sin área (CI/E2E) | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/525` | pendiente | pendiente de decisión | Issue #525 [CLOSED]. |
 | Issue #534 (https://github.com/jmartinlabs/myfinanzas-app/issues/534) | MOV / ANT | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/534` | pendiente | pendiente de decisión | Issue #534 [CLOSED]. |
 | Issue #536 (https://github.com/jmartinlabs/myfinanzas-app/issues/536) | PLA | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/536` | pendiente | pendiente de decisión | Issue #536 [CLOSED]. |
-| Issue #538 (https://github.com/jmartinlabs/myfinanzas-app/issues/538) | MOV / COM / PLA / CMP | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/538` | pendiente | pendiente de decisión | Issue #538 [OPEN]. |
+| Issue #538 (https://github.com/jmartinlabs/myfinanzas-app/issues/538) | MOV / COM / PLA / CMP | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/538` | parcial | pendiente de decisión | Issue #538 [OPEN]. Parcialmente cubierta en `main` (`4bbd7bb`) para devoluciones de compras (`MOV-006/009/017/018`, `CMP-006..009`, `INF-010`, `PLA-003`); pendiente el efecto sobre consumo frente a `Presupuesto` en `PLA` y el área `COM`. |
 | Issue #539 (https://github.com/jmartinlabs/myfinanzas-app/issues/539) | MOV / ANT | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/539` | pendiente | pendiente de decisión | Issue #539 [CLOSED]. |
 | Issue #545 (https://github.com/jmartinlabs/myfinanzas-app/issues/545) | Sin área (Metodología/Harness) | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/545` | pendiente | pendiente de decisión | Issue #545 [OPEN]. |
 | Issue #546 (https://github.com/jmartinlabs/myfinanzas-app/issues/546) | Sin área (Metodología/Harness) | issue | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/546` | pendiente | pendiente de decisión | Issue #546 [CLOSED]. |
@@ -450,7 +450,7 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | #627 C11 — F1 aprobada (cierre validación operativa) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7523113884) | INF | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7523113884` | parcial | conservar | Parcialmente cubierta en `requirements/informes.md` (`INF-005`, `INF-006`: recálculo vivo sin fotografías persistidas), `requirements/ciclos.md` (`CIC-001..011`: validación operativa, registro inmutable `CIC-006` y rectificaciones con marca `Pendiente de revisión` no bloqueante) y `requirements/anticipos.md` (`ANT-005` sustituye el neto histórico de anticipos); **pendiente** la preservación de hechos históricos de inversión, diferida a `INV` (`requirements/informes.md`, `main`, `52037f2`, L69). *(Instantánea previa `@4aec817` solo cubría `INF-001..004`.)* |
 | #627 C13 — F2 aprobada (modelo único D′) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7523628331) | PLA | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7523628331` | parcial | conservar | Aprobada en #627; sustituye fragmentación E2.2–E2.4/SPEC36. Parcialmente cubierta en `requirements/planificacion.md` (`CLA-006`, `CLA-007`, `PLA-001..002` en `main`, `52037f2`); reglas detalladas de financiación y presupuestos pendientes en `PLA`. |
 | #627 C16 — F2b aprobada (Nómina 1:1) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525194744) | NOM | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525194744` | parcial | conservar | Parcialmente cubierta en `requirements/nomina.md` (`main`, `52037f2`: `NOM-001`..`NOM-011`, `NOM-014`; `NOM-013` retirado); queda pendiente de definición `NOM-012` (fórmulas de pronóstico salarial). |
-| #627 C18 — F3 aprobada (Devoluciones encapsuladas) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525582773) | MOV / COM / PLA / CMP | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525582773` | pendiente | conservar | Aprobada en #627; desarrollo diferido con encapsulación (pendiente en catálogo). |
+| #627 C18 — F3 aprobada (Devoluciones encapsuladas) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525582773) | MOV / COM / PLA / CMP | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525582773` | parcial | conservar | Aprobada en #627; parcialmente cubierta en `main` (`4bbd7bb`) mediante `MOV-003/005/006/007/009/013/014/017/018`, `CMP-001/002/006..009`, `INF-003/007/010`, `PLA-003`, `REF-005/011/012/014` y `CLA-001`; pendiente el efecto sobre consumo frente a `Presupuesto` en `PLA` (`PLA-003`) y el área `COM`. |
 | #627 C20 — F3b aprobada (Regularización compartidos 1:1) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525803511) | CMP | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525803511` | cubierta | conservar | Cubierta en `requirements/gastos-compartidos.md` (`CMP-001..005` en `main`, `52037f2`); descarta porciones. |
 | #627 C22 — F4.1 aprobada (Semántica informes GRE/flujo) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525992375) | INF | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7525992375` | cubierta | conservar | Cubierta en `requirements/informes.md@4aec817` (`INF-003`, `INF-004` y cabecera de diseño diferido). La equivalencia Excel F4.3 se rastrea en `#627 C23`. |
 | #627 C23 — F4.3 completada (Equivalencia Excel 0,00 EUR) (https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7526053253) | TRA | issue (decisión) | `GitHub` | `https://github.com/jmartinlabs/myfinanzas-app/issues/627#issuecomment-7526053253` | pendiente | conservar | Criterio P6/P7 documentado; pendiente de Excel. |
@@ -531,7 +531,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
   - `specs/functional-reference-v5.11.md:L134-L147` (R6 — Informes, cierre y puesta en marcha) y `L483-L496` (E2.6).
   - Investigaciones en `specs/investigations/`: `05-r6-*`, `dt5-e48-e49-*`, `e45-*`, `e46-*`, `e47-*`, `e48-*`, `e49-*`, `e410-*`, `e411-*`, `e412-*`, `pendientes-readonly-*`.
   - Issues: `#424`, `#425`, `#427`, `#462`, `#547`, `#548`, `#549`, `#555`, `#610`, y `#627` (comentarios F1, F4.1, F4.2, F4.2.1, F4.2.2).
-  - Ya vigente en Next (`main`, `52037f2`): `INF-001`..`INF-009` en [`requirements/informes.md`](../../requirements/informes.md).
+  - Ya vigente en Next (`main`, `4bbd7bb`): `INF-001`..`INF-010` en [`requirements/informes.md`](../../requirements/informes.md).
 
 ## 6. Entradas pendientes
 
@@ -544,7 +544,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 5. **Confirmación de `N-A`/`Z-A` (`INF`):** Confirmar `No aplica` frente a `No disponible` y el tratamiento `coste esencial = 0 → mesesCubiertos = No disponible` (`myfinanzas-next#4`, `#627#issuecomment-7526119966`).
 6. **Presentación de informes y protagonismo visual en Inicio (`INF`):** Diferidos al diseño de informes; no son requisitos actuales (`myfinanzas-next#4`, `#627#issuecomment-7525992375` y `#627#issuecomment-7527906264`).
 7. **Fórmulas de pronóstico salarial (`NOM-012`):** Pendientes de definición y aprobación en [`requirements/nomina.md`](../../requirements/nomina.md#L92-L96).
-8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes) y `#538` (devoluciones); la regularización de gastos compartidos (`#561`/`#576`) quedó resuelta en `CMP-001..005` (`main`, `52037f2`).
+8. **Otras decisiones abiertas heredadas de V1:** `#427` (E4.12 fases pendientes); la regularización de gastos compartidos (`#561`/`#576`) quedó resuelta en `CMP-001..005` (`main`, `52037f2`), y las devoluciones de compras (`#538`) quedaron cubiertas en `main` (`4bbd7bb`) salvo el efecto en consumo frente a `Presupuesto` en `PLA` (`PLA-003`) y lo pendiente de `COM`.
 
 > **Condición de retirada:** este ledger y las matrices de recuperación no se retiran al cerrar `#4` hasta que cada regla diferida de las secciones 7, 8 y 9 tenga un requisito de destino vigente en `main`. Una fila diferida sin destino es un hueco, no una cobertura.
 > **Trazabilidad (secciones 7–9):** las secciones 7, 8 y 9 son trazabilidad de decisiones y reglas diferidas durante `#4`; no constituyen reglas ni requisitos vigentes por sí mismas (la fuente normativa es `requirements/` en `main`).
@@ -630,7 +630,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 - Modelo D′ de Partidas: maestro único de Partidas y Presupuestos con tres comportamientos — Single (financiación y consumo directo), Padre (financiación y agregación del consumo de hijas, sin consumo directo) e Hija (consume del padre, sin financiación directa) — estado: `recuperada parcialmente en CLA-006 en PLA (vigente en main (52037f2)): cubre el maestro único de Partidas y los tres comportamientos D′; lo relativo a Presupuestos y las reglas detalladas de financiación quedan pendientes en PLA`.
 - La relación Padre–Hija es independiente de la jerarquía Categoría → Subcategoría → Partida — estado: `recuperada y superada en CLA-003 y CLA-006 en PLA (vigente en main (52037f2)): Partida es independiente de Categoría → Subcategoría (sin jerarquía Categoría → Subcategoría → Partida) y la relación Padre–Hija se gestiona en PLA`.
-- Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `recuperada parcialmente en CLA-007 en PLA (vigente en main (52037f2): maestro único y consumo calculado sin doble contabilización); reglas detalladas de financiación y presupuestos pendientes en PLA`.
+- Financiación, consumo y planificación de Partidas se definen en esta área, sin duplicar el maestro; el consumo es calculado y no se contabiliza dos veces — estado: `recuperada parcialmente en CLA-007 (vigente en main (52037f2): maestro único y consumo calculado sin doble contabilización) y PLA-003 (vigente en main (4bbd7bb): no retroactividad de financiación por devoluciones); reglas detalladas de financiación, presupuestos y efecto sobre consumo frente a Presupuesto pendientes en PLA`.
 
 ### Deudas
 
