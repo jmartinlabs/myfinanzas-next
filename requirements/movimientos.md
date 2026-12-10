@@ -1,6 +1,6 @@
 # Movimientos (`MOV`)
 
-Requisitos funcionales y reglas económicas vigentes del área de Movimientos (modelo del hecho económico, tipos, subtipos y tratamiento por tipo; regularizaciones y conciliación quedan fuera de este alcance).
+Requisitos funcionales y reglas económicas vigentes del área de Movimientos (modelo del hecho económico, tipos, subtipos, tratamiento por tipo y marca opcional de revisión; sin área de conciliación ni movimientos artificiales de regularización).
 
 ---
 
@@ -147,6 +147,20 @@ Todo Movimiento posee uno de tres estados: `Pendiente`, `Activo` o `Anulado`. El
 Sin utilizar el maestro de `Referencia`s (`REF-009`) ni crear una tabla genérica de relaciones, el sistema conserva las relaciones de origen mediante atributos directos, automáticos, no editables y preservados tras cualquier anulación (`MOV-013`, `PLA-007`), cuyo diseño físico queda diferido a Database Foundations:
 - **`parentPlanningId`:** vincula cada Movimiento generado desde la confirmación de una planificación (`PLA-008`) con la identidad única, estable e inmutable de su planificación origen (`PLA-005`).
 - **`parentMovementId`:** vincula cada Movimiento derivado con la identidad única, estable e inmutable del Movimiento original del que procede. Aplica a `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Devolución de gasto`, `Reembolso a participante` y `Reposición de fondos` (`MOV-009`), conservando cuando corresponda la relación específica de participante (`CMP-002`) sin duplicar atributos derivables (`Subcategoría`, `Referencia` ni `Partida`).
+
+- [x] Revisado y aprobado por el propietario
+
+## MOV-023 — Marca opcional «Pendiente de revisar» en Movimientos
+Todo `Movimiento` en estado `Pendiente` o `Activo` admite una marca opcional `Pendiente de revisar`, activable y desactivable por el usuario de forma explícita con independencia del ciclo al que pertenezca el `Movimiento` (incluso fuera de la ventana `CIC-023`). Esta marca es completamente independiente de los estados del `Movimiento` (`Pendiente`, `Activo`, `Anulado`, `MOV-021`) y del estado `Pendiente de revisión` de los ciclos (`CIC-007`..`CIC-011`), sin crear un cuarto estado de movimiento ni estructuras o estados de conciliación bancaria (no existen actas de conciliación, saldos declarados ni fechas de comprobación).
+
+- **Efecto financiero nulo:** marcar o desmarcar `Pendiente de revisar` no produce ningún efecto económico ni altera el cómputo en `SAL`, `GRE`, `PLA`, `DEU`, `ANT`, `CMP`, `MOV-019` ni en los informes vivos (`INF-005`, `INF-006`, `INF-012`, `INF-013`). Un `Gasto` en estado `Activo` marcado como `Pendiente de revisar` sigue computando íntegro a todos los efectos; un `Movimiento` en estado `Pendiente` marcado como `Pendiente de revisar` sigue sin tener efecto financiero (`MOV-021`). Tampoco reabre el ciclo ni marca ciclos validados como `Pendiente de revisión` (`CIC-010`).
+- **Filtro en `MOV`:** los listados de `MOV` permiten filtrar los movimientos marcados como `Pendiente de revisar`, con independencia del filtro de estado (`Pendiente`, `Activo`, `Anulado`) y de la situación derivada de reposición (`MOV-020`).
+- **Relación con correcciones, confirmaciones y anulaciones:**
+  - Activar o desactivar la marca `Pendiente de revisar` está permitido sobre cualquier `Movimiento` en estado `Pendiente` o `Activo` con independencia del ciclo al que pertenezca (incluso en ciclos ya bloqueados por `CIC-023`), sin alterar datos ni efectos financieros, sin reabrir el ciclo, sin activar `CIC-010` y sin ampliar la ventana de modificación económica de `CIC-023` para altas, correcciones (`MOV-014`) o anulaciones (`MOV-013`).
+  - La confirmación (`Pendiente -> Activo`, `MOV-021`) o corrección (`MOV-014`) de un `Movimiento` conserva o permite actualizar la marca `Pendiente de revisar` sin alterar las reglas de validación ni la ventana `CIC-023` aplicable a los datos económicos.
+  - La anulación lógica irreversible (`MOV-013`) deja el `Movimiento` `Anulado` en solo lectura (no admite activar ni desactivar la marca tras la anulación) y lo excluye de la vista transversal de pendientes (`INF-014`).
+  - Las discrepancias detectadas en la comprobación manual frente a los saldos bancarios o capitales pendientes se resuelven exclusivamente mediante las operaciones existentes de alta, corrección (`MOV-014`) y anulación (`MOV-013`) dentro de la ventana `CIC-023`, sin movimientos artificiales de ajuste o regularización.
+- **Relación con informes (`INF`):** los informes financieros computan todos los movimientos `Activo`s con independencia de esta marca; además, los movimientos marcados como `Pendiente de revisar` (excluidos `Anulado`s) alimentan en vivo el bloque correspondiente de la vista transversal de pendientes (`INF-014`).
 
 - [x] Revisado y aprobado por el propietario
 
