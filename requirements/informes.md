@@ -81,7 +81,7 @@ El producto ofrece una pantalla específica de seguimiento de Comida para un cic
 
 Desde esta misma pantalla y reutilizando exclusivamente las capacidades generales de `MOV`, sin diseño visual propio, se permite consultar los `Movimientos` de Comida del ciclo y gestionar las `Reposición de fondos` generándolas desde el `Gasto` `Reponible` con pendiente (`MOV-009`, `MOV-019`, `MOV-020`), sin alta independiente.
 
-Los indicadores de presupuesto, recursos presupuestarios y margen quedan definidos en `PLA` (`PLA-010`), integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
+Los indicadores de presupuesto, recursos presupuestarios y margen quedan definidos en `PLA` (`PLA-010`), integrándose desde allí cuando proceda sin duplicarse en `INF`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -97,6 +97,19 @@ El producto ofrece una pantalla específica de seguimiento de Inversiones sin ma
 Cuando falte la valoración de algún activo presente en una `Cartera` (o en una agregación por `Referencia`), la valoración global completa, el resultado económico agregado y la rentabilidad agregada se muestran como `No disponible`, pudiendo mostrarse el subtotal de valoración conocido identificado explícitamente como `Parcial` y manteniendo consultables los resultados individuales de los activos que sí dispongan de valoración (`SAL-007`, `SAL-013`). Cuando todos los activos presentes tengan valoración pero alguno tenga `Capital neto aportado anterior` `Sin informar`, la `Valoración` agregada es completa y computa en el patrimonio, mientras que el resultado económico agregado y la rentabilidad agregada se muestran como `No disponible`, manteniendo consultables los resultados individuales de los activos con capital conocido.
 
 Desde esta pantalla se permite consultar la evolución histórica calculada en vivo (`INF-005`) y los `Movimientos` asociados (`MOV-011`, `REF-009`), así como registrar, editar o eliminar valoraciones manuales fechadas (fecha e importe en euros `>= 0`) e informar o actualizar el `Capital neto aportado anterior` por `Cartera` + `Referencia` —incluidos activos existentes cuya `Referencia` esté `Inactiva` (`REF-005`)—, sin duplicar el registro de `Movimientos` (`MOV`) ni la gestión del maestro de `Referencia`s (`REF`).
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-014 — Vista transversal de elementos pendientes
+El producto ofrece una vista transversal en `INF` que reúne en vivo, sin almacenamiento adicional ni contadores o tablas derivadas persistidas (`INF-005`), exclusivamente los cinco bloques siguientes:
+
+1. **Anticipos pendientes de recuperación:** `Transferencia`s en estado `Activo` con `Subtipo = Anticipo` cuyo importe pendiente calculado en vivo (`Importe original − suma de Recuperación de anticipo en estado Activo vinculadas`, `ANT-001`, `ANT-003`, `MOV-009`) sea positivo (`> 0`).
+2. **Gastos compartidos pendientes de cobro o reembolso:** `Gasto`s en estado `Activo` con `Subtipo = Compartido` que presenten en vivo al menos un participante con importe pendiente de recuperar positivo (`CMP-002`) o con exceso pendiente de reembolsar positivo (`CMP-008`, `CMP-009`).
+3. **Gastos pendientes de reposición:** `Gasto`s en estado `Activo` con `Subtipo = Reponible` cuyo pendiente de reponer calculado en vivo (`max(0, Capacidad reponible − Total repuesto)`, `MOV-019`, `MOV-020`, `INF-011`) sea positivo (`> 0`).
+4. **Transferencias pendientes de ejecución:** `Transferencia`s ordinarias en estado `Pendiente` generadas al confirmar la planificación de un ciclo (`MOV-021`, `PLA-008`).
+5. **Movimientos pendientes de revisión:** `Movimiento`s (`Pendiente` o `Activo`, excluyendo `Anulado`s) que tengan activa la marca opcional `Pendiente de revisar` (`MOV-023`), sin alterar su efecto financiero.
+
+Esta vista no incorpora bloques de conciliación bancaria, saldos declarados ni capitales pendientes de deuda (`DEU-007`), ni anticipa planificaciones en `Borrador` (`PLA-007`). La misma regla de pertenencia aplica a los cinco bloques calculados: todo elemento candidato cuyo importe pendiente o condición de pertenencia no pueda calcularse por falta de dato base necesario en la fuente (por ejemplo, ausencia del dato base necesario conforme a `SAL-013` o `ANT-003`) **sí pertenece y aparece** en su bloque mostrando el importe afectado como `No disponible` (`SAL-013`), sin rellenarse con cero, sin omitirse en silencio y sin bloquear la consulta del resto de elementos o bloques con datos completos. Un bloque se muestra vacío (cero elementos reales, sin considerarse `No disponible`) únicamente cuando no contiene ningún elemento que cumpla la condición de pendiente ni ningún elemento con dato base ausente. El diseño visual concreto queda diferido.
 
 - [x] Revisado y aprobado por el propietario
 
