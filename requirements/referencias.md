@@ -43,7 +43,7 @@ Renombrar o desactivar una `Referencia` conserva intactos todos los vínculos hi
 La obligatoriedad, opcionalidad o prohibición de vincular una `Referencia` no depende de la `Categoría`, la `Subcategoría` ni la `Partida` (`CLA-004`, `MOV-005`), sino del `Tipo de movimiento` y su `Subtipo` (`MOV-006`):
 - **Obligatoria:** `Transferencia` con subtipo `Anticipo` y `Gasto` con subtipo `Compartido`.
 - **Heredada (conservada automáticamente de la operación original, aunque esté `Inactiva`):** `Transferencia` con subtipo `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Reembolso a participante`, `Devolución de gasto` y `Reposición de fondos` (en estas dos últimas cuando el `Gasto` original tenga `Referencia`; sin `Referencia` si el `Gasto` original carece de ella).
-- **Opcional:** `Ingreso` (ordinario o con cualquiera de sus subtipos) y `Gasto` ordinario (`Subtipo` vacío).
+- **Opcional:** `Ingreso` (ordinario o con cualquiera de sus subtipos) y `Gasto` ordinario (`Subtipo` vacío) o con subtipo `Reponible`.
 - **No aplicable (prohibida):** `Transferencia` ordinaria (`Subtipo` vacío), `Inversión`, `Recuperación de inversión` y `Amortización de deuda`.
 
 La obligatoriedad de `Referencia` nunca puede eludirse mediante texto libre en `Concepto` (`MOV-004`).
@@ -61,7 +61,7 @@ Se rechaza de forma íntegra y sin efectos parciales, informando claramente del 
 - [x] Revisado y aprobado por el propietario
 
 ## REF-014 — Alta de Referencia desde el registro de Movimientos
-Durante el flujo de registro de un `Movimiento` en el que el usuario selecciona la `Referencia` (`REF-011`: obligatoria en `Anticipo` y `Gasto compartido`, y opcional en `Ingreso` y `Gasto` ordinario), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`). En `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Devolución de gasto`, `Reembolso a participante` y `Reposición de fondos`, la `Referencia` se hereda automáticamente de la operación original (`REF-011`) y no puede crearse ni seleccionarse durante el registro.
+Durante el flujo de registro de un `Movimiento` en el que el usuario selecciona la `Referencia` (`REF-011`: obligatoria en `Anticipo` y `Gasto compartido`, y opcional en `Ingreso` y `Gasto` ordinario o `Reponible`), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`). En `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Devolución de gasto`, `Reembolso a participante` y `Reposición de fondos`, la `Referencia` se hereda automáticamente de la operación original (`REF-011`) y no puede crearse ni seleccionarse durante el registro.
 
 - [x] Revisado y aprobado por el propietario
 
