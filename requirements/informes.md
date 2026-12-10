@@ -20,7 +20,7 @@ Los indicadores habituales de seguimiento financiero se calculan desde el inicio
 
 ## INF-003 — Magnitudes distintas y ejes de agregación en informes
 `GRE registrado`, `histórico conocido`, `Ejecutado` y `flujo bancario` tienen significados financieros distintos y estables, y no se identifican entre sí ni pueden etiquetarse de forma que los confunda. Se pueden sumar magnitudes compatibles cuando la semántica financiera lo permita, sin mezclar ejes ni sumar magnitudes incompatibles, y sin obligar a mostrar siempre todas las cifras por separado:
-- **Gastos:** se agregan por `Subcategoría` y `Categoría` (`CLA-001`), derivando la clasificación de las `Recuperaciones de gasto compartido` desde la relación con el `Gasto compartido` original sin duplicar el dato (`MOV-009`, `CMP-004`).
+- **Gastos:** se agregan por `Subcategoría` y `Categoría` (`CLA-001`), derivando la clasificación de las `Recuperaciones de gasto compartido`, las `Devoluciones de gasto` y los `Reembolsos a participante` desde la relación con el `Gasto` original sin duplicar el dato (`MOV-009`, `CMP-004`, `INF-010`).
 - **Ingresos:** se agregan por `Subtipo` (`MOV-006`, `MOV-007`), sin clasificación económica (`Subcategoría`/`Categoría`).
 - **Amortización extraordinaria de deuda (`Amortización de deuda`, `MOV-006`):** no forma parte del agregado de gastos, pero debe poder reflejarse en los informes financieros que correspondan.
 
@@ -46,7 +46,7 @@ Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-007 — Aditividad de flujos dentro del mismo ámbito en periodos
-Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. En particular, el gasto neto de cada clasificación (`Subcategoría` y `Categoría`) admite resultados negativos con signo y sin suelo en cero cuando las recuperaciones de gasto compartido recibidas en el periodo superan el gasto bruto de esa clasificación, y el gasto neto total del periodo es la suma de los gastos netos por clasificación, incluidos los negativos (`CMP-004`).
+Dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. En particular, el gasto neto de cada clasificación (`Subcategoría` y `Categoría`) admite resultados negativos con signo y sin suelo en cero cuando las recuperaciones de gasto compartido y/o las devoluciones de gasto netas de reembolsos a participante recibidas en el periodo superan el gasto bruto de esa clasificación, y el gasto neto total del periodo es la suma de los gastos netos por clasificación, incluidos los negativos (`CMP-004`).
 
 - [x] Revisado y aprobado por el propietario
 
@@ -57,6 +57,11 @@ Los informes de periodo nunca suman saldos o posiciones entre ciclos; muestran e
 
 ## INF-009 — Año financiado para seguimiento financiero y año natural excepcional
 Para los informes de seguimiento financiero se utiliza exclusivamente el año financiado, agrupando los ciclos íntegros según su mes financiado. El año natural se mantiene únicamente para los cálculos que lo requieren por su propia naturaleza, como el seguimiento fiscal de Nómina.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-010 — Neteo de devoluciones de gasto y reembolsos a participante en su ciclo
+Toda `Devolución de gasto` en estado `Vigente` reduce el gasto neto (`GRE` neto) de su clasificación económica derivada (`Subcategoría` y `Categoría`, `MOV-009`) en el ciclo correspondiente a su propia fecha civil real de cobro (`CIC-016`), sin estados de conciliación bancaria, sin modificar el `Gasto` original y sin recalcular retroactivamente el ciclo de compra. Del mismo modo, todo `Reembolso a participante` en estado `Vigente` —derive su exceso de una `Devolución de gasto` o de un ajuste de aportación (`CMP-008`, `CMP-009`)— se reconoce incrementando el gasto neto (`GRE` neto) de su clasificación económica derivada en el ciclo correspondiente a su propia fecha civil real de ejecución (`CIC-016`), sin modificar el `Gasto` original ni las recuperaciones o devoluciones anteriores. En ambos casos, el gasto neto resultante por clasificación admite valores negativos con signo y sin suelo en cero (`INF-007`).
 
 - [x] Revisado y aprobado por el propietario
 

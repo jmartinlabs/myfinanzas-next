@@ -20,7 +20,7 @@ Toda `Referencia` es genérica (sin `Tipo` ni ficha específica) y dispone únic
 - [x] Revisado y aprobado por el propietario
 
 ## REF-005 — Prohibición de borrado físico y desactivación
-Una `Referencia` nunca se elimina físicamente, ni siquiera cuando carece de movimientos asociados; su retiro operativo se realiza mediante desactivación (`Inactiva`). Una `Referencia` `Inactiva` queda excluida de nuevas selecciones, pero permanece consultable, conserva intactos sus vínculos históricos y puede desactivarse incluso con recuperaciones pendientes en `ANT` o `CMP` sin impedir las recuperaciones vinculadas.
+Una `Referencia` nunca se elimina físicamente, ni siquiera cuando carece de movimientos asociados; su retiro operativo se realiza mediante desactivación (`Inactiva`). Una `Referencia` `Inactiva` queda excluida de nuevas selecciones, pero permanece consultable, conserva intactos sus vínculos históricos y puede desactivarse incluso con recuperaciones pendientes en `ANT` o `CMP` sin impedir las recuperaciones, devoluciones de gasto ni reembolsos a participante vinculados.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -42,7 +42,7 @@ Renombrar o desactivar una `Referencia` conserva intactos todos los vínculos hi
 ## REF-011 — Exigencia de Referencia por tipo y subtipo de Movimiento
 La obligatoriedad, opcionalidad o prohibición de vincular una `Referencia` no depende de la `Categoría`, la `Subcategoría` ni la `Partida` (`CLA-004`, `MOV-005`), sino del `Tipo de movimiento` y su `Subtipo` (`MOV-006`):
 - **Obligatoria:** `Transferencia` con subtipo `Anticipo` y `Gasto` con subtipo `Compartido`.
-- **Heredada (conservada automáticamente de la operación original, aunque esté `Inactiva`):** `Transferencia` con subtipo `Recuperación de anticipo` y `Transferencia` con subtipo `Recuperación de gasto compartido`.
+- **Heredada (conservada automáticamente de la operación original, aunque esté `Inactiva`):** `Transferencia` con subtipo `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Reembolso a participante` y `Devolución de gasto` (esta última cuando el `Gasto` original tenga `Referencia`; sin `Referencia` si el `Gasto` ordinario original carece de ella).
 - **Opcional:** `Ingreso` (ordinario o con cualquiera de sus subtipos) y `Gasto` ordinario (`Subtipo` vacío).
 - **No aplicable (prohibida):** `Transferencia` ordinaria (`Subtipo` vacío), `Inversión`, `Recuperación de inversión` y `Amortización de deuda`.
 
@@ -51,7 +51,7 @@ La obligatoriedad de `Referencia` nunca puede eludirse mediante texto libre en `
 - [x] Revisado y aprobado por el propietario
 
 ## REF-012 — Validación de Referencias en Movimientos
-Al registrar o corregir (`MOV-014`) un Movimiento que informe una `Referencia`, se valida que exista como máximo una única `Referencia`, que conste en el maestro, que cumpla las reglas de estado vigente (`Activa` en nuevas selecciones, salvo conservación permitida por `MOV-014` y herencia automática de la `Referencia` —aunque esté `Inactiva`— en `Recuperación de anticipo` y `Recuperación de gasto compartido`) y que sea compatible con el `Tipo` y `Subtipo` del Movimiento (`REF-011`). Cuando sea obligatoria, se valida que esté informada; cuando no sea aplicable, se rechaza su inclusión; y cuando la operación original tenga recuperaciones vigentes, su `Referencia` queda protegida conforme a `MOV-014`.
+Al registrar o corregir (`MOV-014`) un Movimiento que informe una `Referencia`, se valida que exista como máximo una única `Referencia`, que conste en el maestro, que cumpla las reglas de estado vigente (`Activa` en nuevas selecciones, salvo conservación permitida por `MOV-014` y herencia automática de la `Referencia` —aunque esté `Inactiva`— en `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Reembolso a participante` y, cuando exista en el `Gasto` original, en `Devolución de gasto`) y que sea compatible con el `Tipo` y `Subtipo` del Movimiento (`REF-011`). Cuando sea obligatoria, se valida que esté informada; cuando no sea aplicable, se rechaza su inclusión; y cuando la operación original tenga recuperaciones, devoluciones de gasto o reembolsos a participante vigentes, su `Referencia` queda protegida conforme a `MOV-014`.
 
 - [x] Revisado y aprobado por el propietario
 
@@ -61,7 +61,7 @@ Se rechaza de forma íntegra y sin efectos parciales, informando claramente del 
 - [x] Revisado y aprobado por el propietario
 
 ## REF-014 — Alta de Referencia desde el registro de Movimientos
-Durante el flujo de registro de un `Movimiento` en el que el usuario selecciona la `Referencia` (`REF-011`: obligatoria en `Anticipo` y `Gasto compartido`, y opcional en `Ingreso` y `Gasto` ordinario), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`). En `Recuperación de anticipo` y `Recuperación de gasto compartido`, la `Referencia` se hereda automáticamente de la operación original (`REF-011`) y no puede crearse ni seleccionarse durante el registro.
+Durante el flujo de registro de un `Movimiento` en el que el usuario selecciona la `Referencia` (`REF-011`: obligatoria en `Anticipo` y `Gasto compartido`, y opcional en `Ingreso` y `Gasto` ordinario), se permite crear una nueva `Referencia` directamente sin abandonar dicho flujo. La nueva `Referencia` se crea en estado `Activa` (`REF-004`) y queda seleccionada automáticamente en el `Movimiento` en curso (`REF-012`). En `Recuperación de anticipo`, `Recuperación de gasto compartido`, `Devolución de gasto` y `Reembolso a participante`, la `Referencia` se hereda automáticamente de la operación original (`REF-011`) y no puede crearse ni seleccionarse durante el registro.
 
 - [x] Revisado y aprobado por el propietario
 
