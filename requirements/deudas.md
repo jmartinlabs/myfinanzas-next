@@ -2,8 +2,6 @@
 
 Requisitos funcionales y reglas financieras vigentes del área de Deudas. `DEU` define el maestro de `Deuda`s, su vínculo híbrido con `Partida` (`PLA`), las reglas de cálculo en vivo del capital pendiente y las particularidades de cuotas ordinarias y amortizaciones extraordinarias, reutilizando las capacidades generales de `MOV`, `PLA`, `SAL`, `CLA`, `REF`, `CIC` e `INF` sin duplicarlas.
 
-La preservación o el traspaso de deudas históricas anteriores al inicio del seguimiento (`R5`) se difiere al área de Traspaso (`TRA`).
-
 ---
 
 ## DEU-001 — Naturaleza de la Deuda, identidad estable y estado

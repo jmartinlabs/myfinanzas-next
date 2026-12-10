@@ -25,6 +25,6 @@ Mientras un `Anticipo` tenga importe pendiente calculado (`ANT-003`), se bloquea
 - [x] Revisado y aprobado por el propietario
 
 ## ANT-005 — Cálculo en vivo del pendiente sin histórico, apertura manual ni fotografías por ciclo
-No existen anticipos anteriores al inicio del seguimiento (`INF-001`); todos los anticipos pertenecen a ciclos existentes. Tanto el pendiente actual como el pendiente al inicio de cada ciclo se calculan en vivo a partir de los Movimientos en estado `Activo` (`ANT-003`: importe del anticipo original menos sus recuperaciones en estado `Activo` hasta la fecha correspondiente), sin importes de apertura manuales, sin fotografías por ciclo y sin dato histórico paralelo.
+No existen anticipos anteriores al inicio del seguimiento financiero (`Fecha de inicio` del primer ciclo, `CIC-012`, `CIC-016`); todos los anticipos pertenecen a ciclos existentes. Tanto el pendiente actual como el pendiente al inicio de cada ciclo se calculan en vivo a partir de los Movimientos en estado `Activo` (`ANT-003`: importe del anticipo original menos sus recuperaciones en estado `Activo` hasta la fecha correspondiente), sin importes de apertura manuales, sin fotografías por ciclo y sin dato histórico paralelo.
 
 - [x] Revisado y aprobado por el propietario
