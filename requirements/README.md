@@ -33,7 +33,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 
 - **Punto de partida ajustable:** la lista de áreas y el mapa de prefijos son el punto de partida aprobado y pueden ajustarse con aprobación del propietario.
 - **Estabilidad de IDs:** si un requisito se mueve de área, **conserva su ID y prefijo original**; no se renumera por reorganizar secciones ni se reutilizan IDs retirados.
-- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. Actualmente cuentan con documento [`saldos.md`](saldos.md), [`clasificacion.md`](clasificacion.md), [`movimientos.md`](movimientos.md), [`referencias.md`](referencias.md), [`ciclos.md`](ciclos.md), [`planificacion.md`](planificacion.md), [`nomina.md`](nomina.md), [`anticipos.md`](anticipos.md), [`gastos-compartidos.md`](gastos-compartidos.md) e [`informes.md`](informes.md).
+- **Creación bajo demanda:** los documentos de área se crean únicamente cuando tienen contenido. Actualmente cuentan con documento [`saldos.md`](saldos.md), [`clasificacion.md`](clasificacion.md), [`movimientos.md`](movimientos.md), [`referencias.md`](referencias.md), [`ciclos.md`](ciclos.md), [`planificacion.md`](planificacion.md), [`nomina.md`](nomina.md), [`anticipos.md`](anticipos.md), [`gastos-compartidos.md`](gastos-compartidos.md), [`deudas.md`](deudas.md) e [`informes.md`](informes.md).
 
 | Prefijo | Área funcional | Documento | Estado |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`) y la vista específica `INF-012` en [`informes.md`](informes.md); sin documento `comida.md` |
-| `DEU` | Deudas | `deudas.md` | Pendiente de contenido |
+| `DEU` | Deudas | [`deudas.md`](deudas.md) | En revisión inicial |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
 | `INF` | Informes | [`informes.md`](informes.md) | Vigente |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
