@@ -78,6 +78,8 @@ El producto ofrece una pantalla específica de seguimiento de Comida para un cic
 - Gastos con `Subtipo = Reponible`, total repuesto y pendiente de reponer (`MOV-019`, `INF-011`), reflejando la regla de devoluciones en el saldo original frente a otros saldos receptores.
 - Ritmo semanal de gasto calculado con los días reales transcurridos del ciclo (`CIC-021`).
 
+Desde esta misma pantalla y reutilizando exclusivamente las capacidades generales de `MOV`, sin diseño visual propio, se permite consultar los `Movimientos` de Comida del ciclo y gestionar las `Reposición de fondos` generándolas desde el `Gasto` `Reponible` con pendiente (`MOV-009`, `MOV-019`, `MOV-020`), sin alta independiente.
+
 Los indicadores de presupuesto, recursos disponibles, margen y previsión de cierre quedan reservados a `PLA`, integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
 
 - [x] Revisado y aprobado por el propietario
