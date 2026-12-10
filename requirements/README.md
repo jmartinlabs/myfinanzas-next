@@ -47,7 +47,7 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `ANT` | Anticipos | [`anticipos.md`](anticipos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | [`gastos-compartidos.md`](gastos-compartidos.md) | Vigente; sin maestro independiente (referencia subtipos de `MOV`) |
 | `COM` | Comida | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`) y la vista específica `INF-012` en [`informes.md`](informes.md); sin documento `comida.md` |
-| `DEU` | Deudas | [`deudas.md`](deudas.md) | En revisión inicial |
+| `DEU` | Deudas | [`deudas.md`](deudas.md) | Vigente |
 | `INV` | Inversiones | `inversiones.md` | Pendiente de contenido |
 | `INF` | Informes | [`informes.md`](informes.md) | Vigente |
 | `ADM` | Administración | `administracion.md` | Pendiente de contenido |
