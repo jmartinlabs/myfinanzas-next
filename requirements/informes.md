@@ -65,6 +65,23 @@ Toda `Devolución de gasto` en estado `Vigente` reduce el gasto neto (`GRE` neto
 
 - [x] Revisado y aprobado por el propietario
 
+## INF-011 — Seguimiento de gastos reponibles y reposiciones en informes de ciclo
+Las `Reposición de fondos` vigentes (`MOV-009`) nunca computan como `Gasto` ni como `Ingreso` ni alteran `GRE` neto (`INF-003`, `INF-007`, `INF-010`); únicamente afectan a las posiciones y flujos de los Saldos `Efectivo` implicados en su fecha civil real (`SAL-007`, `SAL-008`). En el seguimiento por ciclo, los gastos con `Subtipo = Reponible` y su `pendiente de reponer` calculado en vivo (`MOV-019`) pertenecen exclusivamente al ciclo del `Gasto` original, sin arrastre entre ciclos. Todo indicador de «total repuesto» asociado al pendiente de un ciclo corresponde a las `Reposición de fondos` vigentes vinculadas a los gastos reponibles de ese ciclo, distinguiéndose explícitamente de las entradas de flujo recibidas en el ciclo cuando existan reposiciones ejecutadas en el ciclo siguiente.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-012 — Pantalla específica de seguimiento de Comida
+El producto ofrece una pantalla específica de seguimiento de Comida para un ciclo sobre un `Saldo` ordinario de naturaleza `Efectivo` (`SAL-001`, `SAL-003`), sin maestro independiente, sin almacenamiento paralelo, sin saldo inicial manual por ciclo, sin clasificación específica ni fórmula temporal propia (`CIC-004`, `CIC-015`, `CIC-021`). Reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `CLA`, `CIC` e `INF`, muestra en vivo para el ciclo consultado:
+- Saldo de apertura y saldo de cierre (o corte) del `Saldo` (`SAL-008`).
+- Financiación recibida en el `Saldo` dentro del ciclo (`SAL-007`, `MOV-009`).
+- Gasto bruto, devoluciones de gasto (`INF-010`) y gasto neto (`GRE` neto, `INF-007`).
+- Gastos con `Subtipo = Reponible`, total repuesto y pendiente de reponer (`MOV-019`, `INF-011`), reflejando la regla de devoluciones en el saldo original frente a otros saldos receptores.
+- Ritmo semanal de gasto calculado con los días reales transcurridos del ciclo (`CIC-021`).
+
+Los indicadores de presupuesto, recursos disponibles, margen y previsión de cierre quedan reservados a `PLA`, integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
+
+- [x] Revisado y aprobado por el propietario
+
 ---
 
 ## Procedencia de la semilla (temporal)
