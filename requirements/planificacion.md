@@ -40,3 +40,8 @@ Toda `Partida` posee una identidad única, estable e inmutable que nunca se reut
 Se rechaza de forma íntegra y sin efectos parciales cualquier operación sobre el maestro de `Partida`s con datos estructuralmente inválidos o incompletos, incluyendo nombres vacíos, padres inexistentes o inactivos, o valores ajenos a los dominios vigentes. Los nombres duplicados advierten sin bloquear.
 
 - [x] Revisado y aprobado por el propietario
+
+## PLA-003 — No retroactividad de financiación por devoluciones de gasto
+Una `Devolución de gasto` y un `Reembolso a participante` (`MOV-009`) no admiten imputación a `Partida` (`CLA-006`) ni generan financiación presupuestaria nueva ni modifican retroactivamente la financiación de ninguna `Partida` o ciclo. El efecto de las variaciones netas de `GRE` en el ciclo de cobro o ejecución sobre el consumo calculado frente a `Presupuesto` cuando el `Gasto` original tenga `Partida` imputada se definirá en la consolidación específica de `PLA` (`CLA-007`).
+
+- [x] Revisado y aprobado por el propietario
