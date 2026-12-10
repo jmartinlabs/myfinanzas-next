@@ -122,7 +122,7 @@ Los indicadores de planificación y seguimiento se calculan en vivo exclusivamen
 2. Financiación ordinaria (`F`, `Transferencia` ordinaria `Activo` recibida): `400,00 EUR`.
 3. `Gasto` `Reponible` pagado desde el `Saldo` (`100,00 EUR`) con `Devolución de gasto` vinculada en el mismo `Saldo` (`20,00 EUR`): `C_n = 80,00 EUR`.
 4. `Reposición de fondos` `Activo` cobrada en el `Saldo` (`R_caja`): `20,00 EUR`.
-5. **Recursos presupuestarios del ciclo:** `100 + 400 + 20 − 80 = 440,00 EUR` (efecto neto de reponibles y reposiciones: `20 − 80 = −60,00 EUR`). Si además existiera un `Anticipo` pendiente de recuperar, no altera estos `440,00 EUR` de recursos presupuestarios aunque afecte al saldo bancario real (`SAL-008`).
+5. **Recursos presupuestarios del ciclo:** `100 + 400 + 20 − 80 = 440,00 EUR` (efecto neto de reponibles y reposiciones: `20 − 80 = −60,00 EUR`). Si además se recibiera durante ese mismo ciclo un `Anticipo` pendiente de recuperar, no altera estos `440,00 EUR` de recursos presupuestarios aunque afecte al saldo bancario real (`SAL-008`).
 6. **Consumo propio de Comida (`J_n`):** compra `230,00 EUR` menos devolución de Comida `10,00 EUR` = `220,00 EUR` (la devolución reduce `J_n` y no se suma a `Recursos`).
 7. **Proyección (día 15 de 30):** ritmo semanal `(220 / 15) × 7 = 102,67 EUR/sem`; gasto proyectado de cierre `(220 / 15) × 30 = 440,00 EUR`; margen proyectado `440,00 − 440,00 = 0,00 EUR`. Saldo bancario real al corte (`SAL-008`): `100 + 400 − 100 + 20 + 20 − 230 + 10 = 220,00 EUR`.
 
