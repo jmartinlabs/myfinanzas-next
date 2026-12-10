@@ -32,14 +32,14 @@ Inicio debe distinguir `GRE registrado` y `flujo bancario` y no tratarlos ni eti
 - [x] Revisado y aprobado por el propietario
 
 ## INF-005 — Cálculo en vivo de los informes de ciclo
-Los informes de ciclo se calculan en vivo a partir de los hechos vigentes y sus relaciones actuales, sin utilizar fotografías persistidas ni crear un libro auxiliar o archivo paralelo de resultados históricos.
+Los informes de ciclo se calculan en vivo a partir de los hechos en estado `Activo` (excluyendo `Pendiente` y `Anulado`, `MOV-021`) y sus relaciones actuales, sin utilizar fotografías persistidas ni crear un libro auxiliar o archivo paralelo de resultados históricos.
 
-- **Por qué:** Evita mantener instantáneas financieras congeladas que queden obsoletas o contradigan los hechos vigentes tras una rectificación.
+- **Por qué:** Evita mantener instantáneas financieras congeladas que queden obsoletas o contradigan los hechos en estado `Activo` tras una rectificación.
 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-006 — Consulta viva de periodos sin instantáneas agregadas ni validación propia
-Los informes de trimestre y año se calculan en vivo sobre los hechos vigentes, sin generar ni persistir instantáneas agregadas de periodo y sin estado de validación propio.
+Los informes de trimestre y año se calculan en vivo sobre los hechos en estado `Activo` (excluyendo `Pendiente` y `Anulado`, `MOV-021`), sin generar ni persistir instantáneas agregadas de periodo y sin estado de validación propio.
 
 - **Por qué:** Sustituye las fotografías agregadas de periodo por consultas vivas coherentes con el recálculo permanente.
 
@@ -61,32 +61,33 @@ Para los informes de seguimiento financiero se utiliza exclusivamente el año fi
 - [x] Revisado y aprobado por el propietario
 
 ## INF-010 — Neteo de devoluciones de gasto y reembolsos a participante en su ciclo
-Toda `Devolución de gasto` en estado `Vigente` reduce el gasto neto (`GRE` neto) de su clasificación económica derivada (`Subcategoría` y `Categoría`, `MOV-009`) en el ciclo correspondiente a su propia fecha civil real de cobro (`CIC-016`), sin estados de conciliación bancaria, sin modificar el `Gasto` original y sin recalcular retroactivamente el ciclo de compra. Del mismo modo, todo `Reembolso a participante` en estado `Vigente` —derive su exceso de una `Devolución de gasto` o de un ajuste de aportación (`CMP-008`, `CMP-009`)— se reconoce incrementando el gasto neto (`GRE` neto) de su clasificación económica derivada en el ciclo correspondiente a su propia fecha civil real de ejecución (`CIC-016`), sin modificar el `Gasto` original ni las recuperaciones o devoluciones anteriores. En ambos casos, el gasto neto resultante por clasificación admite valores negativos con signo y sin suelo en cero (`INF-007`).
+Toda `Devolución de gasto` en estado `Activo` reduce el gasto neto (`GRE` neto) de su clasificación económica derivada (`Subcategoría` y `Categoría`, `MOV-009`) en el ciclo correspondiente a su propia fecha civil real de cobro (`CIC-016`), sin estados de conciliación bancaria, sin modificar el `Gasto` original y sin recalcular retroactivamente el ciclo de compra. Del mismo modo, todo `Reembolso a participante` en estado `Activo` —derive su exceso de una `Devolución de gasto` o de un ajuste de aportación (`CMP-008`, `CMP-009`)— se reconoce incrementando el gasto neto (`GRE` neto) de su clasificación económica derivada en el ciclo correspondiente a su propia fecha civil real de ejecución (`CIC-016`), sin modificar el `Gasto` original ni las recuperaciones o devoluciones anteriores. En ambos casos, el gasto neto resultante por clasificación admite valores negativos con signo y sin suelo en cero (`INF-007`).
 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-011 — Seguimiento de gastos reponibles y reposiciones en informes de ciclo
-Las `Reposición de fondos` vigentes (`MOV-009`) nunca computan como `Gasto` ni como `Ingreso` ni alteran `GRE` neto (`INF-003`, `INF-007`, `INF-010`); únicamente afectan a las posiciones y flujos de los Saldos `Efectivo` implicados en su fecha civil real (`SAL-007`, `SAL-008`). En el seguimiento por ciclo, los gastos con `Subtipo = Reponible` y su `pendiente de reponer` calculado en vivo (`MOV-019`) pertenecen exclusivamente al ciclo del `Gasto` original, sin arrastre entre ciclos. Todo indicador de «total repuesto» asociado al pendiente de un ciclo corresponde a las `Reposición de fondos` vigentes vinculadas a los gastos reponibles de ese ciclo, distinguiéndose explícitamente de las entradas de flujo recibidas en el ciclo cuando existan reposiciones ejecutadas en el ciclo siguiente.
+Las `Reposición de fondos` en estado `Activo` (`MOV-009`) nunca computan como `Gasto` ni como `Ingreso` ni alteran `GRE` neto (`INF-003`, `INF-007`, `INF-010`); únicamente afectan a las posiciones y flujos de los Saldos `Efectivo` implicados en su fecha civil real (`SAL-007`, `SAL-008`). En el seguimiento por ciclo, los gastos con `Subtipo = Reponible` y su `pendiente de reponer` calculado en vivo (`MOV-019`) pertenecen exclusivamente al ciclo del `Gasto` original, sin arrastre entre ciclos. Todo indicador de «total repuesto» asociado al pendiente de un ciclo corresponde a las `Reposición de fondos` en estado `Activo` vinculadas a los gastos reponibles de ese ciclo, distinguiéndose explícitamente de las entradas de flujo recibidas en el ciclo cuando existan reposiciones ejecutadas en el ciclo siguiente.
 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-012 — Pantalla específica de seguimiento de Comida
 El producto ofrece una pantalla específica de seguimiento de Comida para un ciclo sobre un `Saldo` ordinario de naturaleza `Efectivo` (`SAL-001`, `SAL-003`), sin maestro independiente, sin almacenamiento paralelo, sin saldo inicial manual por ciclo, sin clasificación específica ni fórmula temporal propia (`CIC-004`, `CIC-015`, `CIC-021`). Reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `CLA`, `CIC` e `INF`, muestra en vivo para el ciclo consultado:
 - Saldo de apertura y saldo de cierre (o corte) del `Saldo` (`SAL-008`).
-- Financiación recibida en el `Saldo` dentro del ciclo (`SAL-007`, `MOV-009`).
+- Financiación recibida en el `Saldo` dentro del ciclo (`SAL-007`, `MOV-009`), derivada exclusivamente de hechos reales en estado `Activo` (`MOV-021`).
 - Gasto bruto, devoluciones de gasto (`INF-010`) y gasto neto (`GRE` neto, `INF-007`).
 - Gastos con `Subtipo = Reponible`, total repuesto y pendiente de reponer (`MOV-019`, `INF-011`), reflejando la regla de devoluciones en el saldo original frente a otros saldos receptores.
 - Ritmo semanal de gasto calculado con los días reales transcurridos del ciclo (`CIC-021`).
+- Previsión de cierre integrada desde `PLA-010`, basada en el ritmo real de gasto (`CIC-021`, días reales transcurridos) y la duración del ciclo (`CIC-015`: duración real en ciclos con fin o provisional configurable en el ciclo abierto; `No disponible` si los días transcurridos son cero), junto con un gráfico de gasto real, gasto proyectado y recursos disponibles, excluyendo explícitamente movimientos `Pendiente`s y reposiciones no ejecutadas (`MOV-021`).
 
 Desde esta misma pantalla y reutilizando exclusivamente las capacidades generales de `MOV`, sin diseño visual propio, se permite consultar los `Movimientos` de Comida del ciclo y gestionar las `Reposición de fondos` generándolas desde el `Gasto` `Reponible` con pendiente (`MOV-009`, `MOV-019`, `MOV-020`), sin alta independiente.
 
-Los indicadores de presupuesto, recursos disponibles, margen y previsión de cierre quedan reservados a `PLA`, integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
+Los indicadores de presupuesto y margen quedan definidos en `PLA` (`PLA-010`), integrándose desde allí cuando proceda sin duplicarse en `INF`. La conciliación de movimientos se mantiene fuera de esta vista hasta su definición específica.
 
 - [x] Revisado y aprobado por el propietario
 
 ## INF-013 — Pantalla específica de seguimiento de Inversiones
 El producto ofrece una pantalla específica de seguimiento de Inversiones sin maestro de instrumentos ni almacenamiento paralelo (`SAL-003`, `INF-005`), reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `REF` y `CIC`. La vista lista todas las `Carteras de inversión` (`SAL-003`), permite consultar el detalle de cada activo (`Cartera` + `Referencia`, `SAL-014`) y ofrece agregaciones por `Cartera` y por `Referencia`, mostrando en vivo para la fecha consultada:
-- `Aportado` (suma de `Inversión` vigentes) y `Recuperado` (suma de `Recuperación de inversión` vigentes) desde el inicio del seguimiento, incluido el propio día (`INF-001`, `MOV-011`).
+- `Aportado` (suma de `Inversión` en estado `Activo`) y `Recuperado` (suma de `Recuperación de inversión` en estado `Activo`) desde el inicio del seguimiento, incluido el propio día (`INF-001`, `MOV-011`).
 - `Capital neto aportado anterior` al seguimiento, mostrando explícitamente su estado (`Informado` con importe en euros, `No existía antes del seguimiento` equivalente a cero conocido, o `Sin informar` cuando se desconozca, `SAL-014`).
 - `Capital neto aportado`: cuando el `Capital neto aportado anterior` sea conocido (`Informado` o `No existía antes del seguimiento`), se calcula como `Capital neto aportado anterior` (o cero si no existía antes) + `Aportado` − `Recuperado`; cuando el `Capital neto aportado anterior` esté `Sin informar`, el `Capital neto aportado` se muestra como `Sin informar` sin asumir cero (`SAL-013`, `SAL-014`).
 - `Valoración`: última valoración manual conocida en o antes de la fecha consultada con indicación de su fecha (`SAL-007`, `SAL-008`, `SAL-014`).
