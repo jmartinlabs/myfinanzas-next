@@ -7,7 +7,7 @@
 - **`CUBIERTO`**: recogido en un requisito del catálogo (`CIC-001`..`CIC-019`, `CIC-021`..`CIC-023` en `requirements/ciclos.md`, o `INF-0xx` cuando corresponde a Informes).
 - **`SUSTITUIDO`**: retirado por el registro formal aprobado de `#547` (`SPEC38 §8`) o por una especificación posterior aprobada.
 - **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario (eliminación del saldo inicial de Comida al abrir ciclo; eliminación de motivo obligatorio en modificaciones; eliminación de fotografías de cierre, huellas y comparaciones detalladas; y decisiones de la ola 3 de `2026-12-09`: mes financiado sugerido y editable, prohibición de ciclos intermedios y de reasignación masiva al mover inicios, retirada de la vista previa de impacto `CIC-020` y referencia temporal en la fecha del sistema).
-- **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo pendiente de recuperación (se indica el área destino: `MOV`, `COM`, `INV`, `ANT`, `PLA`, `TRA`, `ADM`).
+- **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo pendiente de recuperación (se indica el área destino: `MOV`, `COM`, `INV`, `ANT`, `PLA`, `ADM`).
 - **`FUERA DE CIC`**: detalle técnico, infraestructura, persistencia SQLite/DDL, idempotencia HTTP, concurrencia, seguridad/MFA/CSRF, logs o diseño de pantalla/UI.
 - **`PENDIENTE DE DECISIÓN`**: cuestión abierta detectada en la consolidación `MOV` 6a pendiente de decisión expresa del propietario.
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ola).
