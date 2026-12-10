@@ -50,19 +50,21 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 | `DEU` | Deudas | [`deudas.md`](deudas.md) | Vigente |
 | `INV` | Inversiones | *(Retirada como área independiente)* | Cubierta por capacidades generales (`SAL`, `MOV`, `REF`) y la pantalla específica `INF-013` en [`informes.md`](informes.md); sin documento `inversiones.md` |
 | `INF` | Informes | [`informes.md`](informes.md) | Vigente |
-| `ADM` | Administración | `administracion.md` | Pendiente de contenido |
+| `ADM` | Administración | *(Retirada del catálogo funcional)* | Sin documento propio; sus responsabilidades pasan a Arquitectura y Operaciones como requisitos no funcionales (autenticación, control de acceso, protección de datos, copias de seguridad y recuperación), sin condicionar el stack tecnológico |
 | `TRA` | Traspaso y equivalencia Excel | *(Retirada del catálogo funcional)* | Sin documento `traspaso.md`; el traspaso desde Excel es una operación puntual externa sobre entidades y capacidades vigentes, y la equivalencia F4.3 queda fuera del catálogo como control de QA y *gate* de corte |
-| `GAR` | Garantías | `garantias.md` | Pendiente de contenido |
-| `VIA` | Viajes | `viajes.md` | Pendiente de contenido |
-| `EVE` | Eventos | `eventos.md` | Pendiente de contenido |
-| `VEH` | Vehículos | `vehiculos.md` | Pendiente de contenido |
-| `SEG` | Seguridad | `seguridad.md` | Pendiente de contenido |
+| `GAR` | Garantías | *(Retirada como área independiente)* | Sin documento propio; su operativa financiera queda cubierta por capacidades generales (`REF`, `MOV`, `CLA`, `CMP`, `INF`) |
+| `VIA` | Viajes | *(Retirada como área independiente)* | Sin documento propio; su operativa financiera queda cubierta por capacidades generales (`REF`, `MOV`, `CLA`, `CMP`, `INF`) |
+| `EVE` | Eventos | *(Retirada como área independiente)* | Sin documento propio; su operativa financiera queda cubierta por capacidades generales (`REF`, `MOV`, `CLA`, `CMP`, `INF`) |
+| `VEH` | Vehículos | *(Retirada como área independiente)* | Sin documento propio; seguimiento económico mediante `REF` y `CLA`; matrículas, ITV y recordatorios de mantenimiento quedan fuera de alcance |
+| `SEG` | Seguridad | *(Retirada del catálogo funcional)* | Sin documento propio; sus responsabilidades pasan a Arquitectura y Operaciones como requisitos no funcionales (autenticación, control de acceso, protección de datos, copias de seguridad y recuperación), sin condicionar el stack tecnológico |
 
 > `COM` deja de existir como área funcional independiente (`2026-12-10`): no requiere maestro ni documento propio (`comida.md`), y su operativa y pantalla de seguimiento se cubren mediante `Saldo` ordinario de `Efectivo` (`SAL`), `Gasto` `Reponible` / `Reposición de fondos` (`MOV`), reglas generales de ciclos (`CIC`), planificación (`PLA`) y el requisito de pantalla `INF-012` en [`informes.md`](informes.md).
 
 > `INV` deja de existir como área funcional independiente (`2026-12-10`): no requiere maestro de instrumentos ni documento propio (`inversiones.md`), y su operativa y pantalla de seguimiento se cubren mediante `Saldo` de naturaleza `Cartera de inversión` (`SAL`), `Inversión` y `Recuperación de inversión` con `Referencia` obligatoria (`MOV`, `REF`) y el requisito de pantalla `INF-013` en [`informes.md`](informes.md). El efectivo en bróker puede representarse como un `Saldo` ordinario de naturaleza `Efectivo` (`SAL-003`, `SAL-004`).
 
 > `TRA` deja de existir en el catálogo funcional (`2026-12-10`): no requiere documento propio (`traspaso.md`). La migración inicial desde Excel se ejecuta como una operación puntual externa utilizando las entidades y capacidades vigentes (`SAL`, `DEU`, `NOM`, `CIC`, `MOV`, `REF`, `CLA`, `PLA`), y la equivalencia Excel (`F4.3`) se mantiene fuera del catálogo como control de QA y *gate* de corte, documentando las diferencias derivadas de cambios de reglas aprobados expresamente en Next.
+
+> `ADM` y `SEG` dejan de existir en el catálogo funcional financiero (`2026-12-10`): no requieren documento propio. Sus responsabilidades pasan a Arquitectura y Operaciones como requisitos no funcionales (autenticación, control de acceso, protección de datos, copias de seguridad y recuperación), sin condicionar la pila tecnológica.
 
 ## Formato de requisito
 
