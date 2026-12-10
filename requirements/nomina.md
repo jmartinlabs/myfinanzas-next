@@ -39,7 +39,7 @@ La asociación entre paga y movimiento bancario de ingreso es estrictamente 1:1:
 - [x] Revisado y aprobado por el propietario
 
 ## NOM-007 — Neto histórico de nóminas anteriores al inicio del seguimiento
-Las nóminas históricas anteriores al inicio del seguimiento financiero (`Fecha de inicio` del primer ciclo, `CIC-012`) conservan su neto histórico almacenado como dato propio. No se crean ni se exigen asociaciones retroactivas con Movimientos, y no se reconstruyen hechos anteriores.
+Las nóminas históricas anteriores al inicio del seguimiento financiero (`Fecha de inicio` del primer ciclo, `CIC-012`) conservan su neto histórico almacenado como dato propio. No se crean ni se exigen asociaciones retroactivas con Movimientos, y no se reconstruyen hechos anteriores. Si no existe ningún ciclo en el maestro, todas las nóminas ordinarias válidas se consideran anteriores al seguimiento financiero y aportan su neto histórico propio sin inventar fecha de inicio.
 
 - [x] Revisado y aprobado por el propietario
 
