@@ -106,6 +106,45 @@ Esta vista no incorpora bloques de conciliación bancaria, saldos declarados ni 
 
 - [x] Revisado y aprobado por el propietario
 
+## INF-015 — Área central de informes, seguimiento y reutilización de capacidades
+`INF` es el área central para los informes, resúmenes, indicadores y seguimiento financiero del producto. Cada dominio (`SAL`, `MOV`, `CLA`, `REF`, `CIC`, `PLA`, `NOM`, `ANT`, `CMP`, `DEU`) conserva sus propias reglas de negocio, definiciones y cálculos de dominio, sin trasladarlos ni duplicarlos en `INF`. `INF` y `PLA` reutilizan las mismas capacidades de cálculo financiero sobre los hechos en estado `Activo` (`INF-005`, `INF-006`, `MOV-021`), sin duplicar reglas ni introducir dependencias innecesarias entre áreas. La organización técnica de estas capacidades se decide en Arquitectura.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-016 — Meses de cobertura del colchón financiero
+El seguimiento financiero calcula en vivo el indicador `Meses de cobertura` como:
+
+`Meses de cobertura = Liquidez / Importe esencial mensual`
+
+- **Fuente de `Liquidez`:** suma en vivo de la posición vigente de todos los `Saldo`s ordinarios con `Liquidez = Sí` (`SAL-004`) que estén en estado `Activa` en la situación actual (`SAL-007`, `SAL-011`), admitiendo valores positivos, cero y negativos reales (`SAL-010`).
+- **Fuente de `Importe esencial mensual`:** valor definido en la planificación (`PLA-005`) del ciclo en curso (el ciclo actual según `CIC-021`), esté dicha planificación en estado `Borrador` o `Confirmada` (`PLA-007`), sin tomarlo nunca del borrador del ciclo siguiente.
+- **Alcance limitado a la situación actual:** este indicador refleja únicamente la situación actual (liquidez vigente y planificación del ciclo en curso); las consultas históricas a fechas de corte pasadas no forman parte de este indicador sin una decisión expresa del propietario.
+- **Casos y ausencia de información (`SAL-013`):**
+  - **Datos faltantes:** si no existe ningún `Saldo` elegible computable con `Liquidez = Sí`, si la posición de cualquier `Saldo` elegible con `Liquidez = Sí` no está disponible —por ejemplo, porque falta la valoración de algún activo en una `Cartera de inversión` incluida en `Liquidez` (`SAL-007`) o por cualquier otro estado que impida calcularla (`SAL-013`)—, la `Liquidez` y `Meses de cobertura` se muestran como `No disponible` sin calcular un resultado parcial; del mismo modo, si no existe ciclo en curso o planificación aplicable, o si el `Importe esencial mensual` está sin informar, `Meses de cobertura` se muestra como `No disponible`.
+  - **Disponibilidad parcial:** si `Liquidez` incluye una `Cartera de inversión` cuya valoración global es `No disponible` aunque muestre un subtotal `Parcial` (`SAL-007`), `Meses de cobertura` permanece como `No disponible` y nunca se calcula a partir de un subtotal parcial.
+  - **Denominador cero:** si el `Importe esencial mensual` es cero (`0,00 EUR`), `Meses de cobertura` se muestra como `No disponible` (sin división por cero).
+  - **Liquidez cero con importe esencial positivo:** cuando exista al menos un `Saldo` elegible computable con `Liquidez = Sí`, su suma completa sea `0,00 EUR` y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` es `0` (cero real acreditado, nunca `No disponible`).
+  - **Liquidez negativa con importe esencial positivo:** cuando exista al menos un `Saldo` elegible computable con `Liquidez = Sí`, su suma completa sea negativa (`< 0`) y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` conserva el signo negativo del cociente sin suelo en cero (`SAL-010`).
+- **Sin objetivo configurable:** no existe ningún parámetro ni umbral configurable de objetivo de meses de cobertura.
+
+- [x] Revisado y aprobado por el propietario
+
+## INF-017 — Perímetro, operaciones computables y fórmula del flujo bancario
+El `flujo bancario` mide en vivo la variación neta de efectivo a partir exclusivamente de los `Movimiento`s en estado `Activo` (`MOV-021`, excluyendo `Pendiente` y `Anulado`) en su fecha civil real (`CIC-016`) dentro del periodo consultado (`INF-002`), distinguiendo dos perímetros:
+
+- **Perímetro global (conjunto de Saldos `Efectivo` frente a `Exterior`):** mide las entradas y salidas reales de dinero que cruzan la frontera entre los `Saldo`s ordinarios de naturaleza `Efectivo` (`SAL-003`, con independencia de su `Finalidad` o atributo `Liquidez`) y `Exterior` (`SAL-002`), excluyendo las `Cartera de inversión` (cuya incidencia en el flujo bancario se recoge únicamente mediante `Inversión` y `Recuperación de inversión` en `Efectivo`):
+  - **Fórmula global:** `Flujo bancario global = Entradas desde Exterior − Salidas hacia Exterior`.
+  - **Entradas computables (`+`):** `Ingreso` (`Nómina`, `Bonus`, `Intereses` o vacío, `MOV-007`), `Recuperación de inversión` (`MOV-011`), `Recuperación de gasto compartido` (`MOV-009`) y `Devolución de gasto` (`MOV-009`).
+  - **Salidas computables (`−`):** `Gasto` (vacío, `Compartido` o `Reponible`, `MOV-008`), `Amortización de deuda` (`MOV-006`, `DEU-006`), `Inversión` (`MOV-011`) y `Reembolso a participante` (`MOV-009`).
+  - **Transferencias internas excluidas del flujo global (`0`):** `Transferencia` ordinaria, `Anticipo`, `Recuperación de anticipo` y `Reposición de fondos` (`MOV-009`, `INF-011`) se realizan entre `Saldo`s ordinarios `Efectivo` sin cruzar `Exterior`, por lo que nunca alteran el flujo bancario global.
+- **Perímetro por `Saldo` (`Efectivo`):** mide la variación neta de tesorería de un `Saldo` `Efectivo` concreto en el periodo (`Entradas al Saldo − Salidas del Saldo`), incluyendo tanto los flujos con `Exterior` como las transferencias internas (`Transferencia` ordinaria, `Anticipo`, `Recuperación de anticipo` y `Reposición de fondos`) en las que dicho `Saldo` actúe como origen (`−`) o destino (`+`). En ambos perímetros, un `Saldo` desactivado (`Inactiva`) conserva en los informes históricos los movimientos del periodo en que estuvo activo (`SAL-011`).
+- **Diferencia entre `GRE` neto, resultado económico y `flujo bancario` (`INF-003`, `INF-004`, `INF-007`, `INF-010`):**
+  - **`GRE` neto:** gasto real neto por clasificación (`Subcategoría` y `Categoría`), formado exclusivamente por los `Gasto`s neteados con las `Devolución de gasto`, `Recuperación de gasto compartido` y `Reembolso a participante` en su ciclo real (`INF-007`, `INF-010`), sin incluir `Ingreso`s, `Inversión`, `Recuperación de inversión`, `Amortización de deuda` ni transferencias internas.
+  - **Resultado económico:** diferencia entre los ingresos económicos (`Ingreso`, `MOV-007`) y los gastos económicos netos (`GRE` neto) del periodo, excluyendo `Inversión`, `Recuperación de inversión`, `Amortización de deuda` y transferencias internas.
+  - **`Flujo bancario`:** variación neta de efectivo en sus dos perímetros (`global` y por `Saldo`), que además de los movimientos económicos (`Ingreso`, `Gasto`, `Devolución de gasto`, `Recuperación de gasto compartido` y `Reembolso a participante`) sí computa en el perímetro global `Inversión`, `Recuperación de inversión` y `Amortización de deuda` como salidas o entradas reales de efectivo y, en el perímetro por `Saldo`, refleja también las transferencias internas entre cuentas `Efectivo`.
+
+- [x] Revisado y aprobado por el propietario
+
 ---
 
 ## Requisitos retirados
