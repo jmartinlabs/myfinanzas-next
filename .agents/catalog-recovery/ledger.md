@@ -15,9 +15,9 @@ Decisión del propietario registrada en `myfinanzas-next#4#issuecomment-75314026
 
 ## 1. Inventario por área de catálogo
 
-> Los recuentos de fuentes V1 (`Specs / Docs / Inv`, `Issues / Decisiones`, `Código`, `Pruebas`) corresponden al inventario inicial de Ola 1 (`bbdbe2ef`); la columna `Estado en catálogo` refleja el estado vigente en [`requirements/README.md`](../../requirements/README.md) (`main`, `b6a4f0b`).
+> Los recuentos de fuentes V1 (`Specs / Docs / Inv`, `Issues / Decisiones`, `Código`, `Pruebas`) corresponden al inventario inicial de Ola 1 (`bbdbe2ef`); la columna `Estado en catálogo` refleja el estado vigente en [`requirements/README.md`](../../requirements/README.md) (`main`, `3cf7f29`).
 
-| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo (`main`, `b6a4f0b`) |
+| Prefijo | Área funcional | Documento destino | Specs / Docs / Inv | Issues / Decisiones | Código (grupos) | Pruebas (grupos) | Estado en catálogo (`main`, `3cf7f29`) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `SAL` | Saldos | `saldos.md` | 4 | 0 | 1 | 1 | Vigente (`SAL-001..004`, `SAL-006..013`) |
 | `CLA` | Clasificación | `clasificacion.md` | 4 | 0 | 1 | 1 | Vigente (`CLA-001..005`, `CLA-008..010`, `CLA-013`; jerarquía de 2 niveles para gastos, sin `Partida`) |
@@ -29,7 +29,7 @@ Decisión del propietario registrada en `myfinanzas-next#4#issuecomment-75314026
 | `ANT` | Anticipos | `anticipos.md` | 18 | 6 | 1 | 1 | Vigente; sin maestro independiente (`ANT-001..005`, referencia subtipos de `MOV`) |
 | `CMP` | Gastos compartidos | `gastos-compartidos.md` | 15 | 21 | 1 | 1 | Vigente; sin maestro independiente (`CMP-001..009`, referencia subtipos de `MOV`) |
 | `COM` | Comida | *(Retirada como área independiente)* | 7 | 19 | 1 | 1 | Retirada como área independiente (sin `comida.md`); cubierta por capacidades generales (`SAL`, `MOV`, `CIC`, `PLA`, `REF`) e `INF-011`, `INF-012` |
-| `DEU` | Deudas | `deudas.md` | 13 | 0 | 1 | 1 | Pendiente de contenido |
+| `DEU` | Deudas | `deudas.md` | 13 | 0 | 1 | 1 | Vigente (`DEU-001..010`; traspaso histórico `R5` diferido a `TRA` y conciliación pendiente en `specs/21`) |
 | `INV` | Inversiones | `inversiones.md` | 15 | 0 | 1 | 1 | Pendiente de contenido |
 | `INF` | Informes | `informes.md` | 75 | 10 | 1 | 1 | Vigente (`INF-001..012`; reglas avanzadas pendientes de su ola) |
 | `ADM` | Administración | `administracion.md` | 2 | 0 | 1 | 1 | Pendiente de contenido |
@@ -112,10 +112,10 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | specs/05-transferencias-referencias-progress.md | MOV / ANT / CMP / VIA / EVE / VEH | progress | `bbdbe2ef` | `specs/05-transferencias-referencias-progress.md:L2` | pendiente | modificar | Estado declarado: vigente. |
 | specs/05-transferencias-referencias-specification.md | MOV / ANT / CMP / VIA / EVE / VEH | specification | `bbdbe2ef` | `specs/05-transferencias-referencias-specification.md:L3` | pendiente | modificar | Estado declarado: vigente. |
 | specs/05-transferencias-referencias-testplan.md | MOV / ANT / CMP / VIA / EVE / VEH | testplan | `bbdbe2ef` | `specs/05-transferencias-referencias-testplan.md:L3` | pendiente | modificar | Estado declarado: vigente. |
-| specs/06-deuda-brainstorming.md | DEU | brainstorming | `bbdbe2ef` | `specs/06-deuda-brainstorming.md:L2` | pendiente | conservar | Estado declarado: vigente. |
-| specs/06-deuda-progress.md | DEU | progress | `bbdbe2ef` | `specs/06-deuda-progress.md:L3` | pendiente | conservar | Estado declarado: vigente. |
-| specs/06-deuda-specification.md | DEU | specification | `bbdbe2ef` | `specs/06-deuda-specification.md:L2` | pendiente | conservar | Estado declarado: vigente. |
-| specs/06-deuda-testplan.md | DEU | testplan | `bbdbe2ef` | `specs/06-deuda-testplan.md:L3` | pendiente | conservar | Estado declarado: vigente. |
+| specs/06-deuda-brainstorming.md | DEU | brainstorming | `bbdbe2ef` | `specs/06-deuda-brainstorming.md:L2` | cubierta | conservar | Estado declarado: vigente. Cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`. |
+| specs/06-deuda-progress.md | DEU | progress | `bbdbe2ef` | `specs/06-deuda-progress.md:L3` | cubierta | conservar | Estado declarado: vigente. Cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`. |
+| specs/06-deuda-specification.md | DEU | specification | `bbdbe2ef` | `specs/06-deuda-specification.md:L2` | cubierta | conservar | Estado declarado: vigente. Cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`. |
+| specs/06-deuda-testplan.md | DEU | testplan | `bbdbe2ef` | `specs/06-deuda-testplan.md:L3` | cubierta | conservar | Estado declarado: vigente. Cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`. |
 | specs/07-ciclos-operacion-brainstorming.md | CIC | brainstorming | `bbdbe2ef` | `specs/07-ciclos-operacion-brainstorming.md:L2` | pendiente | conservar | Estado declarado: vigente. |
 | specs/07-ciclos-operacion-progress.md | CIC | progress | `bbdbe2ef` | `specs/07-ciclos-operacion-progress.md:L3` | pendiente | conservar | Estado declarado: no declarado. |
 | specs/07-ciclos-operacion-specification.md | CIC | specification | `bbdbe2ef` | `specs/07-ciclos-operacion-specification.md:L2` | pendiente | conservar | Estado declarado: vigente. |
@@ -158,10 +158,10 @@ Total de filas registradas: **397** (261 ficheros `specs/`, 2 ficheros `docs/`, 
 | specs/16-revision-comida-progress.md | COM | progress | `bbdbe2ef` | `specs/16-revision-comida-progress.md:L3` | parcial | conservar | Estado declarado: no declarado. Parcialmente cubierta en `main` (`b6a4f0b`) mediante `MOV-006/008/009/013..015/019/020`, `REF-011/012/014`, `INF-011` e `INF-012` (`COM` retirada como área independiente); pendiente la conciliación de movimientos (`specs/21`) y los indicadores de `PLA` (financiación, presupuestos, margen y previsión). |
 | specs/16-revision-comida-specification.md | COM | specification | `bbdbe2ef` | `specs/16-revision-comida-specification.md:L3` | parcial | conservar | Estado declarado: no declarado. Parcialmente cubierta en `main` (`b6a4f0b`) mediante `MOV-006/008/009/013..015/019/020`, `REF-011/012/014`, `INF-011` e `INF-012` (`COM` retirada como área independiente); pendiente la conciliación de movimientos (`specs/21`) y los indicadores de `PLA` (financiación, presupuestos, margen y previsión). |
 | specs/16-revision-comida-testplan.md | COM | testplan | `bbdbe2ef` | `specs/16-revision-comida-testplan.md:L3` | parcial | conservar | Estado declarado: no declarado. Parcialmente cubierta en `main` (`b6a4f0b`) mediante `MOV-006/008/009/013..015/019/020`, `REF-011/012/014`, `INF-011` e `INF-012` (`COM` retirada como área independiente); pendiente la conciliación de movimientos (`specs/21`) y los indicadores de `PLA` (financiación, presupuestos, margen y previsión). |
-| specs/17-e44-deuda-completa-brainstorming.md | DEU | brainstorming | `bbdbe2ef` | `specs/17-e44-deuda-completa-brainstorming.md:L3` | pendiente | conservar | Estado declarado: no declarado. |
-| specs/17-e44-deuda-completa-progress.md | DEU | progress | `bbdbe2ef` | `specs/17-e44-deuda-completa-progress.md:L3` | pendiente | conservar | Estado declarado: no declarado. |
-| specs/17-e44-deuda-completa-specification.md | DEU | specification | `bbdbe2ef` | `specs/17-e44-deuda-completa-specification.md:L3` | pendiente | conservar | Estado declarado: vigente. |
-| specs/17-e44-deuda-completa-testplan.md | DEU | testplan | `bbdbe2ef` | `specs/17-e44-deuda-completa-testplan.md:L3` | pendiente | conservar | Estado declarado: vigente. |
+| specs/17-e44-deuda-completa-brainstorming.md | DEU | brainstorming | `bbdbe2ef` | `specs/17-e44-deuda-completa-brainstorming.md:L3` | parcial | conservar | Estado declarado: no declarado. Parcialmente cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`; pendientes la conciliación de deuda (`specs/21`) y los campos históricos `R5` diferidos a `TRA`. |
+| specs/17-e44-deuda-completa-progress.md | DEU | progress | `bbdbe2ef` | `specs/17-e44-deuda-completa-progress.md:L3` | parcial | conservar | Estado declarado: no declarado. Parcialmente cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`; pendientes la conciliación de deuda (`specs/21`) y los campos históricos `R5` diferidos a `TRA`. |
+| specs/17-e44-deuda-completa-specification.md | DEU | specification | `bbdbe2ef` | `specs/17-e44-deuda-completa-specification.md:L3` | parcial | conservar | Estado declarado: vigente. Parcialmente cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`; pendientes la conciliación de deuda (`specs/21`) y los campos históricos `R5` diferidos a `TRA`. |
+| specs/17-e44-deuda-completa-testplan.md | DEU | testplan | `bbdbe2ef` | `specs/17-e44-deuda-completa-testplan.md:L3` | parcial | conservar | Estado declarado: vigente. Parcialmente cubierta en `main` (`3cf7f29`) mediante `DEU-001..010` y `MOV-006/008/013..015`; pendientes la conciliación de deuda (`specs/21`) y los campos históricos `R5` diferidos a `TRA`. |
 | specs/19-instrumentos-compras-inversion-brainstorming.md | INV | brainstorming | `bbdbe2ef` | `specs/19-instrumentos-compras-inversion-brainstorming.md:L3` | pendiente | conservar | Estado declarado: vigente. |
 | specs/19-instrumentos-compras-inversion-progress.md | INV | progress | `bbdbe2ef` | `specs/19-instrumentos-compras-inversion-progress.md:L3` | pendiente | conservar | Estado declarado: vigente. |
 | specs/19-instrumentos-compras-inversion-specification.md | INV | specification | `bbdbe2ef` | `specs/19-instrumentos-compras-inversion-specification.md:L3` | pendiente | conservar | Estado declarado: vigente. |
@@ -580,7 +580,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - Nuevos tipos de movimiento: Inversión y Recuperación de inversión — estado: `recuperada en MOV-006 y MOV-011 (vigente en main (1a6fcfa))`.
 - No se permite registrar ni modificar un Movimiento cuya fecha sea anterior a la fecha de apertura de cualquiera de sus Saldos de origen o destino, cuando esa fecha exista. El sistema rechaza la operación indicando el motivo — estado: `recuperada en MOV-012 (vigente en main (1a6fcfa))`.
 - No se permite modificar la fecha de apertura de un Saldo si ello dejara movimientos existentes con fecha anterior a la nueva apertura. Debe rechazarse o resolverse antes de confirmar, para mantener la coherencia con la prohibición de movimientos anteriores a la apertura — estado: `recuperada en MOV-012 (vigente en main (1a6fcfa))`.
-- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `pendiente de recuperación en su área (tipo base en MOV-006, vigente en main (1a6fcfa); reglas específicas pendientes en Deudas)`.
+- El tipo base Amortización de deuda existe en el modelo, pero sus reglas específicas se definen en el área de Deudas — estado: `recuperada en DEU-006..010 y MOV-006/013..015 (vigente en main (3cf7f29))`.
 - No se admite ningún Movimiento sin ciclo asignable; los hechos anteriores al inicio del seguimiento se representan con saldos de apertura — estado: `recuperada en MOV-002 (vigente en main (1a6fcfa)) y CIC-016 (main)`.
 - Bloqueo histórico: altas, modificaciones y anulaciones de Movimientos solo en el ciclo actual y el anterior — estado: `recuperada en CIC-023 (vigente en main (1a6fcfa))`.
 
@@ -634,7 +634,7 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 
 ### Deudas
 
-- La vinculación entre Partidas y Deudas se define en el área de Deudas — estado: `pendiente de recuperación en su área`.
+- La vinculación entre Partidas y Deudas se define en el área de Deudas — estado: `recuperada en DEU-004, DEU-005 y DEU-007..010 (vigente en main (3cf7f29))`.
 
 ### Modelo simplificado (2026-12-09)
 
@@ -643,4 +643,4 @@ Relación preparada para iniciar la ola de recuperación de `INF` sin trabajo pr
 - `REF` genérica (`Referencia` transversal reutilizable) — estado: `recuperada en REF-001, REF-003..006 y REF-009..013 (vigente en main (52037f2))`.
 - Subtipos con identidad (`Tipo` y `Subtipo` con código estable e inmutable) — estado: `recuperada en MOV-003, MOV-004, MOV-005 y MOV-006 (vigente en main (52037f2))`.
 - Anticipo como transferencia (sin maestro independiente y con cálculo vivo de recuperaciones) — estado: `recuperada en MOV-006, MOV-009 y ANT-001..005 (vigente en main (52037f2))`.
-- Amortización extraordinaria fuera del gasto (sin cómputo como gasto, sin `Partida` ni `Subcategoría`) — estado: `recuperada en MOV-006 y MOV-008 (vigente en main (52037f2))`.
+- Amortización extraordinaria fuera del gasto (sin cómputo como gasto, sin `Partida` ni `Subcategoría`) — estado: `recuperada en MOV-006, MOV-008, DEU-006 y DEU-010 (vigente en main (3cf7f29))`.
