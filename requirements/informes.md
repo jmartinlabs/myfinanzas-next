@@ -4,15 +4,8 @@ Requisitos funcionales y reglas financieras vigentes del área de Informes y Seg
 
 ---
 
-## INF-001 — Inicio configurable del seguimiento de flujo
-El sistema conserva el parámetro configurable «Inicio del seguimiento de flujo». Su valor se define en la configuración de cada instalación y no se publica en el repositorio; el producto no fija una fecha personal como valor inicial. El parámetro no es exclusivo de Deudas y separa el periodo previo al seguimiento del periodo con Movimientos registrados desde el inicio, incluido el propio día, sin exigir la reconstrucción de la realidad financiera anterior.
-
-- **Por qué:** Permite delimitar desde qué fecha existe seguimiento controlado mediante Movimientos sin obligar a reconstruir toda la historia previa.
-
-- [x] Revisado y aprobado por el propietario
-
 ## INF-002 — Cobertura simplificada por periodo y seguimiento
-Los indicadores habituales de seguimiento financiero se calculan desde el inicio del periodo consultado o desde la fecha de inicio del seguimiento (`INF-001`), si esta es posterior. Por ejemplo, si el seguimiento comienza en agosto, el gasto anual del primer ejercicio se calcula desde agosto: es un resultado válido dentro de su periodo de seguimiento, no un resultado parcial por falta de datos de enero a julio. La condición `Parcial` o `No disponible` solo se aplica cuando un indicador necesita expresamente información que no está disponible para su intervalo de cálculo. El histórico anterior complementa únicamente los indicadores que lo necesitan, como el seguimiento fiscal anual de Nómina o determinadas partidas de planificación. Los datos históricos y los Movimientos no se suman dos veces: cada hecho financiero se cuenta una sola vez en el cálculo. No se exige reconstruir el pasado ni introducir mecanismos innecesariamente complejos de cobertura histórica. Cuando un indicador cruce el inicio y necesite histórico no disponible para el tramo anterior, se muestra `Parcial` o `No disponible` con subtotal cuando proceda, nunca cero. En cualquier informe de periodo se distinguen de forma explícita la ausencia de ciclos en el periodo, la existencia de ciclos con falta de información verificada (declarando cobertura parcial, nunca completa) y un cero real acreditado, sin añadir mecanismos complejos de cobertura ni presentar ninguna ausencia como cero.
+Los indicadores habituales de seguimiento financiero se calculan desde el inicio del periodo consultado o desde el inicio del seguimiento financiero —definido como la `Fecha de inicio` del primer ciclo del maestro (`CIC-012`, `CIC-013`)—, si esta fecha es posterior. Si no existen ciclos en el maestro, no hay inicio del seguimiento financiero definido y los informes declaran explícitamente la ausencia de ciclos. Por ejemplo, si el primer ciclo comienza en agosto, el gasto anual del primer ejercicio se calcula desde agosto: es un resultado válido dentro de su periodo de seguimiento, no un resultado parcial por falta de datos de enero a julio. La condición `Parcial` o `No disponible` solo se aplica cuando un indicador necesita expresamente información que no está disponible para su intervalo de cálculo. El histórico anterior complementa únicamente los indicadores que lo necesitan, como el seguimiento fiscal anual de Nómina o determinadas partidas de planificación. Los datos históricos y los Movimientos no se suman dos veces: cada hecho financiero se cuenta una sola vez en el cálculo. No se exige reconstruir el pasado ni introducir mecanismos innecesariamente complejos de cobertura histórica. Cuando un indicador cruce el inicio y necesite histórico no disponible para el tramo anterior, se muestra `Parcial` o `No disponible` con subtotal cuando proceda, nunca cero. En cualquier informe de periodo se distinguen de forma explícita la ausencia de ciclos en el periodo, la existencia de ciclos con falta de información verificada (declarando cobertura parcial, nunca completa) y un cero real acreditado, sin añadir mecanismos complejos de cobertura ni presentar ninguna ausencia como cero.
 
 - **Por qué:** Simplifica el seguimiento desde el inicio controlado sin exigir reconstrucción histórica global ni confundir la ausencia de datos con un valor de cero.
 
@@ -87,7 +80,7 @@ Los indicadores de presupuesto, recursos presupuestarios y margen quedan definid
 
 ## INF-013 — Pantalla específica de seguimiento de Inversiones
 El producto ofrece una pantalla específica de seguimiento de Inversiones sin maestro de instrumentos ni almacenamiento paralelo (`SAL-003`, `INF-005`), reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `REF` y `CIC`. La vista lista todas las `Carteras de inversión` (`SAL-003`), permite consultar el detalle de cada activo (`Cartera` + `Referencia`, `SAL-014`) y ofrece agregaciones por `Cartera` y por `Referencia`, mostrando en vivo para la fecha consultada:
-- `Aportado` (suma de `Inversión` en estado `Activo`) y `Recuperado` (suma de `Recuperación de inversión` en estado `Activo`) desde el inicio del seguimiento, incluido el propio día (`INF-001`, `MOV-011`).
+- `Aportado` (suma de `Inversión` en estado `Activo`) y `Recuperado` (suma de `Recuperación de inversión` en estado `Activo`) desde el inicio del seguimiento financiero (`Fecha de inicio` del primer ciclo, `CIC-012`), incluido el propio día (`MOV-011`). Si no existen ciclos en el maestro, la consulta por fecha de estos indicadores consta como `No aplicable` (`SAL-013`).
 - `Capital neto aportado anterior` al seguimiento, mostrando explícitamente su estado (`Informado` con importe en euros, `No existía antes del seguimiento` equivalente a cero conocido, o `Sin informar` cuando se desconozca, `SAL-014`).
 - `Capital neto aportado`: cuando el `Capital neto aportado anterior` sea conocido (`Informado` o `No existía antes del seguimiento`), se calcula como `Capital neto aportado anterior` (o cero si no existía antes) + `Aportado` − `Recuperado`; cuando el `Capital neto aportado anterior` esté `Sin informar`, el `Capital neto aportado` se muestra como `Sin informar` sin asumir cero (`SAL-013`, `SAL-014`).
 - `Valoración`: última valoración manual conocida en o antes de la fecha consultada con indicación de su fecha (`SAL-007`, `SAL-008`, `SAL-014`).
@@ -115,9 +108,17 @@ Esta vista no incorpora bloques de conciliación bancaria, saldos declarados ni 
 
 ---
 
+## Requisitos retirados
+
+### INF-001 — Inicio configurable del seguimiento de flujo
+- **Motivo:** Decisión del propietario (`2026-12-10`, bloque `TRA`): se elimina el parámetro independiente «Inicio del seguimiento de flujo». El inicio del seguimiento financiero se deriva automáticamente de la `Fecha de inicio` del primer ciclo del maestro (`CIC-012`, `CIC-016`), preservando independientes el histórico previo de Nómina (`NOM-007`) y las fechas particulares de apertura de Saldos (`SAL-006`) y Deudas (`DEU-003`).
+- **Sustituto:** `CIC-012`, `CIC-016`, `INF-002`.
+
+---
+
 ## Procedencia de la semilla (temporal)
 
-Esta primera semilla (`INF-001`..`INF-004`) se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`, y en la decisión del propietario sobre el inicio del seguimiento, cuyos detalles no se publican. **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible`, la distinción entre ausencia de ciclos, falta de información y cero real, y la prohibición de presentar un tramo sin histórico como cero.**
+Esta primera semilla (`INF-002`..`INF-004`, junto con el retirado `INF-001`) se apoya en las decisiones aprobadas **F4.1**, **F4.2.1** y **F4.2.2** en `jmartinlabs/myfinanzas-app#627`; `INF-001` fue retirado el `2026-12-10` al derivarse el inicio del seguimiento financiero del primer ciclo (`CIC-012`). **INF-002 simplifica la cobertura de F4.2.2 por decisión posterior del propietario; conserva el tratamiento `Parcial`/`No disponible`, la distinción entre ausencia de ciclos, falta de información y cero real, y la prohibición de presentar un tramo sin histórico como cero.**
 
 La ampliación `INF-005`..`INF-009` (pendiente de revisión inicial) recupera la decisión aprobada **F1** en `jmartinlabs/myfinanzas-app#627`, junto con las reglas funcionales de `#547`, `#548` y las épicas V1 `27`, `28`, `29` y `38` bajo la precedencia aprobada en `jmartinlabs/myfinanzas-next#4` y las decisiones del propietario de los bloques 1, 2, 3 y 4: las reglas de validación, modificación y marca pendiente de ciclo se trasladan a `CIC-001`..`CIC-011` (en `ANT` no existen anticipos históricos).
 

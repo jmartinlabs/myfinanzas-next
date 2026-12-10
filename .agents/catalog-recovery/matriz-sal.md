@@ -7,7 +7,7 @@
 - **`CUBIERTO`**: recogido en un requisito de `requirements/saldos.md` (`SAL-001`..`SAL-004`, `SAL-006`..`SAL-013`) o ya cubierto en `CIC`/`INF`.
 - **`SUSTITUIDO`**: retirado o reemplazado por una especificación posterior aprobada (`SPEC38`).
 - **`NO VIGENTE`**: criterio o regla descartada por decisión expresa del propietario (sin fotografías de cierre ni huellas; sin saldo inicial manual de Comida; sin motivo obligatorio en modificaciones ni comparaciones de impacto financiero; y decisión del propietario, revisión de Saldos, 2026-12-09: eliminación de `Terminal`, `No controlado`, obligación de identificador `S000`/`Sxxx`, y retirada de `SAL-005` pasando los valores predeterminados al diseño).
-- **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo (`MOV`, `INV`, `COM`, `DEU`, `TRA`, `CIC`).
+- **`DIFERIDO`**: regla funcional o de negocio perteneciente a otra área del catálogo (`MOV`, `INV`, `COM`, `DEU`, `CIC`).
 - **`FUERA DE SAL`**: detalle técnico, infraestructura, persistencia SQLite/DDL, idempotencia HTTP, concurrencia optimista, seguridad/MFA/CSRF, copias de seguridad, valores predeterminados de campos o diseño de pantalla/UI.
 - **`HUECO`**: sin destino cubierto (debe ser `0` al finalizar la ola).
 
