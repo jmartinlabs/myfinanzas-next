@@ -86,7 +86,7 @@ Los indicadores de presupuesto, recursos disponibles, margen y previsión de cie
 
 ## INF-013 — Pantalla específica de seguimiento de Inversiones
 El producto ofrece una pantalla específica de seguimiento de Inversiones sin maestro de instrumentos ni almacenamiento paralelo (`SAL-003`, `INF-005`), reutilizando exclusivamente las capacidades generales de `SAL`, `MOV`, `REF` y `CIC`. La vista lista todas las `Carteras de inversión` (`SAL-003`), permite consultar el detalle de cada activo (`Cartera` + `Referencia`, `SAL-014`) y ofrece agregaciones por `Cartera` y por `Referencia`, mostrando en vivo para la fecha consultada:
-- `Aportado` (suma de `Inversión` vigentes) y `Recuperado` (suma de `Recuperación de inversión` vigentes) posteriores al inicio del seguimiento (`MOV-011`).
+- `Aportado` (suma de `Inversión` vigentes) y `Recuperado` (suma de `Recuperación de inversión` vigentes) desde el inicio del seguimiento, incluido el propio día (`INF-001`, `MOV-011`).
 - `Capital neto aportado anterior` al seguimiento, cuando esté informado, distinguiendo cero real de ausencia (`SAL-014`).
 - `Capital neto aportado`: `Capital neto aportado anterior` (o cero neutro si está ausente) + `Aportado` − `Recuperado`.
 - `Valoración`: última valoración manual conocida en o antes de la fecha consultada con indicación de su fecha (`SAL-007`, `SAL-008`, `SAL-014`).
