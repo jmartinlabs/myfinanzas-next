@@ -66,11 +66,11 @@ Una `Transferencia` mueve dinero real y no admite `Partida`. Como regla general 
 - [x] Revisado y aprobado por el propietario
 
 ## MOV-011 — Operaciones de inversión y carteras de inversión
-Los Saldos de naturaleza `Cartera de inversión` se controlan mediante valoración global manual opcional (`SAL-003`, `SAL-007`), sin crear un maestro adicional. En `Inversión` y `Recuperación de inversión`, la `Cartera de inversión` asociada es una relación adicional obligatoria y nunca actúa como origen ni destino del Movimiento; su valoración global es manual, opcional e independiente de las aportaciones y recuperaciones:
-- `Inversión`: salida real de dinero desde cualquier Saldo ordinario activo de naturaleza `Efectivo` con `Permite salida a Exterior = Sí`, con independencia de su `Finalidad` (`SAL-004`), hacia `Exterior`, con una `Cartera de inversión` asociada.
-- `Recuperación de inversión`: entrada real de dinero desde `Exterior` hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`, con una `Cartera de inversión` asociada.
+Los Saldos de naturaleza `Cartera de inversión` se vinculan a las operaciones de inversión mediante la combinación `Cartera` + `Referencia`, sin maestro de instrumentos, unidades ni precios de compra (`SAL-003`, `SAL-014`). En `Inversión` y `Recuperación de inversión`, tanto la `Cartera de inversión` asociada como la `Referencia` (`REF-011`) son obligatorias y seleccionadas por el usuario; la `Cartera de inversión` nunca actúa como Saldo origen ni destino del Movimiento, y ni las aportaciones ni las recuperaciones modifican automáticamente las valoraciones manuales de los activos (`SAL-014`):
+- `Inversión`: salida real de dinero desde cualquier Saldo ordinario activo de naturaleza `Efectivo` con `Permite salida a Exterior = Sí`, con independencia de su `Finalidad` (`SAL-004`), hacia `Exterior`, con `Cartera de inversión` y `Referencia` activa obligatorias (`REF-012`).
+- `Recuperación de inversión`: entrada real de dinero desde `Exterior` hacia un Saldo ordinario receptor activo de naturaleza `Efectivo`, con `Cartera de inversión` y `Referencia` obligatorias. Puede registrarse como primer hecho de un activo preexistente sin movimientos ni valoraciones previas, siempre con `Referencia` `Activa`, identificando al activo desde su fecha sin crear valoración ni acreditar coste histórico (`SAL-014`); únicamente se permite seleccionar una `Referencia` `Inactiva` cuando corresponda a un activo ya existente en esa `Cartera` (`REF-005`, `REF-012`).
 
-Ninguno de estos dos tipos admite `Subcategoría` (`CLA-001`), `Partida` (`PLA`), `Subtipo` (`MOV-006`) ni `Referencia` (`REF-011`), y ninguno computa como ingreso ni gasto económico ordinario.
+Ninguno de estos dos tipos admite `Subcategoría` (`CLA-001`), `Partida` (`PLA`), `Subtipo` (`MOV-006`) ni creación automática desde otro movimiento (la `Referencia` se selecciona, no se hereda), y ninguno computa como ingreso ni gasto económico ordinario.
 
 - [x] Revisado y aprobado por el propietario
 
