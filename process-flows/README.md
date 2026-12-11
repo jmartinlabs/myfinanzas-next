@@ -1,6 +1,6 @@
 # Process Map
 
-Inventario de los procesos funcionales de MyFinanzas Next. Un proceso tiene un objetivo de negocio con decisiones o cambios de estado. Las consultas e informes **no son procesos**: se cubren como capacidades y vistas.
+Inventario de los procesos funcionales de MyFinanzas Next. Un proceso tiene un objetivo de negocio con decisiones o cambios de estado. Las consultas e informes se cubren como capacidades y vistas; una consulta compleja con decisiones o composición relevante puede tratarse como proceso cuando aporte valor documental.
 
 Este índice conserva todos los procesos. El documento individual y el diagrama Mermaid se crean solo cuando el proceso cruza varias entidades, cambia estados o exige atomicidad.
 

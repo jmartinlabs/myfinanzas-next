@@ -2,7 +2,7 @@
 
 Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, navegación, entradas, feedback y alternativas— vive en la SPEC de cada funcionalidad, que referencia los procesos y requisitos sin volver a documentarlos.
 
-## Recorridos
+## Recorridos (19)
 
 | Funcionalidad | Actor | Objetivo | Procesos | Requisitos | SPEC |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,6 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 
 ## Notas
 
-- Los recorridos de consulta no tienen proceso asociado: se cubren con las capacidades de Análisis y las vistas correspondientes.
+- Los recorridos de consulta se cubren con las capacidades de Análisis y las vistas correspondientes; una consulta compleja puede apoyarse en un proceso si aporta decisiones o composición relevante.
 - Varias funcionalidades pueden reutilizar el mismo proceso; un proceso puede servir a varios recorridos.
 - El inventario no fija pantallas ni navegación: eso pertenece a la SPEC y al bloque de Frontend & UI.
