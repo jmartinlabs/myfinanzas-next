@@ -11,18 +11,18 @@ Semilla v0 (2026-12-11). Los dominios son **candidatos** y sus límites permanec
 | Dominio | Responsabilidad | Capacidades candidatas | Cálculos propios | Relaciones | Requisitos |
 | --- | --- | --- | --- | --- | --- |
 | **Ciclos** | Tiempo financiero: maestro, asignación por fecha, ventana de modificación, fecha del sistema y última actividad | `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.LastActivity` | Asignación de ciclo, ventana, última actividad | Todos los hechos; validación | `CIC-012..019`, `CIC-021`, `CIC-023` |
-| **Validación** | Acto de validar y revalidar: estados, historial, motivo, marca pendiente | `Validation.ValidateCycle`, `Validation.MarkPending` | Estado de validación | Consume todos los dominios | `CIC-001..011`, `CIC-022` |
-| **Saldos** | Cuentas y posición: naturaleza, apertura, posición viva, ausencia y cero, desactivación | `Balances.Manage`, `Balances.CurrentPosition`, `Balances.PositionAtDate`, `Balances.Deactivate` | Posición actual y a fecha | Movimientos (lectura), Planificación, Informes | `SAL-001..004`, `SAL-006..013` |
+| **Validación** | Acto de validar y revalidar: estados, historial, motivo, marca pendiente | `Validation.ValidateCycle`, `Validation.MarkPending` | Estado de validación | Todos | `CIC-001..011`, `CIC-022` |
+| **Saldos** | Cuentas y posición: naturaleza, apertura, posición viva, ausencia y cero, desactivación | `Balances.Manage`, `Balances.CurrentPosition`, `Balances.PositionAtDate`, `Balances.Deactivate` | Posición actual y a fecha | Movimientos (lectura), Planificación, Análisis financiero | `SAL-001..004`, `SAL-006..013` |
 | **Inversiones** | Flujos de inversión, valoraciones por activo, capital anterior, presencia, resultado y rentabilidad | `Investments.AssetValuationAtDate`, `Investments.Result` | Valoración, presencia, resultado, rentabilidad | Referencias, Saldos, Movimientos | `MOV-011`, `SAL-014`, `INF-013` |
 | **Movimientos** | Hecho económico: identidad, fecha, importe, tipo, estado, corrección, anulación, duplicados, relaciones y registro coordinado | `Movements.Register`, `Movements.Correct`, `Movements.Annull`, `Movements.Confirm`, `Movements.DetectPossibleDuplicate` | Detección de duplicados; mecánica de estados | Todos | `MOV-001..009`, `MOV-011..016`, `MOV-018`, `MOV-021..024` |
-| **Gastos** | Reconocimiento del gasto, capacidad devuelta, reposición, gasto neto por clasificación | `Expenses.NetByClassification`, `Expenses.ReturnCapacity`, `Expenses.ReplenishPending` | Gasto neto, capacidad devuelta, pendiente de reponer | Clasificación, Movimientos, Análisis, Planificación | `MOV-008` (parte), `MOV-017`, `MOV-019`, `MOV-020`, `CMP-004`, `INF-010` |
+| **Gastos** | Reconocimiento del gasto, capacidad devuelta, reposición, gasto neto por clasificación | `Expenses.NetByClassification`, `Expenses.ReturnCapacity`, `Expenses.ReplenishPending` | Gasto neto, capacidad devuelta, pendiente de reponer | Clasificación, Movimientos, Análisis financiero, Planificación | `MOV-008` (parte), `MOV-017`, `MOV-019`, `MOV-020`, `CMP-004`, `INF-010` |
 | **Gastos compartidos** | Participantes, recuperaciones, reducción proporcional, ajuste y reembolso | `SharedExpenses.ParticipantPending`, `SharedExpenses.AdjustShare` | Pendiente por participante, exceso, reparto al céntimo | Gastos, Movimientos, Referencias | `CMP-001..009` |
 | **Anticipos** | Anticipo, recuperación y pendiente vivo | `Advances.Pending` | Pendiente de anticipo | Movimientos, Saldos | `ANT-001..005` |
-| **Clasificación** | Categorías y subcategorías: jerarquía, ciclo de vida y reclasificación histórica | `Classification.Manage`, `Classification.Deactivate` | — | Gastos, Informes | `CLA-001..005`, `CLA-008..010`, `CLA-013` |
+| **Clasificación** | Categorías y subcategorías: jerarquía, ciclo de vida y reclasificación histórica | `Classification.Manage`, `Classification.Deactivate` | — | Gastos, Análisis financiero | `CLA-001..005`, `CLA-008..010`, `CLA-013` |
 | **Referencias** | Maestro genérico: identidad, ciclo de vida y exigencia por tipo | `References.Manage`, `References.Validate`, `References.Deactivate` | — | Movimientos, Inversiones, Gastos compartidos, Anticipos | `REF-001`, `REF-003..006`, `REF-009..015` |
 | **Planificación** | Partidas D′, presupuestos, ciclo de vida, generación de pendientes, consumo e indicadores | `Planning.ManagePartida`, `Planning.PartidaConsumption`, `Planning.SuggestAmount` | Consumo, sugerencia `P/N` | Movimientos, Saldos, Deudas, Ciclos | `CLA-006`, `CLA-007`, `PLA-001..010` |
-| **Deudas** | Maestro, capital pendiente, cuotas y amortización extraordinaria | `Debts.OutstandingPrincipal` | Capital pendiente | Planificación, Movimientos, Informes | `DEU-001..010` |
-| **Nómina** | Pagas, asociación 1:1, neto, derivados fiscales y año fiscal | `Payroll.NetAndDerived` | Neto, derivados, acumulado fiscal | Movimientos, Ciclos, Planificación, Informes | `NOM-001..011`, `NOM-014` |
+| **Deudas** | Maestro, capital pendiente, cuotas y amortización extraordinaria | `Debts.OutstandingPrincipal` | Capital pendiente | Planificación, Movimientos, Análisis financiero | `DEU-001..010` |
+| **Nómina** | Pagas, asociación 1:1, neto, derivados fiscales y año fiscal | `Payroll.NetAndDerived` | Neto, derivados, acumulado fiscal | Movimientos, Ciclos, Planificación, Análisis financiero | `NOM-001..011`, `NOM-014` |
 | **Análisis financiero** | Cobertura, agregación, neteo agregado, flujo bancario, colchón y vistas | `Analysis.BankFlow`, `Analysis.CoverageMonths` | Flujo bancario, meses de cobertura | Consume todos | `INF-002..017` |
 
 Las capacidades son **propuestas iniciales**; su granularidad e identificadores se confirman al profundizar en cada ola. No hay correspondencia 1:1 entre requisito y capacidad.
@@ -49,8 +49,8 @@ No se crea `Shared`. Ningún cálculo o regla financiera se aloja aquí; cada un
 - **Anticipos** y **Gastos compartidos** como dominios o subdominios de Movimientos/Gastos.
 - **Análisis financiero** como dominio o conjunto de capacidades de lectura.
 - **Valoración de inversiones** en Inversiones o en Saldos.
-- **Última actividad** en Ciclos, Movimientos o Análisis.
-- **Propiedad del gasto neto**: se propone Gastos, consumido por Planificación y Análisis.
+- **Última actividad** en Ciclos, Movimientos o Análisis financiero.
+- **Propiedad del gasto neto**: se propone Gastos, consumido por Planificación y Análisis financiero.
 
 ## Cobertura
 
