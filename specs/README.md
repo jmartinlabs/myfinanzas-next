@@ -2,7 +2,7 @@
 
 Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, navegación, entradas, feedback y alternativas— vive en la SPEC de cada funcionalidad, que referencia los procesos y requisitos sin volver a documentarlos.
 
-## Recorridos (19)
+## Recorridos (20)
 
 | Funcionalidad | Actor | Objetivo | Procesos | Requisitos | SPEC |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Gastos compartidos | Propietario | Repartir un gasto, recuperar y reembolsar | `PF-009` | `CMP-001..009` | Pendiente |
 | Devoluciones y reposiciones | Propietario | Devolver un gasto o reponer fondos | `PF-010` | `MOV-017`, `MOV-019`, `MOV-020` | Pendiente |
 | Planificación del ciclo | Propietario | Presupuestar partidas y generar pendientes | `PF-011` | `PLA-005..009` | Pendiente |
+| Borrador anticipado | Propietario | Preparar cambios presupuestarios sin esperar al ciclo siguiente | `PF-017` | `PLA-011` | Pendiente |
 | Inversiones | Propietario | Registrar flujos y valorar la cartera | `PF-012` | `MOV-011`, `SAL-014` | Pendiente |
 | Deudas | Propietario | Gestionar deuda, cuotas y amortizaciones | `PF-013` | `DEU-001..010` | Pendiente |
 | Nómina | Propietario | Registrar pagas y asociar ingresos | `PF-014` | `NOM-001..011`, `NOM-014` | Pendiente |
