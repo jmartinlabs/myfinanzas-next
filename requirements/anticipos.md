@@ -15,7 +15,7 @@ Cada recuperación de anticipo se genera desde un `Anticipo` en estado `Activo` 
 - [x] Revisado y aprobado por el propietario
 
 ## ANT-003 — Cálculo en vivo del importe recuperado y pendiente
-El importe recuperado de cada `Anticipo` es la suma de sus recuperaciones en estado `Activo` vinculadas a él, y su importe pendiente es el importe del `Anticipo` original menos la suma de esas recuperaciones en estado `Activo`, calculados en vivo sin almacenamiento autónomo editable ni redondeos silenciosos. Sin el importe del `Anticipo` original no existe pendiente calculable.
+El cálculo del pendiente de anticipos computa exclusivamente `Anticipo`s en estado `Activo` (nunca `Pendiente` ni `Anulado`, `MOV-021`). El importe recuperado de cada `Anticipo` `Activo` es la suma de sus recuperaciones en estado `Activo` vinculadas a él, y su importe pendiente es el importe del `Anticipo` original menos la suma de esas recuperaciones en estado `Activo`, calculados en vivo sin almacenamiento autónomo editable ni redondeos silenciosos. Sin el importe del `Anticipo` original no existe pendiente calculable.
 
 - [x] Revisado y aprobado por el propietario
 
