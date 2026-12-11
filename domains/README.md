@@ -10,7 +10,7 @@ Semilla v0 (2026-12-11). Los dominios son **candidatos** y sus límites permanec
 
 | Dominio | Responsabilidad | Capacidades candidatas | Cálculos propios | Relaciones | Requisitos |
 | --- | --- | --- | --- | --- | --- |
-| **Ciclos** | Tiempo financiero: maestro, asignación por fecha, ventana de modificación, fecha del sistema y última actividad | `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.LastActivity` | Asignación de ciclo, ventana, última actividad | Todos los hechos; validación | `CIC-012..019`, `CIC-021`, `CIC-023` |
+| **Ciclos** | Tiempo financiero: maestro, asignación por fecha, ventana de modificación, fecha del sistema y última actividad | `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.LastActivity` | Asignación de ciclo, ventana, última actividad | Todos | `CIC-012..019`, `CIC-021`, `CIC-023` |
 | **Validación** | Acto de validar y revalidar: estados, historial, motivo, marca pendiente | `Validation.ValidateCycle`, `Validation.MarkPending` | Estado de validación | Todos | `CIC-001..011`, `CIC-022` |
 | **Saldos** | Cuentas y posición: naturaleza, apertura, posición viva, ausencia y cero, desactivación | `Balances.Manage`, `Balances.CurrentPosition`, `Balances.PositionAtDate`, `Balances.Deactivate` | Posición actual y a fecha | Movimientos (lectura), Planificación, Análisis financiero | `SAL-001..004`, `SAL-006..013` |
 | **Inversiones** | Flujos de inversión, valoraciones por activo, capital anterior, presencia, resultado y rentabilidad | `Investments.AssetValuationAtDate`, `Investments.Result` | Valoración, presencia, resultado, rentabilidad | Referencias, Saldos, Movimientos | `MOV-011`, `SAL-014`, `INF-013` |
@@ -23,7 +23,7 @@ Semilla v0 (2026-12-11). Los dominios son **candidatos** y sus límites permanec
 | **Planificación** | Partidas D′, presupuestos, ciclo de vida, generación de pendientes, consumo e indicadores | `Planning.ManagePartida`, `Planning.PartidaConsumption`, `Planning.SuggestAmount` | Consumo, sugerencia `P/N` | Movimientos, Saldos, Deudas, Ciclos | `CLA-006`, `CLA-007`, `PLA-001..010` |
 | **Deudas** | Maestro, capital pendiente, cuotas y amortización extraordinaria | `Debts.OutstandingPrincipal` | Capital pendiente | Planificación, Movimientos, Análisis financiero | `DEU-001..010` |
 | **Nómina** | Pagas, asociación 1:1, neto, derivados fiscales y año fiscal | `Payroll.NetAndDerived` | Neto, derivados, acumulado fiscal | Movimientos, Ciclos, Planificación, Análisis financiero | `NOM-001..011`, `NOM-014` |
-| **Análisis financiero** | Cobertura, agregación, neteo agregado, flujo bancario, colchón y vistas | `Analysis.BankFlow`, `Analysis.CoverageMonths` | Flujo bancario, meses de cobertura | Consume todos | `INF-002..017` |
+| **Análisis financiero** | Cobertura, agregación, neteo agregado, flujo bancario, colchón y vistas | `Analysis.BankFlow`, `Analysis.CoverageMonths` | Flujo bancario, meses de cobertura | Todos | `INF-002..017` |
 
 Las capacidades son **propuestas iniciales**; su granularidad e identificadores se confirman al profundizar en cada ola. No hay correspondencia 1:1 entre requisito y capacidad.
 

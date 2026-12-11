@@ -22,7 +22,7 @@ Este índice conserva todos los procesos. El documento individual y el diagrama 
 | `PF-012` | Gestionar inversión y valoración | Registrar flujos y valorar activos por fecha | Inversiones, Movimientos | `Investments.AssetValuationAtDate` | `MOV-011`, `SAL-014` | — |
 | `PF-013` | Gestionar deuda | Alta, cuotas con desglose y amortización extraordinaria | Deudas, Planificación, Movimientos | `Debts.OutstandingPrincipal` | `DEU-001..010` | — |
 | `PF-014` | Registrar nómina y asociar ingreso | Registrar pagas y asociar su ingreso 1:1 | Nómina, Movimientos | `Payroll.NetAndDerived` | `NOM-001..011`, `NOM-014` | — |
-| `PF-015` | Validar o revalidar un ciclo | Revisar, validar y conservar historial | Validación, todos | `Validation.ValidateCycle` | `CIC-001..011`, `CIC-022` | — |
+| `PF-015` | Validar o revalidar un ciclo | Revisar, validar y conservar historial | Validación | `Validation.ValidateCycle` | `CIC-001..011`, `CIC-022` | — |
 | `PF-016` | Gestionar maestros | Crear, editar, reorganizar, retirar y reactivar maestros resolviendo dependencias | Saldos, Clasificación, Referencias, Planificación | `Balances.Manage`, `Classification.Manage`, `References.Manage`, `Planning.ManagePartida`, `Balances.Deactivate`, `Classification.Deactivate`, `References.Deactivate` | `SAL-001..004`, `SAL-011`, `SAL-012`, `CLA-002`, `CLA-005`, `CLA-008..010`, `REF-003..006`, `REF-014`, `REF-015`, `PLA-001`, `PLA-002` | — |
 
 ## Cobertura
