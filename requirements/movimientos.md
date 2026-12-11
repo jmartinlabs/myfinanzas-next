@@ -5,7 +5,7 @@ Requisitos funcionales y reglas económicas vigentes del área de Movimientos (m
 ---
 
 ## MOV-001 — Naturaleza del Movimiento e identidad estable
-Un Movimiento registrado directamente por el usuario representa un hecho económico real ya ejecutado (entrada, salida, traslado entre saldos propios, flujo de inversión u operación de deuda) y nace en estado `Activo` (`MOV-021`). Únicamente las `Transferencia`s ordinarias generadas al confirmar una planificación nacen en estado `Pendiente` sin efecto económico hasta su confirmación (`PLA-008`, `MOV-021`). No representa una previsión, una simulación, un cobro automático ni la posición inicial de apertura de un Saldo (`SAL-006`). Todo Movimiento posee una identidad única, estable e inmutable que nunca se reutiliza.
+Un Movimiento registrado directamente por el usuario representa un hecho económico real ya ejecutado (entrada, salida, traslado entre saldos propios, flujo de inversión u operación de deuda) y nace en estado `Activo` (`MOV-021`). Únicamente las `Transferencia`s ordinarias generadas al confirmar una planificación (`PLA-008`, `MOV-021`) y las `Transferencia`s ordinarias o `Anticipo`s generados mediante registro coordinado de gasto y financiación cuando esta aún no se ha ejecutado (`MOV-024`, `MOV-021`) nacen en estado `Pendiente` sin efecto económico hasta su confirmación. No representa una previsión, una simulación, un cobro automático ni la posición inicial de apertura de un Saldo (`SAL-006`). Todo Movimiento posee una identidad única, estable e inmutable que nunca se reutiliza.
 
 - [x] Revisado y aprobado por el propietario
 
