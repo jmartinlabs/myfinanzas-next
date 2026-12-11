@@ -1,34 +1,28 @@
 # Dominio: Planificación
 
-**Estado:** Profundización parcial ola 1 (bloque 2), unidad 1.5 (maestro de Partida presupuestaria).
+**Estado:** Ola 1 · unidad 1.5 (maestro de Partida presupuestaria).
 **Nomenclatura:** «Partida presupuestaria» es el nombre funcional; «Partida» la abreviatura; `BudgetItem` el nombre técnico. El catálogo usa «Partida» como abreviatura.
-**Requisitos cubiertos en esta unidad:** `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002`.
+**Requisitos cubiertos:** `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002`.
 **Fuera de alcance (ola 4):** `PLA-003`..`PLA-011`.
 
 ## Propósito
 
-Proveer el maestro de Partidas presupuestarias (`Partida`, `BudgetItem`) y su relación estructural, con relación a la clasificación y a la planificación por ciclo.
+Proveer el maestro de Partidas presupuestarias y su relación estructural.
 
 ## Entidades y conceptos del dominio
 
-- **Partida presupuestaria** (abreviatura `Partida`; nombre técnico `BudgetItem`): identidad, nombre, estado y comportamiento D′ (`CLA-006`, `PLA-001`).
+- **Partida presupuestaria:** identidad, nombre, estado y comportamiento D′ (`CLA-006`, `PLA-001`).
 - **Comportamientos D′:** `Single`, `Padre` e `Hija` (`CLA-006`).
 - **Relación `Padre`–`Hija`:** gestionada en Planificación (`CLA-006`, `PLA-001`).
 
-## Responsabilidades
-
-- Mantener el maestro de Partidas presupuestarias (`CLA-006`, `CLA-007`, `PLA-001`).
-- Relación con la clasificación (`CLA-006`).
-- Gestionar el ciclo de vida (`PLA-001`).
-- Rechazar operaciones inválidas y advertir duplicados (`PLA-002`).
-- Reservar presupuestos, consumo, indicadores y borrador anticipado para la ola 4 (`PLA-003`..`PLA-011`).
-
 ## Capacidades
+
+> Las responsabilidades funcionales del dominio se expresan mediante sus capacidades.
 
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
 | `Planning.CreateBudgetItem` | Crear Partida | Alta en el maestro | `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002` |
-| `Planning.UpdateBudgetItem` | Editar Partida | Nombre, comportamiento D′ o padre | `CLA-006`, `PLA-001`, `PLA-002` |
+| `Planning.UpdateBudgetItem` | Editar Partida | Edición del maestro | `CLA-006`, `PLA-001`, `PLA-002` |
 | `Planning.SetBudgetItemStatus` | Gestionar estado | Activar o desactivar | `PLA-001`, `PLA-002` |
 | `Planning.BudgetItemConsumption` *(ola 4)* | Calcular consumo | Consumo de Partida | `PLA-003` *(ola 4)* |
 | `Planning.SuggestAmount` *(ola 4)* | Sugerir importe | Sugerencia `P/N` | `PLA-006` *(ola 4)* |
@@ -37,12 +31,9 @@ Proveer el maestro de Partidas presupuestarias (`Partida`, `BudgetItem`) y su re
 
 ## Propiedad de cálculos
 
-En esta unidad, Planificación **no define cálculos financieros**. Presupuestos, consumo, indicadores y borrador anticipado quedan en la ola 4 (`PLA-003`..`PLA-011`).
+Esta unidad no calcula importes.
 
-No pertenecen a este dominio:
-
-- La jerarquía de Clasificación (`CLA-001`..`CLA-010`, `CLA-013`).
-- Las reglas de vinculación con Deudas (`DEU`, ola 5; `CLA-006`).
+Propietario previsto (ola 4): `Planning.BudgetItemConsumption` (consumo, `PLA-003`) y `Planning.SuggestAmount` (sugerencia `P/N`, `PLA-006`).
 
 ## Relaciones con otros dominios
 
@@ -55,7 +46,7 @@ No pertenecen a este dominio:
 
 ## Invariantes (por referencia)
 
-- Partida presupuestaria y D′: `CLA-006`.
+- Partida y D′: `CLA-006`.
 - Maestro y separación: `CLA-007`.
 - Identidad y ciclo de vida: `PLA-001`.
 - Rechazo: `PLA-002`.
