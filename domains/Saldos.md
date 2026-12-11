@@ -32,19 +32,16 @@ Modelar y gestionar las cuentas, depósitos, carteras de inversión y la contrap
 
 | ID | Capacidad | Descripción breve | Requisitos |
 | --- | --- | --- | --- |
-| `Balances.Manage` | Gestionar saldos ordinarios | Alta y modificación de nombre, naturaleza inicial, atributos de control y datos de apertura; exclusión de `Exterior`; inmutabilidad de naturaleza con uso; exactitud monetaria, rechazo íntegro de datos inválidos y preservación de ausencia frente a cero. | `SAL-001`, `SAL-002`, `SAL-003`, `SAL-004`, `SAL-006`, `SAL-010`, `SAL-012`, `SAL-013` |
+| `Balances.Create` | Crear saldo ordinario | Alta con identidad, naturaleza inicial, atributos de control y datos de apertura; excluye `Exterior`; rechazo íntegro y preservación de ausencia frente a cero. | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-013` |
+| `Balances.Update` | Editar saldo ordinario | Edición de nombre, atributos y apertura sin reescribir la historia; inmutabilidad de naturaleza con operaciones; exactitud monetaria. | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-012`, `SAL-013` |
 | `Balances.SetStatus` | Gestionar estado del saldo | Paso a `Inactiva` sin borrado físico tras resolver dependencias activas y emitir aviso cancelable si procede, y retorno a `Activa` conservando identidad, apertura, historial y relaciones. | `SAL-011` |
-| `Balances.CurrentPosition` *(planificada, unidad 2.4)* | Posición actual del saldo | Posición actual de saldos `Efectivo`; para `Cartera de inversión` consume `Investments.PortfolioPositionAtDate` sin volver a sumar valoraciones. Prevista para la unidad 2.4 (`SAL-007` fuera de alcance en esta unidad). | `SAL-006`, `SAL-013` *(+ `SAL-007` en 2.4)* |
-| `Balances.PositionAtDate` *(planificada, unidad 2.4)* | Posición a fecha de corte | Posición a fecha de saldos `Efectivo`, respetando la frontera de `Fecha apertura` y la ausencia histórica; para `Cartera de inversión` consume `Investments.PortfolioPositionAtDate`. Prevista para la unidad 2.4 (`SAL-008` fuera de alcance en esta unidad). | `SAL-009`, `SAL-013` *(+ `SAL-008` en 2.4)* |
+| `Balances.GetPosition` *(planificada, unidad 2.4)* | Consultar posición | Posición de `Efectivo` a la fecha consultada —actual o histórica— respetando la apertura y la ausencia; para `Cartera de inversión` delega en `Investments.PortfolioPositionAtDate` sin volver a sumar valoraciones. Prevista para la unidad 2.4 (`SAL-007`/`SAL-008` fuera de alcance en esta unidad). | `SAL-006`, `SAL-009`, `SAL-013` *(+ `SAL-007`/`SAL-008` en 2.4)* |
 
 ## Propiedad de cálculos
 
-Saldos es el propietario funcional de la posición de los saldos de naturaleza `Efectivo`:
+Saldos es el propietario funcional de la consulta de posición de los saldos de naturaleza `Efectivo` (`Balances.GetPosition`, unidad 2.4; `SAL-007` y `SAL-008` fuera de alcance en esta unidad).
 
-- **Posición actual de `Efectivo`** (`Balances.CurrentPosition`, unidad 2.4; `SAL-007` fuera de alcance en esta unidad).
-- **Posición a fecha de corte de `Efectivo`** (`Balances.PositionAtDate`, unidad 2.4; `SAL-008` fuera de alcance en esta unidad, sujeta a la frontera histórica de `SAL-009`).
-
-La posición de una `Cartera de inversión` —suma de valoraciones, presencia de activos y completitud `Parcial`/`No disponible`— pertenece a **Inversiones** (`Investments.PortfolioPositionAtDate`, `SAL-007`/`SAL-008` en su parte de cartera y `SAL-014`, unidad 5.5). Saldos la consume para mostrar la posición del saldo y **no vuelve a sumar valoraciones ni duplica la regla de completitud**.
+La posición de una `Cartera de inversión` —suma de valoraciones, presencia de activos y completitud `Parcial`/`No disponible`— pertenece a **Inversiones** (`Investments.PortfolioPositionAtDate`, `SAL-007`/`SAL-008` en su parte de cartera y `SAL-014`, unidad 5.5). `Balances.GetPosition` delega en Inversiones para esa naturaleza y **no vuelve a sumar valoraciones ni duplica la regla de completitud**.
 
 No pertenecen a este dominio:
 
@@ -64,10 +61,10 @@ No pertenecen a este dominio:
 
 ## Decisiones de diseño
 
-- La contraparte `Exterior` se modela como registro propio del sistema fuera del perímetro patrimonial y excluido de `Balances.Manage` y `Balances.SetStatus`.
+- La contraparte `Exterior` se modela como registro propio del sistema fuera del perímetro patrimonial y excluido de `Balances.Create`, `Balances.Update` y `Balances.SetStatus`.
 - La desactivación y la reactivación se unifican bajo `Balances.SetStatus` como transiciones de estado del ciclo de vida sin borrado físico.
 - La posición agregada de una `Cartera de inversión` pertenece a Inversiones; Saldos la consume y no re-suma valoraciones ni duplica la completitud.
-- Los cálculos de posición (`Balances.CurrentPosition`, `Balances.PositionAtDate`) se dejan declarados como capacidades planificadas para la unidad 2.4, sin adelantar reglas ni fórmulas de `SAL-007` ni `SAL-008`.
+- La consulta de posición (`Balances.GetPosition`) se deja declarada como capacidad planificada para la unidad 2.4, sin adelantar reglas ni fórmulas de `SAL-007` ni `SAL-008`; para cartera delega en Inversiones.
 - Las valoraciones de activos de `Cartera de inversión` (`SAL-014`) se mantienen fuera de Saldos, en el dominio **Inversiones** (unidad 5.5).
 
 ## Invariantes (por referencia)

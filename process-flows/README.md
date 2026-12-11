@@ -8,7 +8,7 @@ Este índice conserva todos los procesos. El documento individual y el diagrama 
 
 | ID | Proceso | Objetivo | Dominios | Capacidades | Requisitos | Documento |
 | --- | --- | --- | --- | --- | --- | --- |
-| `PF-001` | Iniciar el seguimiento | Abrir saldos, primer ciclo y partidas iniciales | Saldos, Ciclos, Planificación | `Cycles.ResolveCycle`, `Balances.CurrentPosition` | `SAL-006`, `CIC-012`, `CIC-013`, `CIC-016`, `PLA-005` | — |
+| `PF-001` | Iniciar el seguimiento | Abrir saldos, primer ciclo y partidas iniciales | Saldos, Ciclos, Planificación | `Cycles.ResolveCycle`, `Balances.GetPosition` | `SAL-006`, `CIC-012`, `CIC-013`, `CIC-016`, `PLA-005` | — |
 | `PF-002` | Gestionar ciclos | Crear o rectificar ciclos y resolver el borrador anticipado | Ciclos, Planificación | `Cycles.CreateCycle`, `Cycles.UpdateCycle`, `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.CycleTimeline`, `Planning.ResolveAdvanceDraft` | `CIC-012..019`, `CIC-021`, `CIC-023`, `PLA-011` | [PF-002-gestionar-ciclos.md](PF-002-gestionar-ciclos.md) |
 | `PF-003` | Registrar un movimiento | Registrar un hecho económico con sus validaciones y efectos | Movimientos, Saldos, Ciclos, Clasificación, Referencias, Planificación | `Movements.Register`, `Movements.DetectPossibleDuplicate` | `MOV-001..009`, `MOV-011`, `MOV-012`, `MOV-015`, `MOV-016`, `MOV-018`, `MOV-021` | — |
 | `PF-004` | Corregir un movimiento | Corregir un hecho activo respetando protecciones y ventana | Movimientos, Ciclos | `Movements.Correct` | `MOV-014`, `CIC-023` | — |
@@ -23,7 +23,7 @@ Este índice conserva todos los procesos. El documento individual y el diagrama 
 | `PF-013` | Gestionar deuda | Alta, cuotas con desglose y amortización extraordinaria | Deudas, Planificación, Movimientos | `Debts.OutstandingPrincipal` | `DEU-001..010` | — |
 | `PF-014` | Registrar nómina y asociar ingreso | Registrar pagas y asociar su ingreso 1:1 | Nómina, Movimientos | `Payroll.NetAndDerived` | `NOM-001..011`, `NOM-014` | — |
 | `PF-015` | Validar o revalidar un ciclo | Revisar, validar y conservar historial | Validación | `Validation.ValidateCycle` | `CIC-001..011`, `CIC-022` | — |
-| `PF-016` | Gestionar maestros | Crear, editar, reorganizar, retirar y reactivar maestros resolviendo dependencias | Saldos, Clasificación, Referencias, Planificación | `Balances.Manage`, `Classification.Manage`, `References.Manage`, `Planning.ManagePartida`, `Balances.SetStatus`, `Classification.Deactivate`, `References.Deactivate` | `SAL-001..004`, `SAL-011`, `SAL-012`, `CLA-002`, `CLA-005`, `CLA-008..010`, `REF-003..006`, `REF-014`, `REF-015`, `PLA-001`, `PLA-002` | — |
+| `PF-016` | Gestionar maestros | Crear, editar, reorganizar, retirar y reactivar maestros resolviendo dependencias | Saldos, Clasificación, Referencias, Planificación | `Balances.Create`, `Balances.Update`, `Balances.SetStatus`, `Classification.Create`, `Classification.Rename`, `Classification.ChangeParent`, `Classification.SetStatus`, `References.Create`, `References.Rename`, `References.SetStatus`, `Planning.DefinePartida`, `Planning.SetPartidaStatus` | `SAL-001..004`, `SAL-011`, `SAL-012`, `CLA-002`, `CLA-005`, `CLA-008..010`, `REF-003..006`, `REF-014`, `REF-015`, `PLA-001`, `PLA-002` | — |
 | `PF-017` | Preparar borrador anticipado | Editar o descartar el borrador de presupuesto sin ciclo | Planificación | `Planning.ManageAdvanceDraft` | `PLA-011` | — |
 
 ## Cobertura

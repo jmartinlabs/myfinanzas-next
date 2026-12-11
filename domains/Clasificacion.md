@@ -28,9 +28,11 @@ Estructurar en qué se gasta el dinero mediante una jerarquía única de dos niv
 
 | ID | Capacidad | Descripción breve | Requisitos |
 | --- | --- | --- | --- |
-| `Classification.Manage` | Gestionar catálogo de clasificación | Alta y edición de `Categoría` y `Subcategoría` (nombre obligatorio, advertencia no bloqueante en duplicados de subcategoría, asignación inicial de padre, edición de nombre permitida aunque el padre esté inactivo), navegación de la jerarquía para imputación y rechazo íntegro de operaciones inválidas. | `CLA-001`, `CLA-002`, `CLA-003`, `CLA-004`, `CLA-005`, `CLA-013` |
-| `Classification.Reclassify` | Reorganizar subcategoría en la jerarquía | Cambio de `Categoría` padre de una `Subcategoría` conservando identidad y reclasificando el histórico en vivo sin alterar hechos registrados; notificación a Validación si hay impacto financiero y rechazo íntegro ante datos inválidos. | `CLA-003`, `CLA-008`, `CLA-009`, `CLA-013` |
-| `Classification.Deactivate` | Gestionar estado del catálogo | Transición entre `Activa` e `Inactiva` sin eliminación física ni fusión: bloqueo por descendientes o dependencias activas al desactivar, bloqueo por padre inactivo al reactivar y ausencia de cascadas automáticas —reactivar un padre no reactiva a sus descendientes—. | `CLA-010`, `CLA-013` |
+| `Classification.Create` | Crear elemento del catálogo | Alta de `Categoría` o `Subcategoría` con nombre obligatorio, padre y estado inicial; rechazo íntegro de datos inválidos o incompletos. | `CLA-001`..`CLA-005`, `CLA-013` |
+| `Classification.Rename` | Renombrar elemento | Cambio de nombre conservando identidad y reflejándolo en vivo sin reescribir hechos; advertencia no bloqueante por duplicados. | `CLA-002`, `CLA-005`, `CLA-008`, `CLA-013` |
+| `Classification.ChangeParent` | Reorganizar Subcategoría | Cambio de `Categoría` padre conservando identidad y reclasificando el histórico en vivo; aviso a Validación si hay impacto financiero y rechazo íntegro. | `CLA-003`, `CLA-008`, `CLA-009`, `CLA-013` |
+| `Classification.SetStatus` | Gestionar estado del catálogo | Transición entre `Activa` e `Inactiva` sin eliminación física ni fusión: bloqueo por descendientes o dependencias activas al desactivar, bloqueo por padre inactivo al reactivar y ausencia de cascadas automáticas —reactivar un padre no reactiva a sus descendientes—. | `CLA-010`, `CLA-013` |
+| `Classification.GetHierarchy` | Consultar jerarquía | Provisión de la jerarquía y el estado vigentes para imputación, navegación y consultas históricas. | `CLA-001`, `CLA-003`, `CLA-004`, `CLA-005`, `CLA-008`, `CLA-010` |
 
 ## Propiedad de cálculos
 
@@ -55,8 +57,9 @@ No pertenecen a este dominio:
 
 ## Decisiones de diseño
 
-- Separar `Classification.Reclassify` de `Classification.Manage` para aislar la reorganización jerárquica de `Subcategoría` por su impacto en reclasificación histórica en vivo y posible aviso a Validación.
-- Unificar desactivación y reactivación bajo `Classification.Deactivate` como transiciones del ciclo de vida sin borrado físico ni fusión.
+- Separar `Classification.Create`, `Classification.Rename`, `Classification.ChangeParent`, `Classification.SetStatus` y `Classification.GetHierarchy`: cada una expresa una intención funcional clara; `ChangeParent` se aísla por su impacto histórico y `GetHierarchy` es consulta.
+- Evitar `Manage` como cajón genérico: las operaciones se nombran por su intención y se reutilizan sin imponer la misma estructura a otros dominios.
+- Agrupar desactivación y reactivación bajo `Classification.SetStatus` como transiciones del ciclo de vida sin borrado físico ni fusión.
 - Mantener la `Categoría` como nivel puramente organizativo, sin reglas económicas ni exigencia de referencias (`CLA-004`; `CLA-011` y `CLA-012` retirados).
 - Mantener `Partida` (`CLA-006`, `CLA-007`) explícitamente fuera de Clasificación e independiente de la jerarquía económica.
 
