@@ -38,6 +38,8 @@ pruebas y código la referencian sin duplicarla.
 - Los límites de los dominios **se descubren durante el diseño funcional**. No se
   impone un número, una correspondencia con las áreas de requisitos ni una
   estructura técnica.
+- **DDD pragmático:** el lenguaje y los límites del dominio guían el diseño; no se
+  imponen patrones técnicos ni capas.
 - **Capacidad:** comportamiento funcional con significado propio e identificador
   semántico estable, por ejemplo `Cycles.ResolveCycle`. La reutilización es una
   ventaja, no una condición obligatoria. No se crean capacidades para detalles de
@@ -57,7 +59,7 @@ pruebas y código la referencian sin duplicarla.
 
 - Inventario de todos los procesos funcionales en `process-flows/README.md`, con
   identificador, nombre, propósito, dominios y capacidades implicados, requisitos
-  referenciados y enlace a su documento.
+  referenciados y, cuando exista, enlace a su documento individual.
 - Documento individual y diagrama Mermaid **cuando aporten valor**, conservando el
   formato visual acordado.
 - Cada actividad identifica las capacidades que emplea y los requisitos aplicables;
@@ -65,8 +67,8 @@ pruebas y código la referencian sin duplicarla.
   explícitos.
 - Dominios y procesos se desarrollan **conjuntamente**, con cobertura funcional y
   profundidad progresiva.
-- Los requisitos que no constituyen proceso —invariantes, cálculos, informes— se
-  declaran como tales para que la cobertura sea verificable.
+- Los requisitos que no constituyen proceso quedan cubiertos por sus artefactos
+  naturales —el dominio o la SPEC—, sin exigir una clasificación manual adicional.
 
 ## SPEC
 
@@ -106,9 +108,10 @@ Reglas:
 3. **Architecture Foundations.** Principios, límites y dependencias entre dominios,
    estrategia transversal —seguridad, acceso, auditoría, datos y backup— y
    restricciones verificables.
-4. **Database Foundations.** Invariantes y consistencia del dominio; modelo de datos
-   de la funcionalidad en curso; identidad, integridad, fuentes de verdad, evolución
-   del esquema y restauración.
+4. **Database Foundations.** Visión global y coherente del modelo de datos, con
+   profundidad progresiva y no limitada a la funcionalidad en curso; invariantes y
+   consistencia del dominio; identidad, integridad, fuentes de verdad, evolución del
+   esquema y restauración.
 5. **Backend & API Foundations.** Contratos derivados de los procesos y acordados
    con el frontend; errores, transacciones, idempotencia, concurrencia y auditoría;
    una implementación canónica por cálculo.
