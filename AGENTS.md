@@ -6,6 +6,10 @@ Proyecto de finanzas personales en fase de inicialización. Todavía no hay stac
 
 La coordinación se rige por Watsabi 1.0 desde la instalación global, con `watsabi-lets-orchestrate` como punto de entrada. Este archivo no reproduce sus reglas, roles, delegación, autorizaciones ni verificación; solo recoge lo específico de MyFinanzas Next y las decisiones aprobadas que afectan al repositorio.
 
+## Metodología
+
+`METHODOLOGY.md` define cómo se recorre el producto desde los requisitos hasta la implementación y la validación: artefactos, dominios, procesos, SPEC y trazabilidad. No sustituye a Watsabi ni al catálogo de requisitos.
+
 ## Datos
 
 - Prohibido publicar datos financieros reales.
