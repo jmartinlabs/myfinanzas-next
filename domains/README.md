@@ -12,15 +12,15 @@ Semilla v0 (2026-12-11). Los dominios son **candidatos** y sus límites permanec
 | --- | --- | --- | --- | --- | --- |
 | **Ciclos** | Tiempo financiero: maestro, asignación por fecha, ventana de modificación, fecha del sistema y última actividad | `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.LastActivity` | Asignación de ciclo, ventana, última actividad | Todos los hechos; validación | `CIC-012..019`, `CIC-021`, `CIC-023` |
 | **Validación** | Acto de validar y revalidar: estados, historial, motivo, marca pendiente | `Validation.ValidateCycle`, `Validation.MarkPending` | Estado de validación | Consume todos los dominios | `CIC-001..011`, `CIC-022` |
-| **Saldos** | Cuentas y posición: naturaleza, apertura, posición viva, ausencia y cero, desactivación | `Balances.CurrentPosition`, `Balances.PositionAtDate`, `Balances.Deactivate` | Posición actual y a fecha | Movimientos (lectura), Planificación, Informes | `SAL-001..004`, `SAL-006..013` |
+| **Saldos** | Cuentas y posición: naturaleza, apertura, posición viva, ausencia y cero, desactivación | `Balances.Manage`, `Balances.CurrentPosition`, `Balances.PositionAtDate`, `Balances.Deactivate` | Posición actual y a fecha | Movimientos (lectura), Planificación, Informes | `SAL-001..004`, `SAL-006..013` |
 | **Inversiones** | Flujos de inversión, valoraciones por activo, capital anterior, presencia, resultado y rentabilidad | `Investments.AssetValuationAtDate`, `Investments.Result` | Valoración, presencia, resultado, rentabilidad | Referencias, Saldos, Movimientos | `MOV-011`, `SAL-014`, `INF-013` |
-| **Movimientos** | Hecho económico: identidad, fecha, importe, tipo, estado, corrección, anulación, duplicados, relaciones y registro coordinado | `Movements.Register`, `Movements.Correct`, `Movements.Annull`, `Movements.DetectPossibleDuplicate` | Detección de duplicados; mecánica de estados | Todos | `MOV-001..009`, `MOV-011..016`, `MOV-018`, `MOV-021..024` |
+| **Movimientos** | Hecho económico: identidad, fecha, importe, tipo, estado, corrección, anulación, duplicados, relaciones y registro coordinado | `Movements.Register`, `Movements.Correct`, `Movements.Annull`, `Movements.Confirm`, `Movements.DetectPossibleDuplicate` | Detección de duplicados; mecánica de estados | Todos | `MOV-001..009`, `MOV-011..016`, `MOV-018`, `MOV-021..024` |
 | **Gastos** | Reconocimiento del gasto, capacidad devuelta, reposición, gasto neto por clasificación | `Expenses.NetByClassification`, `Expenses.ReturnCapacity`, `Expenses.ReplenishPending` | Gasto neto, capacidad devuelta, pendiente de reponer | Clasificación, Movimientos, Análisis, Planificación | `MOV-008` (parte), `MOV-017`, `MOV-019`, `MOV-020`, `CMP-004`, `INF-010` |
 | **Gastos compartidos** | Participantes, recuperaciones, reducción proporcional, ajuste y reembolso | `SharedExpenses.ParticipantPending`, `SharedExpenses.AdjustShare` | Pendiente por participante, exceso, reparto al céntimo | Gastos, Movimientos, Referencias | `CMP-001..009` |
 | **Anticipos** | Anticipo, recuperación y pendiente vivo | `Advances.Pending` | Pendiente de anticipo | Movimientos, Saldos | `ANT-001..005` |
-| **Clasificación** | Categorías y subcategorías: jerarquía, ciclo de vida y reclasificación histórica | `Classification.Deactivate` | — | Gastos, Informes | `CLA-001..005`, `CLA-008..010`, `CLA-013` |
-| **Referencias** | Maestro genérico: identidad, ciclo de vida y exigencia por tipo | `References.Validate`, `References.Deactivate` | — | Movimientos, Inversiones, Colectivos | `REF-001`, `REF-003..006`, `REF-009..015` |
-| **Planificación** | Partidas D′, presupuestos, ciclo de vida, generación de pendientes, consumo e indicadores | `Planning.PartidaConsumption`, `Planning.SuggestAmount` | Consumo, sugerencia `P/N` | Movimientos, Saldos, Deudas, Ciclos | `CLA-006`, `CLA-007`, `PLA-001..010` |
+| **Clasificación** | Categorías y subcategorías: jerarquía, ciclo de vida y reclasificación histórica | `Classification.Manage`, `Classification.Deactivate` | — | Gastos, Informes | `CLA-001..005`, `CLA-008..010`, `CLA-013` |
+| **Referencias** | Maestro genérico: identidad, ciclo de vida y exigencia por tipo | `References.Manage`, `References.Validate`, `References.Deactivate` | — | Movimientos, Inversiones, Gastos compartidos, Anticipos | `REF-001`, `REF-003..006`, `REF-009..015` |
+| **Planificación** | Partidas D′, presupuestos, ciclo de vida, generación de pendientes, consumo e indicadores | `Planning.ManagePartida`, `Planning.PartidaConsumption`, `Planning.SuggestAmount` | Consumo, sugerencia `P/N` | Movimientos, Saldos, Deudas, Ciclos | `CLA-006`, `CLA-007`, `PLA-001..010` |
 | **Deudas** | Maestro, capital pendiente, cuotas y amortización extraordinaria | `Debts.OutstandingPrincipal` | Capital pendiente | Planificación, Movimientos, Informes | `DEU-001..010` |
 | **Nómina** | Pagas, asociación 1:1, neto, derivados fiscales y año fiscal | `Payroll.NetAndDerived` | Neto, derivados, acumulado fiscal | Movimientos, Ciclos, Planificación, Informes | `NOM-001..011`, `NOM-014` |
 | **Análisis financiero** | Cobertura, agregación, neteo agregado, flujo bancario, colchón y vistas | `Analysis.BankFlow`, `Analysis.CoverageMonths` | Flujo bancario, meses de cobertura | Consume todos | `INF-002..017` |
@@ -29,9 +29,19 @@ Las capacidades son **propuestas iniciales**; su granularidad e identificadores 
 
 ## Transversales
 
-- **Convenciones comunes:** identidad estable e inmutable; distinción entre ausencia, `No disponible` y cero; precisión monetaria; atomicidad y rechazo íntegro; ciclo de vida sin borrado; conservación histórica; bloqueo por dependencias activas.
-- **Responsabilidades técnicas:** fecha civil y zona horaria; transaccionalidad; errores; representación de importes y fechas.
-- **No se crea `Shared`.** Las reglas financieras nunca viven en un cajón transversal; cada cálculo tiene su dominio propietario.
+Convenciones comunes, solo nombradas y referenciadas:
+
+- Identidad estable: `SAL-001`, `CLA-002`, `REF-003`, `MOV-001`, `CIC-018`, `DEU-001`, `PLA-001`, `NOM-001`.
+- Ausencia y cero: `SAL-013`.
+- Precisión monetaria: `SAL-010`.
+- Atomicidad: `MOV-015`, `CIC-019`, `CLA-013`, `PLA-002`, `REF-013`.
+- Ciclo de vida sin borrado: `SAL-011`, `CLA-010`, `REF-005`, `REF-006`, `PLA-001`, `DEU-009`.
+- Conservación histórica: `CLA-008`, `REF-010`, `SAL-012`.
+- Dependencias activas: `SAL-011`, `CLA-010`, `PLA-001`, `ANT-004`, `DEU-009`.
+
+Responsabilidades técnicas: fecha civil y zona horaria (`CIC-021`, `MOV-002`), transaccionalidad, errores, representación de importes y fechas (`SAL-010`).
+
+No se crea `Shared`. Ningún cálculo o regla financiera se aloja aquí; cada uno tiene su dominio propietario.
 
 ## Fronteras abiertas
 

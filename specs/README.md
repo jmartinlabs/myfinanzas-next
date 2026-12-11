@@ -22,6 +22,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Deudas | Propietario | Gestionar deuda, cuotas y amortizaciones | `PF-013` | `DEU-001..010` | Pendiente |
 | Nómina | Propietario | Registrar pagas y asociar ingresos | `PF-014` | `NOM-001..011`, `NOM-014` | Pendiente |
 | Validación de ciclos | Propietario | Revisar y validar un ciclo | `PF-015` | `CIC-001..011`, `CIC-022` | Pendiente |
+| Gestión de maestros | Propietario | Crear, editar, reorganizar, retirar y reactivar maestros | `PF-016` | `SAL-001..004`, `SAL-011`, `SAL-012`, `CLA-002`, `CLA-005`, `CLA-008..010`, `REF-003..006`, `REF-014`, `REF-015`, `PLA-001`, `PLA-002` | Pendiente |
 | Revisión y pendientes | Propietario | Consultar la vista transversal de pendientes | — | `MOV-023`, `INF-014` | Pendiente |
 | Informes | Propietario | Consultar GRE, flujo, patrimonio y cobertura | — | `INF-002..017` | Pendiente |
 
