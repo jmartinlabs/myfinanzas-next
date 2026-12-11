@@ -51,7 +51,7 @@ Las nóminas nuevas no admiten introducción manual de neto; su importe neto se 
 - [x] Revisado y aprobado por el propietario
 
 ## NOM-009 — Paga nueva sin ingreso asociado
-Una paga nueva que todavía no tiene un movimiento de ingreso asociado carece de neto y no está disponible como referencia para el pronóstico; este estado es válido y no equivale a un neto de cero euros.
+Una paga nueva que todavía no tiene un movimiento de ingreso asociado carece de neto y no está disponible como referencia salarial basada en neto; este estado es válido y no equivale a un neto de cero euros.
 
 - [x] Revisado y aprobado por el propietario
 
