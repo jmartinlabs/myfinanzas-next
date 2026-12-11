@@ -53,7 +53,7 @@ No pertenecen a este dominio:
 - **Análisis financiero:** consume categorías, subcategorías y su estado para consultas e informes históricos en vivo (`CLA-001`, `CLA-008`, `CLA-010`).
 - **Validación** *(ola 5)*: recibe notificación cuando un cambio estructural sobre una entidad utilizada impacta financieramente en ciclos validados (`CLA-008`, `CIC-007`..`CIC-010`).
 - **Planificación** *(unidad 1.5)*: mantiene `Partida` como concepto independiente fuera de este dominio (`CLA-001`, `CLA-006`, `CLA-007`) y aporta posibles dependencias activas frente a la desactivación (`CLA-010`).
-- **Procesos relacionados** *(unidad 1.5, sin documento de proceso en esta unidad)*: `PF-003` (*Registrar un movimiento*) y `PF-016` (*Gestionar maestros*).
+- **Proceso relacionado:** `PF-003` (*Registrar un movimiento*); la gestión de maestros se cubre con las capacidades del dominio.
 
 ## Decisiones de diseño
 

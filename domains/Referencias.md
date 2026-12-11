@@ -54,7 +54,7 @@ No pertenecen a este dominio:
 - **Clasificación:** es ortogonal a Referencias; la exigencia de `Referencia` no depende de `Categoría` ni `Subcategoría` y los cambios en Clasificación no invalidan referencias históricas (`REF-001`, `REF-010`, `REF-011`).
 - **Análisis financiero:** consume el maestro y los vínculos para vistas y consultas históricas en vivo (`REF-009`, `REF-010`).
 - **Validación** *(ola 5)*: recibe la coordinación cuando una corrección de movimiento con impacto en `Referencia` afecta a ciclos validados (`REF-010`, `REF-013`).
-- **Procesos relacionados** *(sin documento de proceso en esta unidad; unidades 1.5 / 2.1)*: `PF-003` (*Registrar un movimiento*) y `PF-016` (*Gestionar maestros*).
+- **Proceso relacionado:** `PF-003` (*Registrar un movimiento*); la gestión de maestros se cubre con las capacidades del dominio.
 
 ## Decisiones de diseño
 

@@ -57,7 +57,7 @@ No pertenecen a este dominio:
 - **Planificación:** verifica el uso exclusivo de un Saldo como destino de partida antes de permitir su desactivación (`SAL-011`, `PLA-009`).
 - **Inversiones** *(unidad 5.5)*: aporta las operaciones de inversión que fijan la naturaleza (`SAL-012`) y la posición agregada de `Cartera de inversión` (`Investments.PortfolioPositionAtDate`, `SAL-007`/`SAL-008` en su parte de cartera y `SAL-014`); Saldos la consume y no re-suma valoraciones.
 - **Análisis financiero:** consume la posición de los saldos, la pertenencia a `Liquidez` y `Bolsa`, y respeta la exclusión de `Exterior` (`SAL-002`, `SAL-004`, `SAL-013`).
-- **Procesos relacionados** *(unidad 1.5, sin documento de proceso en esta unidad)*: `PF-001` (*Iniciar el seguimiento*) y `PF-016` (*Gestionar maestros*).
+- **Puesta en marcha y maestros:** la configuración inicial se rige por la Guía Operativa y la migración de datos; la gestión de saldos se cubre con `Balances.Create`, `Balances.Update` y `Balances.SetStatus`.
 
 ## Decisiones de diseño
 

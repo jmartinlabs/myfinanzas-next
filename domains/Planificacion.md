@@ -1,16 +1,17 @@
 # Dominio: Planificación
 
-**Estado:** Profundización parcial ola 1 (bloque 2), unidad 1.5 (maestro de `Partida`).
+**Estado:** Profundización parcial ola 1 (bloque 2), unidad 1.5 (maestro de Partida presupuestaria).
+**Nomenclatura:** «Partida presupuestaria» es el nombre funcional; «Partida» la abreviatura; `BudgetItem` el nombre técnico. El catálogo usa «Partida» como abreviatura.
 **Requisitos cubiertos en esta unidad:** `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002`.
 **Fuera de alcance (diferido a ola 4):** `PLA-003`..`PLA-011` (consumo neto, modalidades operativas, presupuestos y ciclo de vida de la planificación, gastos previstos, sugerencia `P/N`, generación de pendientes, exclusividad de destino, indicadores de seguimiento y borrador anticipado).
 
 ## Propósito
 
-Proveer el maestro único de `Partida`s según el modelo **D′** con identidad única, estable e inmutable, independencia absoluta respecto de la clasificación económica, comportamientos diferenciados (`Single`, `Padre`, `Hija`), ciclo de vida sin borrado físico y separación explícita entre el maestro de `Partida`s y la planificación por ciclo (diferida a ola 4).
+Proveer el maestro único de Partidas presupuestarias (`Partida`, `BudgetItem`) según el modelo **D′** con identidad única, estable e inmutable, independencia absoluta respecto de la clasificación económica, comportamientos diferenciados (`Single`, `Padre`, `Hija`), ciclo de vida sin borrado físico y separación explícita entre el maestro de Partidas presupuestarias y la planificación por ciclo (diferida a ola 4).
 
 ## Entidades y conceptos del dominio
 
-- **Partida:** entidad del maestro único de planificación con identidad única, estable e inmutable (nunca reutilizada), `Nombre` obligatorio editable (no actúa como clave identificativa), `Estado` (`Activa` o `Inactiva`) y comportamiento dentro del modelo **D′** (`Single`, `Padre` o `Hija`), con relación `Padre`–`Hija` gestionada en Planificación cuando aplica. No tiene vínculo jerárquico con `Categoría` ni `Subcategoría` (`CLA-006`, `PLA-001`).
+- **Partida presupuestaria** (abreviatura `Partida`; nombre técnico `BudgetItem`): entidad del maestro único de planificación con identidad única, estable e inmutable (nunca reutilizada), `Nombre` obligatorio editable (no actúa como clave identificativa), `Estado` (`Activa` o `Inactiva`) y comportamiento dentro del modelo **D′** (`Single`, `Padre` o `Hija`), con relación `Padre`–`Hija` gestionada en Planificación cuando aplica. No tiene vínculo jerárquico con `Categoría` ni `Subcategoría` (`CLA-006`, `PLA-001`).
 - **Comportamientos del modelo D′ (`CLA-006`):**
   - `Single`: recibe financiación y admite consumo directo.
   - `Padre`: recibe financiación y agrega el consumo de sus hijas, sin consumo directo.
@@ -32,9 +33,10 @@ Proveer el maestro único de `Partida`s según el modelo **D′** con identidad 
 
 | ID | Capacidad | Descripción breve | Requisitos |
 | --- | --- | --- | --- |
-| `Planning.DefinePartida` | Definir o editar Partida | Alta y edición estructural en el maestro único (nombre obligatorio, comportamiento D′ y relación `Padre`–`Hija` cuando aplique); advertencia no bloqueante por duplicados y rechazo íntegro de datos inválidos o padres inexistentes/inactivos. | `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002` |
-| `Planning.SetPartidaStatus` | Gestionar estado de Partida | Transición entre `Activa` e `Inactiva` sin borrado físico ni fusión: bloqueo por `Hija`s activas o dependencias activas al desactivar, bloqueo por `Padre` inactivo al reactivar y ausencia de reactivación en cascada. | `PLA-001`, `PLA-002` |
-| `Planning.PartidaConsumption` *(planificada, ola 4)* | Calcular consumo de Partida | Diferida a ola 4 (`PLA-003` fuera de alcance en esta unidad). | `PLA-003` *(ola 4)* |
+| `Planning.CreateBudgetItem` | Crear Partida presupuestaria | Alta en el maestro único con nombre obligatorio, comportamiento D′ y relación `Padre`–`Hija` cuando aplique; advertencia no bloqueante por duplicados y rechazo íntegro de datos inválidos o padres inexistentes/inactivos. | `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002` |
+| `Planning.UpdateBudgetItem` | Editar Partida presupuestaria | Edición de nombre, comportamiento D′ o padre conservando la identidad; advertencia no bloqueante por duplicados y rechazo íntegro; el cambio de significado económico exige una nueva Partida (`PLA-001`). | `CLA-006`, `PLA-001`, `PLA-002` |
+| `Planning.SetBudgetItemStatus` | Gestionar estado de Partida | Transición entre `Activa` e `Inactiva` sin borrado físico ni fusión: bloqueo por `Hija`s activas o dependencias activas al desactivar, bloqueo por `Padre` inactivo al reactivar y ausencia de reactivación en cascada. | `PLA-001`, `PLA-002` |
+| `Planning.BudgetItemConsumption` *(planificada, ola 4)* | Calcular consumo de Partida | Diferida a ola 4 (`PLA-003` fuera de alcance en esta unidad). | `PLA-003` *(ola 4)* |
 | `Planning.SuggestAmount` *(planificada, ola 4)* | Sugerir importe `P/N` | Diferida a ola 4 (`PLA-006` fuera de alcance en esta unidad). | `PLA-006` *(ola 4)* |
 | `Planning.ManageAdvanceDraft` *(planificada, ola 4)* | Gestionar borrador anticipado | Diferida a ola 4 (`PLA-011` fuera de alcance en esta unidad). | `PLA-011` *(ola 4)* |
 | `Planning.ResolveAdvanceDraft` *(planificada, ola 4)* | Resolver borrador anticipado | Diferida a ola 4 (`PLA-011` fuera de alcance en esta unidad). | `PLA-011` *(ola 4)* |
@@ -56,20 +58,21 @@ No pertenecen a este dominio:
 
 - **Clasificación:** `Partida` es totalmente independiente de `Categoría` y `Subcategoría` (`CLA-006`); ambos maestros coexisten sin jerarquía compartida.
 - **Movimientos** *(ola 2)*: admite imputación opcional de `Partida` exclusivamente en `Gasto` (`CLA-006`, `MOV-008`) y aporta dependencias activas frente a la desactivación (`PLA-001`).
-- **Ciclos:** provee la frontera temporal del primer ciclo en el arranque (`PF-001`); la planificación por ciclo y el borrador anticipado quedan diferidos a la ola 4.
-- **Saldos:** comparte el flujo de arranque (`PF-001`) y el ciclo de vida de maestros (`PF-016`); las reglas de destino exclusivo (`PLA-009`) quedan diferidas a la ola 4.
-- **Deudas** *(ola 5)*: define las reglas de vinculación con `Partida` (`CLA-006`, `DEU`).
-- **Procesos relacionados:** `PF-001` (*Iniciar el seguimiento*) y `PF-016` (*Gestionar maestros*).
+- **Ciclos:** provee la frontera temporal del seguimiento (`CIC-012`, `CIC-016`); la planificación por ciclo y el borrador anticipado quedan diferidos a la ola 4.
+- **Saldos:** comparte el ciclo de vida de maestros y las reglas de destino exclusivo (`PLA-009`, ola 4).
+- **Deudas** *(ola 5)*: define las reglas de vinculación con Partida presupuestaria (`CLA-006`, `DEU`).
+- **Puesta en marcha:** se rige por la Guía Operativa y la migración de datos, fuera del Process Map.
 
 ## Decisiones de diseño
 
 - Acotar `Planificacion.md` en la unidad 1.5 al maestro de `Partida`s (`CLA-006`, `CLA-007`, `PLA-001`, `PLA-002`), dejando las capacidades de presupuestos, consumo, indicadores y borrador anticipado declaradas como planificadas para la ola 4 sin adelantar sus reglas.
-- Separar `Planning.DefinePartida` y `Planning.SetPartidaStatus` por intención funcional explícita, en coherencia con el Domain Map y sin un genérico `Manage`.
-- Mantener `Partida` completamente desacoplada de la jerarquía `Categoría` → `Subcategoría` (`CLA-006`).
+- Separar `Planning.CreateBudgetItem`, `Planning.UpdateBudgetItem` y `Planning.SetBudgetItemStatus` por intención funcional explícita, en coherencia con el Domain Map y sin un genérico `Manage`.
+- Adoptar «Partida presupuestaria» como nombre funcional, «Partida» como abreviatura y `BudgetItem` como nombre técnico.
+- Mantener Partida presupuestaria completamente desacoplada de la jerarquía `Categoría` → `Subcategoría` (`CLA-006`).
 
 ## Invariantes (por referencia)
 
-- Atributos propios de `Partida`, independencia de Clasificación, imputación opcional exclusiva en `Gasto` y semántica del modelo D′ (`Single`, `Padre`, `Hija`): `CLA-006`.
+- Atributos propios de Partida presupuestaria, independencia de Clasificación, imputación opcional exclusiva en `Gasto` y semántica del modelo D′ (`Single`, `Padre`, `Hija`): `CLA-006`.
 - Maestro único sin duplicación y separación entre maestro y reglas operativas de planificación/consumo: `CLA-007`.
 - Identidad estable e inmutable, nombre editable no clave, ciclo de vida sin borrado ni fusión, restricciones `Padre`–`Hija` y dependencias activas, y cambio de significado económico: `PLA-001`.
 - Rechazo íntegro de operaciones inválidas o incompletas y advertencia no bloqueante ante nombres duplicados: `PLA-002`.
