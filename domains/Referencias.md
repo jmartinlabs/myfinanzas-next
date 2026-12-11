@@ -29,7 +29,7 @@ Proveer un maestro transversal genérico de `Referencia` para identificar expedi
 | `References.Create` | Crear Referencia | Alta de `Referencia` genérica con identidad estable, `Nombre` obligatorio y estado inicial `Activa` (desde maestros o integrada en el registro de movimientos); aviso no bloqueante por duplicado y rechazo íntegro de datos inválidos. | `REF-001`, `REF-003`, `REF-004`, `REF-013`, `REF-014`, `REF-015` |
 | `References.Rename` | Renombrar Referencia | Cambio de `Nombre` conservando identidad estable y reflejo en vivo sin alterar hechos ni ciclos validados; aviso no bloqueante por duplicado y rechazo íntegro. | `REF-003`, `REF-010`, `REF-013`, `REF-015` |
 | `References.SetStatus` | Gestionar estado de la Referencia | Transición entre `Activa` e `Inactiva` sin borrado físico ni creación o modificación de hechos; exclusión de nuevas selecciones en `Inactiva` preservando consultas, vínculos históricos y operaciones derivadas —incluidas recuperaciones pendientes de anticipos o gastos compartidos— o sobre activos existentes permitidas. | `REF-004`, `REF-005`, `REF-006`, `REF-010`, `REF-013` |
-| `References.Validate` | Validar Referencia en Movimiento | Comprobación de existencia en maestro, cardinalidad `0..1`, estado vigente (con sus excepciones de herencia, conservación y activo existente), compatibilidad con `Tipo` y `Subtipo` y protección frente a derivadas activas; rechazo íntegro. | `REF-009`, `REF-011`, `REF-012`, `REF-013` |
+| `References.ValidateLink` | Validar vínculo de Referencia | Comprobación, desde Referencias, de existencia en el maestro, cardinalidad `0..1`, estado vigente (con sus excepciones de selección y herencia) y compatibilidad con `Tipo` y `Subtipo`; rechazo íntegro. No valida la corrección del Movimiento ni la existencia del activo de inversión: se rigen por Movimientos (`MOV-014`) e Inversiones. | `REF-009`, `REF-011`, `REF-012`, `REF-013` |
 | `References.GetUsage` | Consultar uso de Referencia | Consulta por identidad estable de los movimientos vinculados (`Activo`s, `Pendiente`s y `Anulado`s) sin mezclar importes de tipos de movimiento distintos en un mismo total. | `REF-009`, `REF-010` |
 
 ## Propiedad de cálculos
@@ -41,12 +41,12 @@ No pertenecen a este dominio:
 - El tratamiento económico de los movimientos, su ciclo de estados y su corrección (`MOV-014`), que pertenecen a **Movimientos**.
 - El pendiente vivo de anticipos (`Advances.Pending`, `ANT-001`..`ANT-005`), que pertenece a **Anticipos**.
 - El pendiente por participante, el exceso y el reparto al céntimo (`SharedExpenses.ParticipantPending`, `SharedExpenses.AdjustShare`, `CMP-001`..`CMP-009`), que pertenecen a **Gastos compartidos**.
-- Las valoraciones manuales por activo (`Cartera` + `Referencia`) y la posición agregada de cartera (`Investments.AssetValuationAtDate`, `Investments.PortfolioPositionAtDate`, `SAL-014`, `MOV-011`), que pertenecen a **Inversiones**.
+- Las valoraciones manuales por activo (`Cartera` + `Referencia`), la existencia de activos de inversión y la posición agregada de cartera (`Investments.AssetValuationAtDate`, `Investments.PortfolioPositionAtDate`, `SAL-014`, `MOV-011`), que pertenecen a **Inversiones**.
 - La advertencia y el marcado de ciclos validados afectados por correcciones (`CIC-007`..`CIC-011`, `CIC-023`), que pertenecen a **Validación** (ola 5).
 
 ## Relaciones con otros dominios y procesos
 
-- **Movimientos:** vincula hasta una `Referencia` (`0..1`) por identidad estable, invoca `References.Validate` en altas y correcciones y habilita el alta integrada (`References.Create`) en flujos con selección (`REF-009`, `REF-011`, `REF-012`, `REF-014`).
+- **Movimientos:** vincula hasta una `Referencia` (`0..1`) por identidad estable, invoca `References.ValidateLink` en altas y correcciones, habilita el alta integrada (`References.Create`) en flujos con selección y deja en `MOV-014` la corrección y la protección de la Referencia con derivadas activas (`REF-009`, `REF-011`, `REF-012`, `REF-014`).
 - **Anticipos:** utiliza la `Referencia` obligatoria del `Anticipo` y su herencia en `Recuperación de anticipo`, manteniendo operativas las recuperaciones aunque la `Referencia` pase a `Inactiva` (`REF-005`, `REF-011`, `REF-012`).
 - **Gastos compartidos:** utiliza la `Referencia` obligatoria del `Gasto compartido` y su herencia en `Recuperación de gasto compartido` y `Reembolso a participante`, sin impedirlos tras desactivación (`REF-005`, `REF-011`, `REF-012`).
 - **Gastos:** hereda en `Devolución de gasto` y `Reposición de fondos` la `Referencia` del gasto original cuando exista (`REF-005`, `REF-011`, `REF-012`).
@@ -59,9 +59,9 @@ No pertenecen a este dominio:
 ## Decisiones de diseño
 
 - Mantener `Referencia` como maestro genérico único (sin `Tipo` ni fichas específicas), dejando las reglas operativas y los cálculos propios en **Movimientos**, **Anticipos**, **Gastos compartidos** e **Inversiones** (`REF-001`, `REF-004`; `REF-002`, `REF-007` y `REF-008` retirados).
-- Separar `References.Create`, `References.Rename`, `References.SetStatus`, `References.Validate` y `References.GetUsage` por intención funcional explícita, en coherencia con el Domain Map y sin un genérico `Manage`.
+- Separar `References.Create`, `References.Rename`, `References.SetStatus`, `References.ValidateLink` y `References.GetUsage` por intención funcional explícita, en coherencia con el Domain Map y sin un genérico `Manage`.
 - Unificar desactivación y reactivación en `References.SetStatus` como transiciones de estado sin borrado físico ni creación o modificación de hechos (`REF-005`, `REF-006`).
-- Centralizar en `References.Validate` la comprobación de exigencia, compatibilidad, cardinalidad y vigencia para evitar duplicación de reglas en **Movimientos** (`REF-009`, `REF-011`, `REF-012`).
+- Centralizar en `References.ValidateLink` la comprobación de exigencia, compatibilidad, cardinalidad y vigencia desde Referencias, sin duplicar la corrección de Movimientos (`MOV-014`) ni la existencia de activos de Inversiones (`REF-009`, `REF-011`, `REF-012`).
 - Exponer en `References.GetUsage` los movimientos vinculados por estado sin agregar importes heterogéneos, preservando a Referencias libre de cálculos económicos (`REF-009`).
 
 ## Invariantes (por referencia)
