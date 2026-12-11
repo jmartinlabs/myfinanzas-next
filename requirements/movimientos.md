@@ -134,10 +134,10 @@ En listados y vistas de detalle, todo `Gasto` con `Subtipo = Reponible` muestra 
 
 ## MOV-021 — Estados del Movimiento (`Pendiente`, `Activo`, `Anulado`), acciones y efectos
 Todo Movimiento posee uno de tres estados: `Pendiente`, `Activo` o `Anulado`. El estado es informativo y nunca se edita directamente:
-- **Nacimiento:** todo Movimiento registrado directamente por el usuario nace en estado `Activo`; únicamente las `Transferencia`s ordinarias generadas al confirmar una planificación nacen en estado `Pendiente` (`PLA-008`).
+- **Nacimiento:** todo Movimiento registrado directamente por el usuario nace en estado `Activo`; únicamente las `Transferencia`s ordinarias generadas al confirmar una planificación (`PLA-008`) y las `Transferencia`s ordinarias o `Anticipo`s generados como aún no ejecutados mediante registro coordinado (`MOV-024`) nacen en estado `Pendiente`.
 - **Efectos financieros:** únicamente los Movimientos en estado `Activo` producen efectos financieros (saldos `SAL-007`/`SAL-008`, `GRE`, consumo `PLA-003`, informes `INF-005`/`INF-006` y fecha de última actividad `CIC-021`). Los Movimientos `Pendiente` y `Anulado` carecen de efecto financiero.
 - **Acciones sobre `Pendiente`:** en cuanto a operaciones de ciclo de vida y efecto económico, admite exclusivamente **Confirmar** (`Pendiente -> Activo`) y **Anular** (`Pendiente -> Anulado`, irreversible); además admite activar o desactivar la marca opcional no financiera `Pendiente de revisar` (`MOV-023`), sin alterar sus efectos ni su ausencia de impacto financiero.
-  - **Confirmar** abre el formulario de confirmación con los datos conocidos prerrellenados (incluyendo el `Saldo Destino` vinculado a la planificación y no editable como relación de origen) para revisar y ajustar `Saldo Origen`, `Fecha` bancaria real, `Importe` y `Concepto`, aplicando íntegramente las validaciones ordinarias de Movimientos (`MOV-002` fecha no futura, `MOV-009`, `MOV-012`, `MOV-015`, `CIC-023`) y exigiendo que la `Fecha` bancaria real pertenezca al ciclo de la planificación origen (`CIC-016`, `PLA-008`).
+  - **Confirmar** abre el formulario de confirmación con los datos conocidos prerrellenados (en los procedentes de planificación, incluyendo el `Saldo Destino` vinculado a la planificación y no editable como relación de origen) para revisar y ajustar `Saldo Origen`, `Fecha` bancaria real, `Importe` y `Concepto`, aplicando íntegramente las validaciones ordinarias de Movimientos (`MOV-002` fecha no futura, `MOV-009`, `MOV-012`, `MOV-015`, `CIC-023`) y, cuando procedan de una planificación (`PLA-008`), exigiendo que la `Fecha` bancaria real pertenezca al ciclo de la planificación origen (`CIC-016`).
   - **Anular** pasa el Movimiento a `Anulado` de forma irreversible (`MOV-013`), conservando sus datos y relaciones de origen (`MOV-022`), sin efecto financiero ni marca `Pendiente de revisión` (`CIC-010`).
 - **Presentación:** los Movimientos `Pendiente` se muestran en los listados operativos de `MOV` con su estado diferenciado; los `Anulado`s se consultan mediante el filtro «Incluir anulados» (`MOV-013`).
 
@@ -161,6 +161,13 @@ Todo `Movimiento` en estado `Pendiente` o `Activo` admite una marca opcional `Pe
   - La anulación lógica irreversible (`MOV-013`) deja el `Movimiento` `Anulado` en solo lectura (no admite activar ni desactivar la marca tras la anulación) y lo excluye de la vista transversal de pendientes (`INF-014`).
   - Las discrepancias detectadas en la comprobación manual frente a los saldos bancarios o capitales pendientes se resuelven exclusivamente mediante las operaciones existentes de alta, corrección (`MOV-014`) y anulación (`MOV-013`) dentro de la ventana `CIC-023`, sin movimientos artificiales de ajuste o regularización.
 - **Relación con informes (`INF`):** los informes financieros computan todos los movimientos `Activo`s con independencia de esta marca; además, los movimientos marcados como `Pendiente de revisar` (excluidos `Anulado`s) alimentan en vivo el bloque correspondiente de la vista transversal de pendientes (`INF-014`).
+
+- [x] Revisado y aprobado por el propietario
+
+## MOV-024 — Registro coordinado de gasto y financiación
+El registro de un `Gasto` (`MOV-008`) permite generar de forma opcional y atómica, en la misma operación, su financiación asociada mediante una `Transferencia` ordinaria o un `Anticipo` (`MOV-009`, con `Referencia` obligatoria cuando sea `Anticipo`) por el importe elegido por el usuario, sin crear entidades adicionales, tablas puente ni motores de reparto:
+- **Nacimiento y atomicidad:** el `Gasto` nace en estado `Activo` (`MOV-021`) y la `Transferencia` (ordinaria o `Anticipo`) nace en estado `Activo` si ya está ejecutada, o en estado `Pendiente` (`MOV-021`) si aún no se ha ejecutado; si alguna validación falla (`MOV-015`, `CIC-023`), se rechaza la operación íntegra sin crear ninguno de los dos movimientos.
+- **Sin efecto financiero hasta la confirmación:** mientras la `Transferencia` o `Anticipo` permanezca en estado `Pendiente`, carece de efecto financiero alguno (saldos `SAL-007`/`SAL-008`, `ANT`, `PLA`, `INF`), aparece en la vista transversal de pendientes (`INF-014`) y sigue íntegramente el ciclo de vida de `Confirmar` (`Pendiente -> Activo`) y `Anular` (`Pendiente -> Anulado`) definido en `MOV-021`.
 
 - [x] Revisado y aprobado por el propietario
 

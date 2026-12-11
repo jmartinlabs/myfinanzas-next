@@ -35,7 +35,7 @@ Se conserva únicamente el historial inmutable de los actos de validación y rev
 - [x] Revisado y aprobado por el propietario
 
 ## CIC-007 — Modificación ordinaria de ciclos validados sin reapertura
-Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos; en particular, las altas, modificaciones y anulaciones directas de Movimientos están sujetas a la ventana permitida en `CIC-023`.
+Se permite modificar hechos, clasificación, planificación y parámetros de un ciclo validado por vía ordinaria, sin reapertura ni re-cierre y respetando las reglas de integridad del maestro de ciclos; en particular, las altas, modificaciones y anulaciones directas de Movimientos están sujetas a la ventana permitida en `CIC-023` y la editabilidad de la planificación queda sujeta en todo caso a `PLA-007` (la validación o falta de validación de un ciclo nunca habilita la edición de la planificación de un ciclo finalizado ni de una planificación `Confirmada` de forma irreversible).
 
 - [x] Revisado y aprobado por el propietario
 

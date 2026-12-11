@@ -75,7 +75,7 @@ A partir de los datos de la paga y su neto válido se calculan los derivados sal
 - [x] Revisado y aprobado por el propietario
 
 ## NOM-014 — Seguimiento fiscal anual
-El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retenciones practicadas, tipo efectivo de retención, deducciones no IRPF y neto acumulado de todas las ordinarias y bonus del ejercicio. Distingue los datos reales de las previsiones y sirve como fuente para el pronóstico (`NOM-012`), sin duplicar cálculos.
+El sistema mantiene un seguimiento fiscal anual con devengo, base IRPF, retenciones practicadas, tipo efectivo de retención, deducciones no IRPF y neto acumulado de todas las ordinarias y bonus reales del ejercicio, sin incluir previsiones ni simulaciones. Si en el futuro se aprobara un pronóstico salarial (`NOM-012`, actualmente aplazado como mejora futura no vigente), podrá apoyarse en este seguimiento como fuente sin duplicar cálculos.
 
 - [x] Revisado y aprobado por el propietario
 

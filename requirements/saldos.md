@@ -88,3 +88,7 @@ En cada `Cartera de inversión`, sus activos se derivan sin maestro independient
 ### SAL-005 — Valores iniciales en alta ordinaria y preservación en edición
 - **Motivo:** Decisión del propietario, revisión de Saldos, 2026-12-09: los valores predeterminados de los campos pasan al diseño; la regla financiera de no rellenar ausencias con cero ni con la fecha actual se conserva en `SAL-006` y `SAL-013`.
 - **Sustituto:** `SAL-006`, `SAL-013`.
+
+### Atributo `Objetivo (€)` en Saldos (descartado)
+- **Motivo:** Decisión del propietario (`2026-12-11`): `Objetivo (€)` en Saldos queda descartado del catálogo actual; no se añade como atributo de `SAL`.
+- **Sustituto:** —
