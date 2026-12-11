@@ -17,7 +17,7 @@ Delimitar los periodos financieros, proveer la referencia temporal del sistema, 
 
 ## Responsabilidades
 
-- Mantener el maestro cronológico único de ciclos (`CIC-012`, `CIC-018`).
+- Mantener el maestro cronológico de ciclos (`CIC-012`, `CIC-018`).
 - Derivar la fecha de fin y el mes financiado (`CIC-013`, `CIC-014`).
 - Resolver la pertenencia por fecha y el ciclo actual (`CIC-016`, `CIC-021`).
 - Evaluar la ventana de modificación y la fecha de corte (`CIC-023`).

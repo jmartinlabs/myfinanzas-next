@@ -6,20 +6,20 @@
 
 ## Propósito
 
-Estructurar en qué se gasta el dinero mediante una jerarquía única de dos niveles, con identidad estable y conservación histórica en vivo.
+Estructurar la clasificación del gasto conforme a `CLA-001` y `CLA-003`.
 
 ## Entidades y conceptos del dominio
 
-- **Categoría:** entidad de primer nivel (`CLA-004`).
-- **Subcategoría:** unidad de imputación del gasto con identidad, nombre, padre y estado (`CLA-005`).
-- **Jerarquía de dos niveles:** `Categoría` → `Subcategoría` (`CLA-003`).
+- **Categoría:** entidad de clasificación (`CLA-004`).
+- **Subcategoría:** entidad de clasificación con identidad, nombre, padre y estado (`CLA-005`).
+- **Relación de clasificación:** vínculo entre Categoría y Subcategoría (`CLA-003`).
 
 ## Responsabilidades
 
-- Mantener el catálogo único de clasificación (`CLA-001`..`CLA-005`).
-- Garantizar la jerarquía y la derivación de la Categoría (`CLA-003`).
+- Mantener el catálogo de clasificación (`CLA-001`..`CLA-005`).
+- Garantizar la relación Categoría–Subcategoría (`CLA-003`).
 - Conservar el histórico en vivo ante renombrados y reorganizaciones (`CLA-008`, `CLA-009`).
-- Gestionar el ciclo de vida sin borrado ni fusión (`CLA-010`).
+- Gestionar el ciclo de vida (`CLA-010`).
 - Rechazar operaciones inválidas y advertir duplicados (`CLA-013`).
 
 ## Capacidades
@@ -38,7 +38,7 @@ Clasificación **no posee cálculos financieros**. Solo provee la jerarquía y e
 
 - El gasto neto por clasificación es de **Gastos** (`Expenses.NetByClassification`).
 - La agregación e informes por clasificación son de **Análisis financiero**.
-- La Partida presupuestaria es de **Planificación** y es independiente.
+- La Partida presupuestaria es de **Planificación** (`CLA-006`).
 - El marcado de ciclos validados es de **Validación**.
 
 ## Relaciones con otros dominios
@@ -48,7 +48,7 @@ Clasificación **no posee cálculos financieros**. Solo provee la jerarquía y e
 - **Gastos compartidos:** clasificación derivada del gasto original (`CLA-001`).
 - **Análisis financiero:** consultas e informes por clasificación (`CLA-001`, `CLA-008`).
 - **Validación:** impacto financiero de cambios estructurales (`CLA-008`).
-- **Planificación:** Partida presupuestaria independiente (`CLA-001`, `CLA-006`).
+- **Planificación:** Partida presupuestaria (`CLA-006`).
 - **Proceso relacionado:** `PF-003` (*Registrar un movimiento*).
 
 ## Invariantes (por referencia)

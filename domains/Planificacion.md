@@ -7,7 +7,7 @@
 
 ## Propósito
 
-Proveer el maestro único de Partidas presupuestarias (`Partida`, `BudgetItem`) y su relación estructural, separado de la clasificación y de la planificación por ciclo.
+Proveer el maestro de Partidas presupuestarias (`Partida`, `BudgetItem`) y su relación estructural, con relación a la clasificación y a la planificación por ciclo.
 
 ## Entidades y conceptos del dominio
 
@@ -17,9 +17,9 @@ Proveer el maestro único de Partidas presupuestarias (`Partida`, `BudgetItem`) 
 
 ## Responsabilidades
 
-- Mantener el maestro único de Partidas presupuestarias (`CLA-006`, `CLA-007`, `PLA-001`).
-- Garantizar su independencia de la clasificación (`CLA-006`).
-- Gestionar el ciclo de vida sin borrado ni fusión (`PLA-001`).
+- Mantener el maestro de Partidas presupuestarias (`CLA-006`, `CLA-007`, `PLA-001`).
+- Relación con la clasificación (`CLA-006`).
+- Gestionar el ciclo de vida (`PLA-001`).
 - Rechazar operaciones inválidas y advertir duplicados (`PLA-002`).
 - Reservar presupuestos, consumo, indicadores y borrador anticipado para la ola 4 (`PLA-003`..`PLA-011`).
 
@@ -56,6 +56,6 @@ No pertenecen a este dominio:
 ## Invariantes (por referencia)
 
 - Partida presupuestaria y D′: `CLA-006`.
-- Maestro único y separación: `CLA-007`.
+- Maestro y separación: `CLA-007`.
 - Identidad y ciclo de vida: `PLA-001`.
 - Rechazo: `PLA-002`.

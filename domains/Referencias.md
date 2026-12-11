@@ -15,7 +15,7 @@ Proveer un maestro transversal genérico para identificar expedientes o ámbitos
 
 ## Responsabilidades
 
-- Mantener el maestro único y genérico (`REF-001`, `REF-003`, `REF-004`).
+- Mantener el maestro genérico (`REF-001`, `REF-003`, `REF-004`).
 - Renombrar y conservar los vínculos históricos (`REF-010`, `REF-015`).
 - Gestionar el ciclo de vida sin borrado (`REF-005`, `REF-006`).
 - Validar el vínculo con el movimiento (`REF-009`, `REF-011`, `REF-012`).
