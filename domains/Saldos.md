@@ -55,13 +55,6 @@ No pertenecen a este dominio:
 - **Análisis financiero:** posición, liquidez y bolsas (`SAL-004`, `SAL-013`).
 - **Puesta en marcha:** Guía Operativa y migración de datos, fuera del Process Map.
 
-## Decisiones de diseño
-
-- `Exterior`: `SAL-002`.
-- Ciclo de vida en `Balances.SetStatus`: `SAL-011`.
-- Posición de cartera delegada en Inversiones: `SAL-007`/`SAL-008` (2.4), `SAL-014`.
-- Valoraciones en Inversiones: `SAL-014`.
-
 ## Invariantes (por referencia)
 
 - Identidad y naturaleza: `SAL-001`..`SAL-004`.

@@ -53,14 +53,6 @@ La **última actividad** se calcula en Movimientos como `Movements.LastActivity`
 - **Saldos:** frontera inicial del seguimiento (`CIC-016`).
 - **Deudas, Nómina, Inversiones y Análisis financiero:** consumen delimitación, ciclo actual y corte (`CIC-015`, `CIC-021`).
 
-## Decisiones de diseño
-
-- Propiedad del mes financiado: `CIC-014`.
-- Propiedad de la rectificación del inicio: `CIC-017`.
-- Aviso de duración: `CIC-015`.
-- Última actividad: `Movements.LastActivity` (`CIC-021`).
-- Borrador anticipado: Planificación (`PLA-011`).
-
 ## Invariantes (por referencia)
 
 - Creación y fechas: `CIC-012`.

@@ -10,7 +10,7 @@ Estructurar en qué se gasta el dinero mediante una jerarquía única de dos niv
 
 ## Entidades y conceptos del dominio
 
-- **Categoría:** nivel organizativo con identidad, nombre y estado (`CLA-004`).
+- **Categoría:** entidad de primer nivel (`CLA-004`).
 - **Subcategoría:** unidad de imputación del gasto con identidad, nombre, padre y estado (`CLA-005`).
 - **Jerarquía de dos niveles:** `Categoría` → `Subcategoría` (`CLA-003`).
 
@@ -50,14 +50,6 @@ Clasificación **no posee cálculos financieros**. Solo provee la jerarquía y e
 - **Validación:** impacto financiero de cambios estructurales (`CLA-008`).
 - **Planificación:** Partida presupuestaria independiente (`CLA-001`, `CLA-006`).
 - **Proceso relacionado:** `PF-003` (*Registrar un movimiento*).
-
-## Decisiones de diseño
-
-- Cinco capacidades por intención, sin `Manage`.
-- `ChangeParent`: `CLA-009`.
-- `SetStatus`: `CLA-010`.
-- Categoría organizativa: `CLA-004`.
-- Partida presupuestaria independiente: `CLA-006`.
 
 ## Invariantes (por referencia)
 

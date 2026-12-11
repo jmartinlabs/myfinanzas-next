@@ -46,19 +46,12 @@ No pertenecen a este dominio:
 
 ## Relaciones con otros dominios
 
-- **Clasificación:** maestros independientes (`CLA-006`).
-- **Movimientos:** imputación opcional en `Gasto` (`CLA-006`, `MOV-008`).
+- **Clasificación:** `CLA-006`.
+- **Movimientos:** imputación en `Gasto` (`CLA-006`, `MOV-008`).
 - **Ciclos:** frontera del seguimiento (`CIC-012`, `CIC-016`).
 - **Saldos:** ciclo de vida de maestros y destinos (`PLA-009`, ola 4).
 - **Deudas:** vinculación con Partida (`CLA-006`, `DEU`).
 - **Puesta en marcha:** Guía Operativa y migración de datos, fuera del Process Map.
-
-## Decisiones de diseño
-
-- Acotar la unidad 1.5 al maestro de Partidas presupuestarias (`CLA-006`, `CLA-007`, `PLA-001`, `PLA-002`).
-- Separar `Planning.CreateBudgetItem`, `Planning.UpdateBudgetItem` y `Planning.SetBudgetItemStatus` por intención, sin `Manage`.
-- Adoptar «Partida presupuestaria», «Partida» y `BudgetItem`.
-- Independencia de la clasificación: `CLA-006`.
 
 ## Invariantes (por referencia)
 

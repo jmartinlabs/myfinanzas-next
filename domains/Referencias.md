@@ -10,8 +10,8 @@ Proveer un maestro transversal genérico para identificar expedientes o ámbitos
 
 ## Entidades y conceptos del dominio
 
-- **Referencia:** maestro genérico sin `Tipo` ni ficha, con identidad, nombre y estado (`REF-001`, `REF-003`, `REF-004`).
-- **Vínculo:** cardinalidad `0..1` entre Movimiento y Referencia por identidad (`REF-009`).
+- **Referencia:** maestro genérico (`REF-001`, `REF-004`), con identidad, nombre y estado (`REF-003`).
+- **Vínculo:** relación entre Movimiento y Referencia (`REF-009`).
 
 ## Responsabilidades
 
@@ -28,7 +28,7 @@ Proveer un maestro transversal genérico para identificar expedientes o ámbitos
 | `References.Create` | Crear Referencia | Alta genérica | `REF-001`, `REF-003`, `REF-004`, `REF-013`..`REF-015` |
 | `References.Rename` | Renombrar Referencia | Cambio de nombre | `REF-003`, `REF-010`, `REF-013`, `REF-015` |
 | `References.SetStatus` | Gestionar estado | Activar o desactivar | `REF-004`..`REF-006`, `REF-010`, `REF-013` |
-| `References.ValidateLink` | Validar vínculo | Existencia, cardinalidad, estado y compatibilidad | `REF-009`, `REF-011`..`REF-013` |
+| `References.ValidateLink` | Validar vínculo | Validación del vínculo desde Referencias | `REF-009`, `REF-011`..`REF-013` |
 | `References.GetUsage` | Consultar uso | Movimientos vinculados | `REF-009`, `REF-010` |
 
 ## Propiedad de cálculos
@@ -44,23 +44,15 @@ No pertenecen a este dominio:
 
 ## Relaciones con otros dominios
 
-- **Movimientos:** vínculo `0..1` y `References.ValidateLink` (`REF-009`, `REF-011`, `REF-012`).
-- **Anticipos:** Referencia obligatoria y herencia (`REF-011`).
-- **Gastos compartidos:** Referencia obligatoria y herencia (`REF-011`).
-- **Gastos:** herencia en devolución y reposición (`REF-011`).
-- **Inversiones:** activo por `Cartera` + `Referencia` (`MOV-011`, `SAL-014`).
+- **Movimientos:** vínculo y validación (`REF-009`, `REF-012`).
+- **Anticipos:** uso de Referencia (`REF-011`).
+- **Gastos compartidos:** uso de Referencia (`REF-011`).
+- **Gastos:** Referencia en operaciones derivadas (`REF-011`).
+- **Inversiones:** identificación de activos (`MOV-011`, `SAL-014`).
 - **Clasificación:** ortogonal (`REF-001`, `REF-010`).
 - **Análisis financiero:** consultas históricas (`REF-009`, `REF-010`).
 - **Validación:** impacto en ciclos validados (`REF-010`, `REF-013`).
 - **Proceso relacionado:** `PF-003` (*Registrar un movimiento*).
-
-## Decisiones de diseño
-
-- Maestro genérico: `REF-001`, `REF-004`.
-- Cinco capacidades por intención, sin `Manage`.
-- `SetStatus`: `REF-005`, `REF-006`.
-- `ValidateLink`: vínculo desde Referencias; sin duplicar `MOV-014` ni la existencia de activos de Inversiones.
-- `GetUsage`: `REF-009`.
 
 ## Invariantes (por referencia)
 

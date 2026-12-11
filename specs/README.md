@@ -2,11 +2,15 @@
 
 Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, navegación, entradas, feedback y alternativas— vive en la SPEC de cada funcionalidad, que referencia los procesos y requisitos sin volver a documentarlos.
 
-## Recorridos (18)
+## Recorridos (22)
 
 | Funcionalidad | Actor | Objetivo | Procesos | Requisitos | SPEC |
 | --- | --- | --- | --- | --- | --- |
 | Gestión de ciclos | Propietario | Crear, ajustar y consultar ciclos | `PF-002` | `CIC-012..019`, `CIC-021` | Pendiente |
+| Gestión de saldos | Propietario | Crear, editar, activar o desactivar saldos | — | `SAL-001..004`, `SAL-006`, `SAL-009..013` | Pendiente |
+| Gestión de clasificación | Propietario | Crear, renombrar, reorganizar y activar o desactivar | — | `CLA-001..005`, `CLA-008..010`, `CLA-013` | Pendiente |
+| Gestión de referencias | Propietario | Crear, renombrar y activar o desactivar | — | `REF-001`, `REF-003..006`, `REF-009..015` | Pendiente |
+| Gestión de partidas presupuestarias | Propietario | Crear, editar y activar o desactivar | — | `CLA-006`, `CLA-007`, `PLA-001`, `PLA-002` | Pendiente |
 | Registro de gasto | Propietario | Registrar un gasto con su clasificación y ciclo | `PF-003` | `MOV-008`, `MOV-012`, `MOV-015`, `MOV-016`, `CLA-001`, `CIC-016` | Pendiente |
 | Registro de ingreso | Propietario | Registrar una entrada de dinero | `PF-003` | `MOV-007`, `MOV-012`, `MOV-021` | Pendiente |
 | Transferencia interna | Propietario | Mover dinero entre saldos propios | `PF-003` | `MOV-009`, `MOV-012`, `MOV-021` | Pendiente |
@@ -27,6 +31,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 
 ## Notas
 
+- La gestión de saldos, clasificación, referencias y partidas presupuestarias no tiene Process Flow; se cubre con las capacidades de cada dominio.
 - Los recorridos de consulta se cubren con las capacidades de Análisis y las vistas correspondientes; una consulta compleja puede apoyarse en un proceso si aporta decisiones o composición relevante.
 - Varias funcionalidades pueden reutilizar el mismo proceso; un proceso puede servir a varios recorridos.
 - El inventario no fija pantallas ni navegación: eso pertenece a la SPEC y al bloque de Frontend & UI.
