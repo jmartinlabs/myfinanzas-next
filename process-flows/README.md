@@ -8,7 +8,6 @@ Este índice conserva todos los procesos. El documento individual y el diagrama 
 
 | ID | Proceso | Objetivo | Dominios | Capacidades | Requisitos | Documento |
 | --- | --- | --- | --- | --- | --- | --- |
-
 | `PF-002` | Gestionar ciclos | Crear o rectificar ciclos y resolver el borrador anticipado | Ciclos, Planificación | `Cycles.CreateCycle`, `Cycles.UpdateCycle`, `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.CycleTimeline`, `Planning.ResolveAdvanceDraft` | `CIC-012..019`, `CIC-021`, `CIC-023`, `PLA-011` | [PF-002-gestionar-ciclos.md](PF-002-gestionar-ciclos.md) |
 | `PF-003` | Registrar un movimiento | Registrar un hecho económico con sus validaciones y efectos | Movimientos, Saldos, Ciclos, Clasificación, Referencias, Planificación | `Movements.Register`, `Movements.DetectPossibleDuplicate` | `MOV-001..009`, `MOV-011`, `MOV-012`, `MOV-015`, `MOV-016`, `MOV-018`, `MOV-021` | — |
 | `PF-004` | Corregir un movimiento | Corregir un hecho activo respetando protecciones y ventana | Movimientos, Ciclos | `Movements.Correct` | `MOV-014`, `CIC-023` | — |

@@ -6,7 +6,6 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 
 | Funcionalidad | Actor | Objetivo | Procesos | Requisitos | SPEC |
 | --- | --- | --- | --- | --- | --- |
-
 | Gestión de ciclos | Propietario | Crear, ajustar y consultar ciclos | `PF-002` | `CIC-012..019`, `CIC-021` | Pendiente |
 | Registro de gasto | Propietario | Registrar un gasto con su clasificación y ciclo | `PF-003` | `MOV-008`, `MOV-012`, `MOV-015`, `MOV-016`, `CLA-001`, `CIC-016` | Pendiente |
 | Registro de ingreso | Propietario | Registrar una entrada de dinero | `PF-003` | `MOV-007`, `MOV-012`, `MOV-021` | Pendiente |
@@ -23,7 +22,6 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Deudas | Propietario | Gestionar deuda, cuotas y amortizaciones | `PF-013` | `DEU-001..010` | Pendiente |
 | Nómina | Propietario | Registrar pagas y asociar ingresos | `PF-014` | `NOM-001..011`, `NOM-014` | Pendiente |
 | Validación de ciclos | Propietario | Revisar y validar un ciclo | `PF-015` | `CIC-001..011`, `CIC-022` | Pendiente |
-
 | Revisión y pendientes | Propietario | Consultar la vista transversal de pendientes | — | `MOV-023`, `INF-014` | Pendiente |
 | Informes | Propietario | Consultar GRE, flujo, patrimonio y cobertura | — | `INF-002..017` | Pendiente |
 

@@ -1,81 +1,73 @@
 # Dominio: Saldos
 
-**Estado:** Profundización ola 1 (bloque 2), unidad 1.2 (gestión, naturaleza, apertura y ciclo de vida).
+**Estado:** Profundización ola 1 (bloque 2), unidad 1.2.
 **Requisitos cubiertos:** `SAL-001`..`SAL-004`, `SAL-006`, `SAL-009`..`SAL-013`.
-**Fuera de alcance:** `SAL-007`, `SAL-008` (cálculos de posición actual y a fecha, planificados para la unidad 2.4); `SAL-014` (valoraciones por activo de inversión y capital anterior, dominio **Inversiones**, unidad 5.5); `SAL-005` (retirado).
+**Fuera de alcance:** `SAL-007` y `SAL-008` (posición, unidad 2.4); `SAL-014` (valoración, Inversiones, unidad 5.5); `SAL-005` (retirado).
 
 ## Propósito
 
-Modelar y gestionar las cuentas, depósitos, carteras de inversión y la contraparte exterior del producto con identidad estable, naturaleza diferenciada, posición de apertura y ciclo de vida sin borrado, asegurando la distinción explícita entre ausencia de información, no disponibilidad, no aplicabilidad y cero real.
+Gestionar las cuentas del producto, su naturaleza, apertura, posición de efectivo y ciclo de vida, distinguiendo la ausencia de información del cero real.
 
 ## Entidades y conceptos del dominio
 
-- **Saldo:** entidad con identidad única, estable e inmutable. En saldos ordinarios incluye nombre editable no vacío (no actúa como clave), naturaleza, estado y atributos de control. Las deudas no son Saldos.
-- **Naturaleza del Saldo:** clasificación diferenciada según el control de su posición:
-  - `Efectivo`: posición controlada mediante Movimientos.
-  - `Cartera de inversión`: posición agregada controlada mediante valoraciones manuales fechadas por combinación `Cartera` + `Referencia` (en **Inversiones**, unidad 5.5).
-  - `Exterior`: contraparte propia del sistema fuera del perímetro financiero, sin saldo calculable ni gestión por el usuario.
-- **Atributos de control y clasificación (saldos ordinarios):** `Estado` (`Activa` o `Inactiva`), tres indicadores booleanos independientes (`Liquidez`, `Bolsa` y `Permite salida a Exterior`) y `Finalidad` opcional (`Ahorro`, `Gastos planificados` o `Inversión`, admitida solo en `Efectivo`).
-- **Apertura:** `Saldo apertura` y `Fecha apertura`; la fecha es obligatoria cuando se informa saldo de apertura. Representan la posición inicial inmediatamente anterior al inicio de dicha fecha, sin generar movimientos ficticios y preservando la ausencia sin rellenos automáticos.
+- **Saldo:** identidad estable, nombre editable, naturaleza, estado y atributos de control (`SAL-001`..`SAL-004`).
+- **Naturalezas:** `Efectivo`, `Cartera de inversión` y `Exterior` (`SAL-003`).
+- **Atributos de control:** `Estado`, `Liquidez`, `Bolsa`, `Permite salida a Exterior` y `Finalidad` (`SAL-004`).
+- **Apertura:** saldo y fecha de apertura (`SAL-006`).
 
 ## Responsabilidades
 
-- Mantener el catálogo de saldos ordinarios con identidad estable e inmutable, admitiendo altas y modificaciones ordinarias sin usar el nombre como clave.
-- Preservar la existencia exclusiva de la contraparte `Exterior` fuera del perímetro financiero y de la gestión del usuario.
-- Garantizar la independencia de los atributos de control y la aplicabilidad de `Finalidad` según la naturaleza del Saldo.
-- Gestionar los datos de apertura conservando la distinción explícita entre `Sin informar`, `No aplicable`, `No disponible` y cero real, así como la exactitud monetaria al céntimo y el rechazo íntegro de datos inválidos.
-- Proteger la inmutabilidad de la naturaleza una vez el Saldo registra operaciones vinculadas y conservar la validez histórica de los hechos ante modificaciones ordinarias.
-- Preservar los movimientos registrados con fecha anterior a `Fecha apertura` sin recortarlos ni presentar posiciones previas a dicha fecha.
-- Gestionar el ciclo de vida sin borrado físico mediante desactivación (`Inactiva`) y reactivación (`Activa`), resolviendo dependencias activas previas y notificando efectos sobre ciclos validados.
+- Mantener el maestro de saldos y su identidad (`SAL-001`..`SAL-004`).
+- Gestionar la apertura y la ausencia de información (`SAL-006`, `SAL-009`, `SAL-013`).
+- Proveer la posición de `Efectivo` y delegar la de cartera (`SAL-007`/`SAL-008`, unidad 2.4).
+- Gestionar el ciclo de vida sin borrado (`SAL-011`).
+- Editar sin reescribir la historia y proteger la naturaleza (`SAL-012`).
+- Aplicar precisión monetaria y rechazo íntegro (`SAL-010`).
 
 ## Capacidades
 
-| ID | Capacidad | Descripción breve | Requisitos |
+| ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
-| `Balances.Create` | Crear saldo ordinario | Alta con identidad, naturaleza inicial, atributos de control y datos de apertura; excluye `Exterior`; rechazo íntegro y preservación de ausencia frente a cero. | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-013` |
-| `Balances.Update` | Editar saldo ordinario | Edición de nombre, atributos y apertura sin reescribir la historia; inmutabilidad de naturaleza con operaciones; exactitud monetaria. | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-012`, `SAL-013` |
-| `Balances.SetStatus` | Gestionar estado del saldo | Paso a `Inactiva` sin borrado físico tras resolver dependencias activas y emitir aviso cancelable si procede, y retorno a `Activa` conservando identidad, apertura, historial y relaciones. | `SAL-011` |
-| `Balances.GetPosition` *(planificada, unidad 2.4)* | Consultar posición | Posición de `Efectivo` a la fecha consultada —actual o histórica— respetando la apertura y la ausencia; para `Cartera de inversión` delega en `Investments.PortfolioPositionAtDate` sin volver a sumar valoraciones. Prevista para la unidad 2.4 (`SAL-007`/`SAL-008` fuera de alcance en esta unidad). | `SAL-006`, `SAL-009`, `SAL-013` *(+ `SAL-007`/`SAL-008` en 2.4)* |
+| `Balances.Create` | Crear saldo | Alta de saldo ordinario | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-013` |
+| `Balances.Update` | Editar saldo | Edición de nombre, atributos y apertura | `SAL-001`..`SAL-004`, `SAL-006`, `SAL-010`, `SAL-012`, `SAL-013` |
+| `Balances.SetStatus` | Gestionar estado | Activar o desactivar | `SAL-011` |
+| `Balances.GetPosition` *(2.4)* | Consultar posición | Efectivo; cartera delegada a Inversiones | `SAL-006`, `SAL-009`, `SAL-013` *(+ `SAL-007`/`SAL-008` en 2.4)* |
 
 ## Propiedad de cálculos
 
-Saldos es el propietario funcional de la consulta de posición de los saldos de naturaleza `Efectivo` (`Balances.GetPosition`, unidad 2.4; `SAL-007` y `SAL-008` fuera de alcance en esta unidad).
-
-La posición de una `Cartera de inversión` —suma de valoraciones, presencia de activos y completitud `Parcial`/`No disponible`— pertenece a **Inversiones** (`Investments.PortfolioPositionAtDate`, `SAL-007`/`SAL-008` en su parte de cartera y `SAL-014`, unidad 5.5). `Balances.GetPosition` delega en Inversiones para esa naturaleza y **no vuelve a sumar valoraciones ni duplica la regla de completitud**.
+- **Posición de `Efectivo`:** `Balances.GetPosition` (unidad 2.4; `SAL-007`/`SAL-008` fuera de alcance).
+- **Posición de `Cartera de inversión`:** `Investments.PortfolioPositionAtDate` (Inversiones, unidad 5.5). `Balances.GetPosition` la consume y no re-suma valoraciones ni duplica la completitud.
+- **Valoraciones y existencia de activos:** Inversiones (`SAL-014`).
 
 No pertenecen a este dominio:
 
-- Las valoraciones manuales por activo (`Cartera` + `Referencia`), el capital neto aportado anterior, la presencia de activos de inversión y la posición agregada de cartera, que pertenecen a **Inversiones** (`SAL-007`/`SAL-008` en su parte de cartera, `SAL-014`, `Investments.PortfolioPositionAtDate`, unidad 5.5).
-- La asignación de ciclos por fecha civil y la frontera de seguimiento financiero, que pertenecen a **Ciclos** (`Cycles.ResolveCycle`, `CIC-012`, `CIC-016`).
-- La advertencia y el marcado de ciclos validados afectados por modificaciones con efecto financiero, que pertenecen a **Validación** (`CIC-007`..`CIC-010`, ola 5).
+- La jerarquía de Clasificación (`CLA`).
+- La asignación de ciclos y la frontera temporal (`CIC-012`, `CIC-016`).
+- El marcado de ciclos validados (`CIC-007`..`CIC-010`), que corresponde a Validación.
 
-## Relaciones con otros dominios y procesos
+## Relaciones con otros dominios
 
-- **Ciclos:** provee la frontera de inicio del seguimiento financiero (`CIC-012`) y la referencia temporal para las consultas de posición.
-- **Validación** *(ola 5)*: recibe la notificación cuando una modificación con efecto financiero sobre un Saldo afecta a ciclos validados (`SAL-012`, `CIC-007`..`CIC-010`).
-- **Movimientos:** aporta las operaciones que fijan la naturaleza del Saldo (`SAL-012`), los movimientos `Pendiente` que bloquean la desactivación (`SAL-011`), los flujos asociados a `Exterior` (`SAL-002`) y los movimientos `Activo` para el futuro cálculo en `Efectivo` (unidad 2.4).
-- **Planificación:** verifica el uso exclusivo de un Saldo como destino de partida antes de permitir su desactivación (`SAL-011`, `PLA-009`).
-- **Inversiones** *(unidad 5.5)*: aporta las operaciones de inversión que fijan la naturaleza (`SAL-012`) y la posición agregada de `Cartera de inversión` (`Investments.PortfolioPositionAtDate`, `SAL-007`/`SAL-008` en su parte de cartera y `SAL-014`); Saldos la consume y no re-suma valoraciones.
-- **Análisis financiero:** consume la posición de los saldos, la pertenencia a `Liquidez` y `Bolsa`, y respeta la exclusión de `Exterior` (`SAL-002`, `SAL-004`, `SAL-013`).
-- **Puesta en marcha y maestros:** la configuración inicial se rige por la Guía Operativa y la migración de datos; la gestión de saldos se cubre con `Balances.Create`, `Balances.Update` y `Balances.SetStatus`.
+- **Ciclos:** frontera del seguimiento y referencia temporal (`CIC-012`, `CIC-021`).
+- **Validación:** efectos sobre ciclos validados (`SAL-012`, `CIC-007`..`CIC-010`).
+- **Movimientos:** operaciones, pendientes y flujos (`SAL-002`, `SAL-011`, `SAL-012`).
+- **Planificación:** destinos de partidas presupuestarias (`SAL-011`, `PLA-009`).
+- **Inversiones:** posición agregada de cartera (`Investments.PortfolioPositionAtDate`).
+- **Análisis financiero:** posición, liquidez y bolsas (`SAL-004`, `SAL-013`).
+- **Puesta en marcha:** Guía Operativa y migración de datos, fuera del Process Map.
 
 ## Decisiones de diseño
 
-- La contraparte `Exterior` se modela como registro propio del sistema fuera del perímetro patrimonial y excluido de `Balances.Create`, `Balances.Update` y `Balances.SetStatus`.
-- La desactivación y la reactivación se unifican bajo `Balances.SetStatus` como transiciones de estado del ciclo de vida sin borrado físico.
-- La posición agregada de una `Cartera de inversión` pertenece a Inversiones; Saldos la consume y no re-suma valoraciones ni duplica la completitud.
-- La consulta de posición (`Balances.GetPosition`) se deja declarada como capacidad planificada para la unidad 2.4, sin adelantar reglas ni fórmulas de `SAL-007` ni `SAL-008`; para cartera delega en Inversiones.
-- Las valoraciones de activos de `Cartera de inversión` (`SAL-014`) se mantienen fuera de Saldos, en el dominio **Inversiones** (unidad 5.5).
+- `Exterior`: `SAL-002`.
+- Ciclo de vida en `Balances.SetStatus`: `SAL-011`.
+- Posición de cartera delegada en Inversiones: `SAL-007`/`SAL-008` (2.4), `SAL-014`.
+- Valoraciones en Inversiones: `SAL-014`.
 
 ## Invariantes (por referencia)
 
-- Identidad única, estable e inmutable; nombre editable no clave con aviso en duplicados; exclusión de deudas: `SAL-001`.
-- Contraparte `Exterior` del sistema, fuera del perímetro financiero y no gestionable: `SAL-002`.
-- Clasificación por naturaleza (`Efectivo`, `Cartera de inversión`, `Exterior`): `SAL-003`.
-- Independencia de atributos de control (`Estado`, `Liquidez`, `Bolsa`, `Permite salida a Exterior`) y `Finalidad` solo en `Efectivo`: `SAL-004`.
-- Posición de apertura anterior a `Fecha apertura` sin movimiento ficticio y obligatoriedad de fecha si hay saldo de apertura: `SAL-006`.
-- Sin presentación de posiciones anteriores a `Fecha apertura` y conservación de movimientos previos: `SAL-009`.
-- Signos admitidos, exactitud al céntimo sin redondeo silencioso y rechazo íntegro de datos inválidos: `SAL-010`.
-- Ciclo de vida sin borrado físico, resolución de dependencias activas antes de desactivar y reactivación limpia: `SAL-011`.
-- Modificación ordinaria sin reescritura histórica, inmutabilidad de naturaleza con operaciones y enlace con reglas de ciclos validados: `SAL-012`.
-- Distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real: `SAL-013`.
+- Identidad y naturaleza: `SAL-001`..`SAL-004`.
+- Apertura: `SAL-006`.
+- Histórico: `SAL-009`.
+- Precisión: `SAL-010`.
+- Ciclo de vida: `SAL-011`.
+- Edición: `SAL-012`.
+- Ausencia y cero: `SAL-013`.
