@@ -48,9 +48,9 @@ pruebas y código la referencian sin duplicarla.
 - **Transversales**, en tres categorías distintas:
   1. capacidades funcionales de un dominio;
   2. capacidades genuinamente comunes, con dueño y uso real;
-  3. responsabilidades técnicas: seguridad, autenticación, auditoría, protección de
-     datos, backup, representación de dinero y fechas, transaccionalidad, errores
-     e identificadores.
+  3. responsabilidades técnicas, entre otras: seguridad, autenticación, auditoría,
+     protección de datos, backup, representación de dinero y fechas,
+     transaccionalidad, errores e identificadores.
   `Shared` no se crea anticipadamente y nunca aloja reglas financieras.
 
 ## Process Flows
