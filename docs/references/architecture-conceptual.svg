@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1060" viewBox="0 0 900 1060">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L8 5 L0 10" fill="none" stroke="#5F6368" stroke-width="1.5"/></marker></defs>
+<rect width="900" height="1060" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#2B2B2B">
+<rect x="40" y="34" width="8" height="73" rx="4" fill="#8DBB2E"/>
+<text x="64" y="62" font-size="16" font-weight="bold" letter-spacing="1.5">MYFINANZAS NEXT</text>
+<text x="64" y="98" font-size="32" font-weight="bold">Arquitectura conceptual</text>
+<text x="64" y="130" font-size="17" fill="#5F6368">Cuatro enfoques complementarios · Propuesta para Architecture Foundations</text>
+<rect x="40" y="157" width="820" height="802" rx="22" fill="#FFFFFF" stroke="#8DBB2E" stroke-width="2"/>
+<text x="68" y="195" font-size="25" font-weight="bold">Monolito modular</text>
+<text x="68" y="221" font-size="17" fill="#5F6368">Una aplicación desplegable, con módulos bien delimitados.</text>
+<rect x="68" y="242" width="764" height="684" rx="18" fill="#DCECB3"/>
+<text x="94" y="280" font-size="25" font-weight="bold">DDD pragmático</text>
+<text x="94" y="305" font-size="17" fill="#5F6368">Organización por dominios del negocio.</text>
+<g font-size="20" font-weight="bold" text-anchor="middle">
+<rect x="94" y="329" width="226" height="57" rx="10" fill="#FFFFFF" stroke="#8DBB2E" stroke-width="2"/><text x="207" y="364">Ciclos</text>
+<rect x="337" y="329" width="226" height="57" rx="10" fill="#FFFFFF"/><text x="450" y="364">Saldos</text>
+<rect x="580" y="329" width="226" height="57" rx="10" fill="#FFFFFF"/><text x="693" y="364">Movimientos</text>
+</g>
+<path d="M207 386 V407" stroke="#8DBB2E" stroke-width="2" fill="none"/>
+<rect x="94" y="407" width="712" height="491" rx="16" fill="#FFFFFF" stroke="#8DBB2E" stroke-width="2"/>
+<text x="120" y="444" font-size="23" font-weight="bold">Arquitectura hexagonal</text>
+<text x="120" y="469" font-size="17" fill="#5F6368">Ejemplo de organización interna del módulo Ciclos.</text>
+<rect x="120" y="488" width="660" height="40" rx="8" fill="#EEF7E8" stroke="#8DBB2E"/><text x="450" y="514" font-size="18" text-anchor="middle">Adaptadores de entrada</text>
+<path d="M450 528 V549" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="120" y="554" width="660" height="42" rx="8" fill="#CBEA7B"/><text x="450" y="581" font-size="19" text-anchor="middle" font-weight="bold">Aplicación · casos de uso</text>
+<path d="M450 596 V617" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="120" y="622" width="660" height="173" rx="10" fill="#8DBB2E"/>
+<text x="140" y="650" font-size="20" font-weight="bold" fill="#FFFFFF">Dominio y capacidades reutilizables</text>
+<g font-size="16" font-family="monospace">
+<rect x="140" y="662" width="620" height="35" rx="6" fill="#EAF4D4"/><text x="154" y="685">ResolveCycle</text>
+<rect x="140" y="704" width="620" height="35" rx="6" fill="#EAF4D4"/><text x="154" y="727">GetCurrentCycle</text>
+<rect x="140" y="746" width="620" height="35" rx="6" fill="#EAF4D4"/><text x="154" y="769">ValidateModificationWindow</text>
+</g>
+<path d="M450 795 V817" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="120" y="822" width="660" height="40" rx="8" fill="#EEF7E8" stroke="#8DBB2E"/><text x="450" y="848" text-anchor="middle" font-size="18">Puertos y adaptadores de salida</text>
+<text x="450" y="882" text-anchor="middle" font-size="13" fill="#5F6368">Flujo conceptual; los contratos protegen el núcleo de dependencias externas.</text>
+<text x="40" y="998" font-size="16" font-weight="bold">Diseño orientativo · No constituye una decisión arquitectónica aprobada.</text>
+<text x="40" y="1024" font-size="15" fill="#5F6368">Dominios y capacidades ilustrativos; estructura técnica pendiente del bloque 3.</text>
+</g></svg>
