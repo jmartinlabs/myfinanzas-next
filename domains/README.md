@@ -50,7 +50,6 @@ No se crea `Shared`. Ningún cálculo o regla financiera se aloja aquí; cada un
 - **Validación** como dominio propio o capacidad de Ciclos.
 - **Anticipos** y **Gastos compartidos** como dominios o subdominios de Movimientos/Gastos.
 - **Análisis financiero** como dominio o conjunto de capacidades de lectura.
-- **Valoración de inversiones** en Inversiones o en Saldos.
 - **Propiedad del gasto neto**: se propone Gastos, consumido por Planificación y Análisis financiero.
 
 ## Cobertura
