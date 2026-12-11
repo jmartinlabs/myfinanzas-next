@@ -64,6 +64,8 @@ Cada requisito tiene un identificador estable con prefijo de área y numeración
 
 > `TRA` deja de existir en el catálogo funcional (`2026-12-10`): no requiere documento propio (`traspaso.md`). La migración inicial desde Excel se ejecuta como una operación puntual externa utilizando las entidades y capacidades vigentes (`SAL`, `DEU`, `NOM`, `CIC`, `MOV`, `REF`, `CLA`, `PLA`), y la equivalencia Excel (`F4.3`) se mantiene fuera del catálogo como control de QA y *gate* de corte, documentando las diferencias derivadas de cambios de reglas aprobados expresamente en Next.
 
+> La migración inicial importa del Excel vigente todos los datos compatibles con el modelo aprobado, **incluidos los movimientos históricos**, y no traslada fórmulas, estructuras ni campos obsoletos de V1 (`2026-12-11`). La equivalencia `F4.3` se contrasta contra el Excel vigente mediante una copia privada o saneada y una matriz y plantilla de caso dorado conservadas como artefactos de QA; los datos financieros reales no se publican en el repositorio.
+
 > `ADM` y `SEG` dejan de existir en el catálogo funcional financiero (`2026-12-10`): no requieren documento propio. Sus responsabilidades pasan a Arquitectura y Operaciones como requisitos no funcionales (autenticación, control de acceso, protección de datos, copias de seguridad y recuperación), sin condicionar la pila tecnológica.
 
 ## Formato de requisito
