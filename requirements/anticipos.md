@@ -27,6 +27,8 @@ Mientras un `Anticipo` tenga importe pendiente positivo (`TRA-ANT-003`), se bloq
 
 ## Requisitos retirados
 
-### ANT-005 — Cálculo en vivo del pendiente sin histórico, apertura manual ni fotografías por ciclo
-- **Motivo:** Decisión del propietario en la revisión funcional de ING, TRA y TRA-ANT (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en la capacidad única de cálculo en vivo del pendiente por fecha (`TRA-ANT-003`).
-- **Sustituto:** `TRA-ANT-003`.
+*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
+
+| ID original | Título | Motivo | Sustituto |
+| --- | --- | --- | --- |
+| `ANT-005` | Cálculo en vivo del pendiente sin histórico, apertura manual ni fotografías por ciclo | Decisión del propietario en la revisión funcional de ING, TRA y TRA-ANT (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en la capacidad única de cálculo en vivo del pendiente por fecha (`TRA-ANT-003`). | `TRA-ANT-003`. |

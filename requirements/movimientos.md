@@ -107,10 +107,9 @@ El sistema deriva en vivo la **fecha de última actividad** como la fecha civil 
 
 ## Requisitos retirados
 
-### MOV-010 — Reconocimiento del gasto frente a la financiación de cuentas
-- **Motivo:** Decisión del propietario en la consolidación de Movimientos 6a (`2026-12-09`): retirado como requisito independiente integrando sus reglas en `Gasto` (`GAS-001`) y `Transferencia` (`TRA-001`); las particularidades de financiación pertenecen a Planificación (`PLA`).
-- **Sustituto:** `GAS-001`, `TRA-001`, `PLA`.
+*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
 
-### MOV-020 — Situación derivada de reposición en listados y detalle
-- **Motivo:** Decisión del propietario en la revisión funcional de Movimientos (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en el requisito de gastos a reponer y reposiciones de fondos (`GAS-004`).
-- **Sustituto:** `GAS-004`.
+| ID original | Título | Motivo | Sustituto |
+| --- | --- | --- | --- |
+| `MOV-010` | Reconocimiento del gasto frente a la financiación de cuentas | Decisión del propietario en la consolidación de Movimientos 6a (`2026-12-09`): retirado como requisito independiente integrando sus reglas en `Gasto` (`GAS-001`) y `Transferencia` (`TRA-001`); las particularidades de financiación pertenecen a Planificación (`PLA`). | `GAS-001`, `TRA-001`, `PLA`. |
+| `MOV-020` | Situación derivada de reposición en listados y detalle | Decisión del propietario en la revisión funcional de Movimientos (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en el requisito de gastos a reponer y reposiciones de fondos (`GAS-004`). | `GAS-004`. |

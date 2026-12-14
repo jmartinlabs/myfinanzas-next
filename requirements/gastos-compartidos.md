@@ -42,10 +42,9 @@ Se permite modificar el importe recuperable acordado de un participante de un `G
 
 ## Requisitos retirados
 
-### CMP-004 — Reconocimiento íntegro del gasto y neteo por clasificación en el ciclo de cobro
-- **Motivo:** Decisión del propietario en la revisión funcional de GAS y GAS-CMP (`2026-12-13`, Misión #38): retirado como requisito independiente para consolidar en `GAS-002` la fuente normativa única del gasto neto y de su reconocimiento por clasificación en el ciclo real.
-- **Sustituto:** `GAS-002`.
+*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
 
-### CMP-007 — Acumulación de devoluciones parciales y propiedades del reparto al céntimo
-- **Motivo:** Decisión del propietario en la revisión funcional de GAS y GAS-CMP (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en el requisito de reparto proporcional de devoluciones de gasto (`GAS-CMP-005`).
-- **Sustituto:** `GAS-CMP-005`.
+| ID original | Título | Motivo | Sustituto |
+| --- | --- | --- | --- |
+| `CMP-004` | Reconocimiento íntegro del gasto y neteo por clasificación en el ciclo de cobro | Decisión del propietario en la revisión funcional de GAS y GAS-CMP (`2026-12-13`, Misión #38): retirado como requisito independiente para consolidar en `GAS-002` la fuente normativa única del gasto neto y de su reconocimiento por clasificación en el ciclo real. | `GAS-002`. |
+| `CMP-007` | Acumulación de devoluciones parciales y propiedades del reparto al céntimo | Decisión del propietario en la revisión funcional de GAS y GAS-CMP (`2026-12-13`, Misión #38): retirado como requisito independiente e integrado en el requisito de reparto proporcional de devoluciones de gasto (`GAS-CMP-005`). | `GAS-CMP-005`. |

@@ -9,39 +9,27 @@ Los indicadores habituales de seguimiento financiero se calculan desde el inicio
 
 - **Por qué:** Simplifica el seguimiento desde el inicio controlado sin exigir reconstrucción histórica global ni confundir la ausencia de datos con un valor de cero.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-002 — Magnitudes distintas y ejes de agregación en informes
 `GRE registrado`, `histórico conocido`, `Ejecutado` y `flujo de caja` (`INF-012`) tienen significados financieros distintos y estables, y no se identifican entre sí ni pueden etiquetarse de forma que los confunda. En particular, la vista de Inicio debe distinguir `GRE registrado` y `flujo de caja` y no tratarlos ni etiquetarlos como el mismo indicador; el protagonismo de cada indicador y su forma de presentación se deciden en el diseño de informes. Se pueden sumar magnitudes compatibles cuando la semántica financiera lo permita, sin mezclar ejes ni sumar magnitudes incompatibles, y sin obligar a mostrar siempre todas las cifras por separado:
 - **Gastos:** se agregan por `Subcategoría` y `Categoría` (`CLA-001`), consumiendo el gasto neto de `GAS` (`GAS-002`) e incluyendo las amortizaciones extraordinarias de deuda como subtipo de `Gasto` (`MOV-006`, `GAS-001`, `DEU-006`); las `Recuperación de gasto compartido`, `Devolución de gasto` y `Reembolso a participante` derivan su clasificación desde su relación funcional con el `Gasto` original sin duplicar el dato (`CLA-001`, `GAS-002`, `MOV-014`).
 - **Ingresos:** se agregan por `Subtipo` (`MOV-006`, `ING-001`), sin clasificación económica (`Subcategoría`/`Categoría`).
 - **Amortización extraordinaria de deuda (`Gasto` con `Subtipo = Amortización extraordinaria`, `MOV-006`, `DEU-006`):** forma parte del agregado de gastos y de su clasificación económica (`CLA-001`) y reduce además el capital pendiente de la deuda (`DEU-007`), representando una única salida de efectivo en el flujo de caja (`INF-012`) sin doble cómputo.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-003 — Cálculo en vivo de informes de ciclo y de periodo
 Los informes de ciclo y los informes de periodo (trimestre, año y demás ámbitos consultados) se calculan siempre en vivo a partir de los hechos en estado `Activo` (excluyendo `Pendiente` y `Anulado`, `MOV-013`) y sus relaciones actuales, sin utilizar fotografías persistidas, sin generar ni persistir instantáneas agregadas de periodo, sin estado de validación propio para los periodos agregados y sin crear un libro auxiliar o archivo paralelo de resultados históricos.
 
 - **Por qué:** Evita mantener instantáneas financieras congeladas o agregados persistidos que queden obsoletos o contradigan los hechos en estado `Activo` tras una rectificación, garantizando coherencia con el recálculo permanente.
-
-- [x] Revisado y aprobado por el propietario
 
 ## INF-004 — Aditividad de flujos y no aditividad de saldos y posiciones en periodos
 Los informes de periodo diferencian de forma estricta los **flujos** (aditivos en el periodo) de los **saldos y posiciones** (no aditivos entre ciclos):
 - **Aditividad de flujos:** dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos en estado `Activo` que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. En particular, el gasto neto de cada clasificación (`Subcategoría` y `Categoría`, `GAS-002`) conserva resultados negativos con signo y sin suelo en cero, y el gasto neto total del periodo es la suma de los gastos netos por clasificación, incluidos los negativos.
 - **No aditividad de saldos y posiciones:** los informes de periodo nunca suman saldos ni posiciones financieras entre ciclos; muestran siempre el valor en la fecha de corte correspondiente (`CUE-006`, `INV-003`, `INV-006`).
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-005 — Año financiado para seguimiento financiero y año natural excepcional
 Para los informes de seguimiento financiero se utiliza exclusivamente el año financiado, agrupando los ciclos íntegros según su `Mes financiado` (`CIC-015`). El año natural se mantiene únicamente para los cálculos que lo requieren por su propia naturaleza, como el seguimiento fiscal anual de Nómina (`NOM-009`).
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-006 — Seguimiento de gastos a reponer y reposiciones en informes de ciclo
 Los informes de ciclo consumen y presentan los resultados de `GAS` para los gastos con `Subtipo = A reponer` y las `Reposición de fondos` en estado `Activo` (`GAS-002`, `GAS-004`), sin duplicar sus cálculos ni alterar el gasto neto (`GRE` neto, `INF-002`, `INF-004`); en las posiciones y flujos de las `Cuenta`s de `Efectivo` implicadas, cada `Reposición de fondos` repercute en su fecha civil real (`CUE-006`, `INF-012`). En el seguimiento por ciclo, los gastos con `Subtipo = A reponer`, su `total repuesto` y su `pendiente de reponer` calculados en vivo (`GAS-004`) pertenecen exclusivamente al ciclo del `Gasto` original, sin arrastre entre ciclos. Todo indicador de «total repuesto» asociado al pendiente de un ciclo corresponde a las `Reposición de fondos` en estado `Activo` vinculadas a los gastos `A reponer` de ese ciclo, distinguiéndose explícitamente de las entradas de flujo recibidas en el ciclo cuando existan reposiciones ejecutadas en un ciclo posterior.
-
-- [x] Revisado y aprobado por el propietario
 
 ## INF-007 — Pantalla específica de seguimiento de Comida
 El producto ofrece una pantalla específica de seguimiento de Comida para un ciclo sobre una `Cuenta` ordinaria de naturaleza `Efectivo` (`CUE-001`, `CUE-003`), sin maestro independiente, sin almacenamiento paralelo, sin saldo inicial manual por ciclo, sin clasificación específica ni fórmula temporal propia (`CIC-004`, `CIC-016`, `CIC-020`). Reutilizando exclusivamente las capacidades generales de `CUE`, `MOV`, `GAS`, `TRA`, `TRA-ANT`, `CLA`, `CIC`, `PLA` e `INF`, consume y presenta en vivo para el ciclo consultado:
@@ -56,8 +44,6 @@ Desde esta misma pantalla y reutilizando exclusivamente las capacidades generale
 
 Los indicadores de presupuesto, recursos presupuestarios, ritmo semanal y proyección quedan definidos en `PLA` (`PLA-012`), integrándose desde allí sin duplicarse en `INF`.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-008 — Consulta y seguimiento de Inversiones
 El producto ofrece capacidades de consulta y seguimiento de Inversiones sin maestro de instrumentos ni almacenamiento paralelo (`CUE-003`, `INV-002`, `INF-003`), reutilizando exclusivamente las capacidades generales de `CUE`, `INV`, `MOV`, `REF` y `CIC` y dejando diferida su organización visual concreta. Permite consultar en vivo para la fecha consultada:
 - Todas las `Cartera de inversión` (`CUE-003`), el detalle individual de cada activo (`Cartera` + `Referencia`, `INV-002`) y las agregaciones por `Cartera` y por `Referencia` (`INV-006`).
@@ -65,8 +51,6 @@ El producto ofrece capacidades de consulta y seguimiento de Inversiones sin maes
 - La evolución histórica calculada en vivo (`INF-003`) y los `Movimiento`s asociados (`INV-001`, `REF-004`).
 
 Desde esta consulta se permite acceder a las operaciones de `INV` para registrar, editar o eliminar valoraciones manuales fechadas (`INV-003`) e informar o actualizar el `Capital neto aportado anterior` por activo (`INV-004`) —incluidos activos existentes cuya `Referencia` esté `Inactiva` (`REF-003`)—, sin duplicar el registro de `Movimiento`s (`MOV`, `INV-001`) ni la gestión del maestro de `Referencia`s (`REF`).
-
-- [x] Revisado y aprobado por el propietario
 
 ## INF-009 — Vista transversal de elementos pendientes
 El producto ofrece una vista transversal en `INF` que reúne en vivo, sin almacenamiento adicional ni contadores o tablas derivadas persistidas (`INF-003`), consumiendo los cálculos de cada dominio sin duplicarlos (`INF-010`), exclusivamente los cinco bloques siguientes:
@@ -79,12 +63,8 @@ El producto ofrece una vista transversal en `INF` que reúne en vivo, sin almace
 
 Esta vista no incorpora bloques de conciliación bancaria, saldos declarados ni capitales pendientes de deuda (`DEU-007`), ni anticipa planificaciones en `Borrador` (`PLA-008`). La misma regla de pertenencia aplica a los cinco bloques calculados: todo elemento candidato cuyo importe pendiente o condición de pertenencia no pueda calcularse por falta de dato base necesario en la fuente (por ejemplo, ausencia del dato base necesario conforme a `CUE-010` o `TRA-ANT-003`) **sí pertenece y aparece** en su bloque mostrando el importe afectado como `No disponible` (`CUE-010`), sin rellenarse con cero, sin omitirse en silencio y sin bloquear la consulta del resto de elementos o bloques con datos completos. Un bloque se muestra vacío (cero elementos reales, sin considerarse `No disponible`) únicamente cuando no contiene ningún elemento que cumpla la condición de pendiente ni ningún elemento con dato base ausente. El diseño visual concreto queda diferido.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-010 — Principio transversal de organización de informes y reutilización de cálculos
 `INF` es el dominio central para los informes, resúmenes, indicadores y seguimiento financiero del producto. Cada dominio (`CIC`, `CUE`, `MOV`, `GAS`, `GAS-CMP`, `ING`, `TRA`, `TRA-ANT`, `INV`, `CLA`, `REF`, `PLA`, `DEU`, `NOM`) conserva sus propias reglas de negocio, definiciones y cálculos de dominio, sin trasladarlos ni duplicarlos en `INF`. `INF` y `PLA` reutilizan las mismas capacidades de cálculo financiero sobre los hechos en estado `Activo` (`INF-003`, `MOV-013`), sin duplicar reglas ni introducir dependencias innecesarias entre dominios. La organización técnica de estas capacidades se decide en Arquitectura.
-
-- [x] Revisado y aprobado por el propietario
 
 ## INF-011 — Meses de cobertura del colchón financiero
 El seguimiento financiero calcula en vivo el indicador `Meses de cobertura` como:
@@ -102,8 +82,6 @@ El seguimiento financiero calcula en vivo el indicador `Meses de cobertura` como
   - **Liquidez negativa con importe esencial positivo:** cuando exista al menos una `Cuenta` elegible computable con `Liquidez = Sí`, su suma completa sea negativa (`< 0`) y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` conserva el signo negativo del cociente sin suelo en cero (`CUE-007`).
 - **Sin objetivo configurable:** no existe ningún parámetro ni umbral configurable de objetivo de meses de cobertura.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-012 — Flujo de caja
 El `flujo de caja` mide en vivo la variación neta de efectivo a partir exclusivamente de los `Movimiento`s en estado `Activo` (`MOV-013`, excluyendo `Pendiente` y `Anulado`) en su fecha civil real (`CIC-017`) dentro del periodo consultado (`INF-001`), determinado por el origen y destino efectivos de cada movimiento entre las `Cuenta`s ordinarias de naturaleza `Efectivo` (`CUE-003`, con independencia de su `Finalidad`, `Pocket` o `Liquidez`) y `Exterior` (`CUE-002`):
 - **`Exterior` → `Efectivo`:** entrada de efectivo (`+`).
@@ -119,8 +97,6 @@ Distingue dos perímetros:
 - **Resultado económico:** diferencia entre los ingresos económicos (`ING-001`) y el gasto económico neto (`GRE` neto, `GAS-002`) del periodo, excluyendo `Inversión`, `Recuperación de inversión` y transferencias internas.
 - **`Flujo de caja`:** variación neta de efectivo en sus dos perímetros (`global` y por `Cuenta`) según el origen y destino efectivos de los movimientos en estado `Activo`, que además de las operaciones económicas computa en el perímetro global `Inversión` y `Recuperación de inversión` (`INV-001`) como salidas o entradas reales de efectivo y, en el perímetro por `Cuenta`, refleja también las transferencias internas entre `Cuenta`s de `Efectivo`.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-013 — Resumen de posiciones financieras
 El seguimiento financiero ofrece una consulta en vivo del resumen de posiciones financieras actuales sobre las `Cuenta`s ordinarias en estado `Activa` (`CUE-001`, `CUE-008`, excluyendo `Exterior`, `CUE-002`), reutilizando íntegramente las posiciones calculadas por `CUE` (`CUE-006`) y las valoraciones de `Cartera de inversión` calculadas por `INV` (`INV-003`, `INV-006`) junto con sus reglas de completitud, disponibilidad parcial y ausencia de información (`CUE-010`, `INV-006`), sin duplicar cálculos ni persistir instantáneas (`INF-003`, `INF-010`).
 
@@ -134,16 +110,12 @@ Permite consultar y agrupar las posiciones actuales por:
 
 Los `Pockets` y todas las demás agrupaciones son perspectivas distintas de las mismas posiciones financieras y nunca representan importes adicionales que se sumen al patrimonio total.
 
-- [x] Revisado y aprobado por el propietario
-
 ## INF-014 — Consultas dinámicas de informes
 Además de los informes y vistas predefinidos del producto, `INF` permite realizar consultas dinámicas en vivo (`INF-003`) combinando filtros, periodos y agrupaciones compatibles sobre los hechos en estado `Activo` (`MOV-013`) y las dimensiones vigentes de los dominios (`CIC`, `CUE`, `CLA`, `REF`, `PLA`, `GAS`, `ING`, `INV`, `DEU`, `NOM`), reutilizando las capacidades de cálculo de cada dominio sin duplicar reglas (`INF-010`).
 
 Toda consulta dinámica respeta estrictamente la compatibilidad semántica y temporal definida en el catálogo: no mezcla ejes ni suma magnitudes financieras incompatibles (`INF-002`), no suma saldos ni posiciones entre ciclos (`INF-004`), respeta la cobertura temporal y el criterio de año financiado frente a las excepciones de año natural (`INF-001`, `INF-005`) y mantiene la distinción explícita entre ausencia de datos, cobertura `Parcial`, `No disponible`, `No aplicable` y cero real (`CUE-010`, `INF-001`).
 
 Quedan fuera del catálogo vigente como mejoras futuras el cubo multidimensional, el constructor avanzado de informes y las capacidades de inteligencia de negocio (BI).
-
-- [x] Revisado y aprobado por el propietario
 
 ---
 
