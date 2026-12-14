@@ -13,7 +13,7 @@ Toda `Referencia` es genérica (sin `Tipo` ni ficha específica, `REF-001`) y di
 - un `Código` obligatorio, único, editable y normalizado, sin campo `Nombre` independiente; y
 - un `Estado` (`Activa` por defecto al crearse, o `Inactiva`).
 
-La unicidad del `Código` tras normalización aplica en todo el maestro, incluidas las referencias en estado `Inactiva`: se rechaza de forma íntegra cualquier alta o edición cuyo código coincida con el de otra `Referencia` existente (`REF-006`), sin advertencia no bloqueante por duplicidad. Cambiar el `Código` conserva intacta la identidad interna y todas las relaciones de la `Referencia`.
+La unicidad del `Código` tras normalización aplica en todo el maestro, incluidas las referencias en estado `Inactiva`: se rechaza de forma íntegra cualquier alta o edición cuyo código coincida con el de otra `Referencia` existente (`REF-006`), sin advertencia no bloqueante por duplicidad. La normalización convierte el código a mayúsculas, elimina los espacios exteriores y sustituye los espacios interiores consecutivos por un único guion. Cambiar el `Código` conserva intacta la identidad interna y todas las relaciones de la `Referencia`.
 
 ## REF-003 — Ciclo de vida sin borrado físico, reactivación y conservación histórica
 Una `Referencia` nunca se elimina físicamente, ni siquiera cuando carece de movimientos asociados; su retiro operativo se realiza mediante desactivación (`Inactiva`):
