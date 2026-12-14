@@ -1,18 +1,17 @@
 # Dominio: Clasificación
 
-**Estado:** Ola 1 · unidad 1.3.
-**Requisitos cubiertos:** `CLA-001`..`CLA-005`, `CLA-008`..`CLA-010`, `CLA-013`.
-**Fuera de alcance:** `CLA-006`, `CLA-007` (Partida presupuestaria, Planificación, unidad 1.5); `CLA-011`, `CLA-012`, `CLA-014` (retirados).
+**Estado:** Alineado con el catálogo consolidado (#38).
+**Requisitos cubiertos:** `CLA-001`..`CLA-006`.
 
 ## Propósito
 
-Estructurar el catálogo de clasificación del gasto y su ciclo de vida.
+Estructurar de forma exclusivamente organizativa el catálogo de clasificación del gasto (`Categoría` → `Subcategoría`) y su ciclo de vida.
 
 ## Entidades y conceptos del dominio
 
-- **Categoría:** entidad de clasificación (`CLA-004`).
-- **Subcategoría:** entidad de clasificación con identidad, nombre, padre y estado (`CLA-005`).
-- **Relación de clasificación:** vínculo entre Categoría y Subcategoría (`CLA-003`).
+- **Categoría:** entidad organizativa de agrupación con identidad estable, nombre y estado (`CLA-002`, `CLA-003`).
+- **Subcategoría:** unidad de imputación del gasto con identidad estable, nombre, `Categoría` padre y estado (`CLA-001`..`CLA-003`).
+- **Relación de clasificación:** jerarquía única de dos niveles (`Categoría` → `Subcategoría`) (`CLA-003`).
 
 ## Capacidades
 
@@ -20,30 +19,30 @@ Estructurar el catálogo de clasificación del gasto y su ciclo de vida.
 
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
-| `Classification.Create` | Crear elemento | Alta de Categoría o Subcategoría | `CLA-001`..`CLA-005`, `CLA-013` |
-| `Classification.Rename` | Renombrar elemento | Actualizar el nombre | `CLA-002`, `CLA-005`, `CLA-008`, `CLA-013` |
-| `Classification.ChangeParent` | Reorganizar Subcategoría | Cambio de Categoría padre | `CLA-003`, `CLA-008`, `CLA-009`, `CLA-013` |
-| `Classification.SetStatus` | Gestionar estado | Activar o desactivar | `CLA-010`, `CLA-013` |
-| `Classification.GetHierarchy` | Consultar jerarquía | Jerarquía y estado vigentes | `CLA-001`, `CLA-003`..`CLA-005`, `CLA-008`, `CLA-010` |
+| `Classification.Create` | Crear elemento | Alta de `Categoría` o `Subcategoría` | `CLA-001`..`CLA-003`, `CLA-006` |
+| `Classification.Rename` | Renombrar elemento | Actualizar el nombre conservando identidad e histórico | `CLA-002`..`CLA-004`, `CLA-006` |
+| `Classification.ChangeParent` | Reorganizar Subcategoría | Cambio de `Categoría` padre en vivo | `CLA-003`, `CLA-004`, `CLA-006` |
+| `Classification.SetStatus` | Gestionar estado | Activar o desactivar sin borrado ni fusión | `CLA-004`..`CLA-006` |
+| `Classification.GetHierarchy` | Consultar jerarquía | Jerarquía y estado vigentes | `CLA-001`, `CLA-003`..`CLA-005` |
 
 ## Propiedad de cálculos
 
-- No calcula el gasto neto por clasificación: `Expenses.NetByClassification` (Gastos).
-- No calcula la agregación por clasificación: Análisis financiero.
+- Clasificación es exclusivamente organizativa y no calcula importes (`CLA-004`).
+- No calcula el gasto neto por clasificación: `Expenses.NetByClassification` (`GAS-002`).
+- No calcula agregaciones ni informes por clasificación: Informes (`INF-002`, `INF-004`).
 
 ## Relaciones con otros dominios
 
-- **Movimientos:** Subcategoría en el Gasto y derivación de la Categoría (`CLA-001`, `CLA-003`).
-- **Gastos:** consumo de la jerarquía en el neteo (`CLA-001`, `CLA-008`, `CLA-009`).
-- **Gastos compartidos:** clasificación derivada del gasto original (`CLA-001`).
-- **Análisis financiero:** consultas e informes por clasificación (`CLA-001`, `CLA-008`).
-- **Validación:** impacto financiero de cambios estructurales (`CLA-008`).
-- **Planificación:** Partida presupuestaria (`CLA-006`).
+- **Movimientos:** `Subcategoría` en `Gasto` y derivación automática de `Categoría` (`CLA-001`, `CLA-003`, `MOV-003`); cambiar la `Subcategoría` imputada a un movimiento concreto se rige por Movimientos y Ciclos (`CLA-004`, `MOV-009`, `CIC-022`).
+- **Gastos:** consumo de la jerarquía en el gasto neto y derivación en `Devolución de gasto` (`CLA-001`, `CLA-004`, `GAS-001`..`GAS-003`).
+- **Gastos compartidos:** clasificación derivada del `Gasto compartido` original en recuperaciones y reembolsos (`CLA-001`, `GAS-CMP-003`, `GAS-CMP-006`).
+- **Deudas:** `Subcategoría` obligatoria en cuotas ordinarias y en `Amortización extraordinaria` (`CLA-001`, `DEU-005`, `DEU-006`).
+- **Planificación:** independiente del maestro de `Partida` (`CLA-001`, `PLA-001`).
+- **Ciclos:** las operaciones organizativas del catálogo no afectan a la validación de ciclos (`CLA-004`, `CIC-011`).
+- **Informes:** consultas y agregaciones en vivo por `Categoría` y `Subcategoría` (`CLA-001`, `CLA-004`, `INF-002`, `INF-004`, `INF-014`).
 
 ## Invariantes (por referencia)
 
-- Alcance y relación: `CLA-001`, `CLA-003`.
-- Identidad y nombres: `CLA-002`, `CLA-005`.
-- Organización: `CLA-004`.
-- Histórico y reorganización: `CLA-008`, `CLA-009`.
-- Ciclo de vida y rechazo: `CLA-010`, `CLA-013`.
+- Alcance, identidad y jerarquía: `CLA-001`..`CLA-003`.
+- Carácter organizativo, reorganización y conservación histórica: `CLA-004`.
+- Ciclo de vida y rechazo íntegro: `CLA-005`, `CLA-006`.

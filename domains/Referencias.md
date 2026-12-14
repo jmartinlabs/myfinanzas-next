@@ -1,17 +1,17 @@
 # Dominio: Referencias
 
-**Estado:** Ola 1 · unidad 1.4.
-**Requisitos cubiertos:** `REF-001`, `REF-003`..`REF-006`, `REF-009`..`REF-015`.
-**Fuera de alcance:** `REF-002`, `REF-007`, `REF-008` (retirados).
+**Estado:** Alineado con el catálogo consolidado (#38).
+**Requisitos cubiertos:** `REF-001`..`REF-007`.
 
 ## Propósito
 
-Proveer el maestro transversal de Referencias, que identifica expedientes o ámbitos operativos vinculables a Movimientos.
+Proveer el maestro transversal genérico de Referencias, gobernar su ciclo de vida y mantener la matriz única de exigencia y validación de vínculos con Movimientos.
 
 ## Entidades y conceptos del dominio
 
-- **Referencia:** maestro genérico (`REF-001`, `REF-004`), con identidad, nombre y estado (`REF-003`).
-- **Vínculo:** relación entre Movimiento y Referencia (`REF-009`).
+- **Referencia:** maestro genérico sin tipo ni ficha específica, con identidad estable, `Código` único normalizado (sin campo `Nombre`) y estado (`REF-001`, `REF-002`).
+- **Vínculo:** relación `0..1` entre Movimiento y Referencia mediante identidad interna estable (`REF-004`).
+- **Matriz de exigencia:** tabla normativa de obligatoriedad, herencia, opcionalidad o prohibición según `Tipo` y `Subtipo` de Movimiento (`REF-005`).
 
 ## Capacidades
 
@@ -19,35 +19,33 @@ Proveer el maestro transversal de Referencias, que identifica expedientes o ámb
 
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
-| `References.Create` | Crear Referencia | Alta genérica | `REF-001`, `REF-003`, `REF-004`, `REF-013`..`REF-015` |
-| `References.Rename` | Renombrar Referencia | Actualizar el nombre | `REF-003`, `REF-010`, `REF-013`, `REF-015` |
-| `References.SetStatus` | Gestionar estado | Activar o desactivar | `REF-004`..`REF-006`, `REF-010`, `REF-013` |
-| `References.ValidateLink` | Validar vínculo | Validación desde Referencias | `REF-009`, `REF-011`..`REF-013` |
-| `References.GetUsage` | Consultar uso | Movimientos vinculados | `REF-009`, `REF-010` |
+| `References.Create` | Crear Referencia | Alta genérica con `Código` único (en maestro o desde Movimientos) | `REF-001`, `REF-002`, `REF-006`, `REF-007` |
+| `References.UpdateCode` | Editar código | Actualizar el `Código` único conservando identidad e histórico | `REF-002`, `REF-003`, `REF-006` |
+| `References.SetStatus` | Gestionar estado | Activar o desactivar sin borrado físico | `REF-002`, `REF-003`, `REF-006` |
+| `References.ValidateLink` | Validar vínculo | Exigencia y validación de `Referencia` por tipo y subtipo de Movimiento | `REF-004`..`REF-006` |
+| `References.GetUsage` | Consultar uso | Movimientos vinculados a una `Referencia` | `REF-003`, `REF-004` |
 
 ## Propiedad de cálculos
 
-Referencias no calcula importes ni agregados. No calcula `Advances.Pending` (Anticipos), `SharedExpenses.*` (Gastos compartidos) ni `Investments.*` (Inversiones).
+- Referencias es propietaria exclusiva de la matriz de exigencia de `Referencia` por tipo y subtipo (`REF-005`).
+- No calcula importes ni agregados: no calcula `Advances.Pending` (Anticipos), `SharedExpenses.*` (Gastos compartidos) ni `Investments.*` (Inversiones).
 
 ## Relaciones con otros dominios
 
-- **Movimientos:** vínculo y validación (`REF-009`, `REF-012`); el tratamiento y la corrección del movimiento son de Movimientos (`MOV-014`).
-- **Anticipos:** uso de Referencia (`REF-011`).
-- **Gastos compartidos:** uso de Referencia (`REF-011`).
-- **Gastos:** Referencia en operaciones derivadas (`REF-011`).
-- **Inversiones:** identificación de activos (`MOV-011`, `SAL-014`).
-- **Clasificación:** ortogonal (`REF-001`, `REF-010`).
-- **Análisis financiero:** consultas históricas (`REF-009`, `REF-010`).
-- **Validación:** impacto en ciclos validados (`REF-010`, `REF-013`).
+- **Movimientos:** vínculo `0..1`, validación de exigencia y alta desde el registro (`REF-004`..`REF-007`, `MOV-003`, `MOV-006`, `MOV-009`).
+- **Gastos:** `Referencia` opcional en gasto ordinario y `A reponer`, heredada si existe en devoluciones y reposiciones, y prohibida en `Amortización extraordinaria` (`REF-005`, `GAS-001`, `GAS-003`, `GAS-004`, `DEU-006`).
+- **Gastos compartidos:** `Referencia` obligatoria en el gasto y heredada en recuperaciones y reembolsos; desactivación permitida (`REF-003`, `REF-005`, `GAS-CMP-001`, `GAS-CMP-003`, `GAS-CMP-004`, `GAS-CMP-006`).
+- **Ingresos y Transferencias:** opcional en `Ingreso` y prohibida en `Transferencia` ordinaria (`REF-005`, `ING-001`, `TRA-001`).
+- **Anticipos:** `Referencia` obligatoria en `Anticipo` y heredada en recuperaciones; desactivación permitida (`REF-003`, `REF-005`, `TRA-ANT-001`, `TRA-ANT-002`, `TRA-ANT-004`).
+- **Inversiones:** identificación de activos (`Cartera` + `Referencia`) en operaciones, valoraciones y capital anterior (`REF-003`, `REF-005`, `REF-006`, `INV-001`..`INV-004`).
+- **Clasificación:** ortogonal; la clasificación nunca determina la exigencia de `Referencia` (`REF-001`, `REF-005`, `CLA-003`).
+- **Ciclos:** los cambios en el maestro no afectan a la validación de ciclos (`REF-003`, `CIC-011`); las correcciones sobre Movimientos se sujetan a `CIC-008`..`CIC-012` y `CIC-022` (`REF-006`).
+- **Informes:** consultas históricas por `Referencia`, seguimiento de inversiones y consultas dinámicas (`REF-003`, `REF-004`, `INF-008`, `INF-014`).
 
 ## Invariantes (por referencia)
 
-- Maestro y estructura: `REF-001`, `REF-004`.
-- Identidad y nombre: `REF-003`.
-- Ciclo de vida: `REF-005`, `REF-006`.
-- Vínculo y uso: `REF-009`.
-- Conservación histórica: `REF-010`.
-- Exigencia y validación: `REF-011`, `REF-012`.
-- Rechazo: `REF-013`.
-- Alta desde movimientos: `REF-014`.
-- Duplicados: `REF-015`.
+- Naturaleza, identidad, `Código` único y estado: `REF-001`, `REF-002`.
+- Ciclo de vida y conservación histórica: `REF-003`.
+- Vínculo y consulta de uso: `REF-004`.
+- Matriz de exigencia, validación y rechazo íntegro: `REF-005`, `REF-006`.
+- Alta desde Movimientos: `REF-007`.
