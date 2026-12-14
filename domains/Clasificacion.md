@@ -36,7 +36,7 @@ Estructurar de forma exclusivamente organizativa el catálogo de clasificación 
 - **Movimientos:** `Subcategoría` en `Gasto` y derivación automática de `Categoría` (`CLA-001`, `CLA-003`, `MOV-003`); cambiar la `Subcategoría` imputada a un movimiento concreto se rige por Movimientos y Ciclos (`CLA-004`, `MOV-009`, `CIC-022`).
 - **Gastos:** consumo de la jerarquía en el gasto neto y derivación en `Devolución de gasto` (`CLA-001`, `CLA-004`, `GAS-001`..`GAS-003`).
 - **Gastos compartidos:** clasificación derivada del `Gasto compartido` original en recuperaciones y reembolsos (`CLA-001`, `GAS-CMP-003`, `GAS-CMP-006`).
-- **Deudas:** `Subcategoría` obligatoria en cuotas ordinarias y en `Amortización extraordinaria` (`CLA-001`, `DEU-005`, `DEU-006`).
+- **Deudas:** usan la clasificación en cuotas ordinarias y en `Amortización extraordinaria`; la exigencia se rige por `CLA-001`, `DEU-005` y `DEU-006`.
 - **Planificación:** independiente del maestro de `Partida` (`CLA-001`, `PLA-001`).
 - **Ciclos:** las operaciones organizativas del catálogo no afectan a la validación de ciclos (`CLA-004`, `CIC-011`).
 - **Informes:** consultas y agregaciones en vivo por `Categoría` y `Subcategoría` (`CLA-001`, `CLA-004`, `INF-002`, `INF-004`, `INF-014`).

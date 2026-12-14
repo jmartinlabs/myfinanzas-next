@@ -53,7 +53,7 @@ Cada requisito tiene un identificador estable con el prefijo de su **dominio o s
 
 - **Un propietario por regla.** Una regla o cálculo vive en un único requisito; los consumidores lo citan y no reproducen su contenido.
 - **Estabilidad de IDs.** Los identificadores de este catálogo son definitivos: no se renumeran por reorganizar secciones ni se reutilizan para otro requisito.
-- **Numeración heredada.** Los códigos de los requisitos retirados pertenecen al catálogo anterior y se conservan únicamente en la tabla de retirados de su área. No forman parte del espacio activo y pueden coincidir con un identificador vigente; la tabla de retirados y el mapa de la Misión #38 los distinguen.
+- **Numeración heredada.** La renumeración definitiva asignó códigos nuevos por dominio con independencia de los códigos retirados del catálogo anterior. Por eso un mismo código puede aparecer en la tabla histórica de retirados y como requisito vigente: son dos espacios distintos, y la columna «ID original» de esa tabla y el mapa de la Misión #38 identifican inequívocamente a cuál se refiere cada mención.
 - **Cambios de área.** Un requisito que cambia de propietario se traslada al dominio correspondiente con su nuevo identificador; el identificador anterior figura en el mapa de renumeración.
 
 ### Notas de procedencia
@@ -81,7 +81,7 @@ Los requisitos activos no llevan marcas individuales de estado. La aprobación s
 
 - Los cambios se tramitan mediante **una PR por área o lote** de requisitos; no se crea una Issue por cada requisito.
 - **El merge en `main` no sustituye la aprobación del propietario.** Una PR se fusiona solo tras su aprobación explícita; el merge deja el requisito vigente en `main`. Solo los requisitos activos aprobados presentes en `main` se consideran vigentes; las secciones de pendientes y retirados no son normativas y no otorgan vigencia.
-- **Requisitos retirados:** cada área incluye una sección `## Requisitos retirados` en forma de tabla con **ID original**, título, motivo de retirada y requisito sustituto cuando corresponda. Esa sección no es normativa y sus IDs no se reutilizan en el espacio activo.
+- **Requisitos retirados:** cada área incluye una sección `## Requisitos retirados` en forma de tabla con **ID original**, título, motivo de retirada y requisito sustituto cuando corresponda. Esa sección no es normativa: sus códigos son etiquetas históricas del catálogo anterior y no identifican requisitos vigentes. Desde la aprobación de este catálogo no se asigna a un requisito nuevo un código que ya identifique a un requisito vigente.
 - **Requisitos pendientes de definición o aplazados:** cada área puede incluir una sección `## Requisitos pendientes de definición o aplazados`. Cada entrada conserva ID estable, título y descripción, qué queda pendiente de decidir o definir y el motivo del aplazamiento. No son vigentes ni implementables hasta completar su definición y obtener aprobación expresa. No son un backlog.
 - **Sin estado por requisito en catálogo:** un requisito pendiente de definición vive en la sección anterior, no entre los vigentes.
 
@@ -91,7 +91,7 @@ Los requisitos activos no llevan marcas individuales de estado. La aprobación s
 | --- | --- | --- |
 | Vigente | Requisito activo aprobado | Sí, con los gates aplicables |
 | Pendiente de definición o aplazado | Sección `## Requisitos pendientes de definición o aplazados` | No, hasta completar definición y aprobación |
-| Retirado | Sección `## Requisitos retirados` | No; su ID no se reutiliza en el espacio activo |
+| Retirado | Sección `## Requisitos retirados` | No; su código queda como etiqueta histórica y no identifica un requisito vigente |
 
 ## Regla de datos para repositorio público
 

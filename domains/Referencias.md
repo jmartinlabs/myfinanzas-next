@@ -32,11 +32,11 @@ Proveer el maestro transversal genérico de Referencias, gobernar su ciclo de vi
 
 ## Relaciones con otros dominios
 
-- **Movimientos:** vínculo `0..1`, validación de exigencia y alta desde el registro (`REF-004`..`REF-007`, `MOV-003`, `MOV-006`, `MOV-009`).
-- **Gastos:** `Referencia` opcional en gasto ordinario y `A reponer`, heredada si existe en devoluciones y reposiciones, y prohibida en `Amortización extraordinaria` (`REF-005`, `GAS-001`, `GAS-003`, `GAS-004`, `DEU-006`).
-- **Gastos compartidos:** `Referencia` obligatoria en el gasto y heredada en recuperaciones y reembolsos; desactivación permitida (`REF-003`, `REF-005`, `GAS-CMP-001`, `GAS-CMP-003`, `GAS-CMP-004`, `GAS-CMP-006`).
-- **Ingresos y Transferencias:** opcional en `Ingreso` y prohibida en `Transferencia` ordinaria (`REF-005`, `ING-001`, `TRA-001`).
-- **Anticipos:** `Referencia` obligatoria en `Anticipo` y heredada en recuperaciones; desactivación permitida (`REF-003`, `REF-005`, `TRA-ANT-001`, `TRA-ANT-002`, `TRA-ANT-004`).
+- **Movimientos:** vínculo `0..1`, validación de exigencia y alta desde el registro (`REF-004`..`REF-007`, `MOV-003`, `MOV-006`, `MOV-009`). La exigencia concreta por tipo y subtipo no se reproduce aquí: se rige por `REF-005`.
+- **Gastos:** operan con `Referencia` en gasto, devoluciones y reposiciones; su exigencia y herencia se rigen por `REF-005` (`GAS-001`, `GAS-003`, `GAS-004`, `DEU-006`).
+- **Gastos compartidos:** operan con `Referencia` en el gasto, las recuperaciones y los reembolsos; su exigencia, herencia y las condiciones de desactivación se rigen por `REF-005` y `REF-003` (`GAS-CMP-001`, `GAS-CMP-003`, `GAS-CMP-004`, `GAS-CMP-006`).
+- **Ingresos y Transferencias:** operan con `Referencia`; la exigencia por subtipo se rige por `REF-005` (`ING-001`, `TRA-001`).
+- **Anticipos:** operan con `Referencia` en el anticipo y sus recuperaciones; la exigencia, la herencia y la desactivación se rigen por `REF-005` y `REF-003` (`TRA-ANT-001`, `TRA-ANT-002`, `TRA-ANT-004`).
 - **Inversiones:** identificación de activos (`Cartera` + `Referencia`) en operaciones, valoraciones y capital anterior (`REF-003`, `REF-005`, `REF-006`, `INV-001`..`INV-004`).
 - **Clasificación:** ortogonal; la clasificación nunca determina la exigencia de `Referencia` (`REF-001`, `REF-005`, `CLA-003`).
 - **Ciclos:** los cambios en el maestro no afectan a la validación de ciclos (`REF-003`, `CIC-011`); las correcciones sobre Movimientos se sujetan a `CIC-008`..`CIC-012` y `CIC-022` (`REF-006`).

@@ -10,7 +10,7 @@ Delimitar los periodos financieros, proveer la referencia temporal del sistema, 
 ## Entidades y conceptos del dominio
 
 - **Ciclo:** identidad estable, fecha de inicio inmutable, fecha de fin derivada, estado temporal (`Abierto` / `Cerrado`), estado de validación (`Sin validar` / `Validado` / `Pendiente de revisión`) y mes financiado (`CIC-006`, `CIC-013`..`CIC-015`, `CIC-018`).
-- **Historial de validaciones:** registro inmutable de los actos de validación y revalidación, con motivo obligatorio únicamente al revalidar (`CIC-007`, `CIC-010`).
+- **Historial de validaciones:** registro inmutable de los actos de validación y revalidación (`CIC-007`, `CIC-010`).
 - **Duración provisional:** parámetro del ciclo abierto (`CIC-016`).
 - **Referencia temporal del sistema:** fecha civil y zona horaria del producto (`CIC-020`).
 - **Día límite global:** parámetro de determinación del mes financiado (`CIC-015`).
@@ -22,7 +22,7 @@ Delimitar los periodos financieros, proveer la referencia temporal del sistema, 
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
 | `Cycles.CreateCycle` | Crear primer ciclo | Alta manual del primer ciclo en el maestro vacío | `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020` |
-| `Cycles.CloseAndOpen` | Cerrar y abrir ciclo | Cierre del ciclo abierto con validación obligatoria y apertura atómica del siguiente | `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022` |
+| `Cycles.CloseAndOpen` | Cerrar y abrir ciclo | Cierre del ciclo abierto, su validación y la apertura atómica del siguiente | `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022` |
 | `Cycles.ResolveCycle` | Resolver ciclo | Asignación por fecha y determinación del ciclo actual | `CIC-017`, `CIC-020` |
 | `Cycles.ValidateModificationWindow` | Validar ventana | Ventana permitida para operaciones económicas directas sobre Movimientos | `CIC-017`, `CIC-020`, `CIC-022` |
 | `Cycles.CycleTimeline` | Línea temporal | Duración real y provisional, corte, aviso de superación y ciclo sin hechos | `CIC-016`, `CIC-020`, `CIC-021` |

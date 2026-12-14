@@ -21,6 +21,7 @@ Cerrar y validar el ciclo actual, abrir el siguiente, mostrar el resultado antes
 - **Indivisibilidad total:** cierre del ciclo actual con derivación de su fin, registro de su validación definitiva sobre el periodo realmente cerrado, apertura del siguiente ciclo y resolución del borrador anticipado (si existe) en una única operación atómica (`CIC-001`, `CIC-007`, `CIC-014`, `CIC-019`, `PLA-013`).
 - **Cancelación o fallo:** ante bloqueo, rechazo, cancelación o fallo no se persisten cambios en el ciclo actual, no se crea el siguiente y el borrador anticipado permanece intacto (`CIC-006`, `CIC-014`, `CIC-019`, `PLA-013`).
 - **Comprobación bancaria:** sin persistencia de importes ni efectos sobre cuentas (`CIC-005`).
+- **Validación sobre el periodo resultante:** la validación que se registra corresponde al periodo realmente cerrado —desde el inicio del ciclo hasta el día anterior al nuevo inicio— (`CIC-003`, `CIC-014`). Si la fecha elegida dejara ese periodo fuera de las comprobaciones ya realizadas, la operación se rechaza.
 
 ## Flujo del proceso
 
@@ -40,12 +41,12 @@ flowchart TD
   D2 -- Sí --> F1[Advertir nueva ventana de modificación<br/>Cycles.ValidateModificationWindow · CIC-014 · CIC-022]
   F1 --> F2{¿Existe borrador anticipado?}
   F2 -- Sí --> F3[Seleccionar resolución del borrador<br/>Planning.ResolveAdvanceDraft · PLA-013]
-  F2 -- No --> G1[Mostrar resultado antes de confirmar<br/>Cycles.CloseAndOpen · CIC-004 · CIC-005 · CIC-014 · CIC-015 · CIC-022]
+  F2 -- No --> G1[Mostrar resultado antes de confirmar<br/>periodo cerrado (inicio..fin derivado), nueva fecha y advertencias<br/>Cycles.CloseAndOpen · CIC-003 · CIC-004 · CIC-005 · CIC-014 · CIC-015 · CIC-022]
   F3 --> G1
 
   G1 --> H1{¿Confirmación definitiva?}
   H1 -- No --> Z1([Cancelado sin cambios])
-  H1 -- Sí --> H2[Cerrar, registrar validación, abrir siguiente y resolver borrador<br/>Cycles.CloseAndOpen · Cycles.ValidateCycle · Planning.ResolveAdvanceDraft · CIC-001 · CIC-006 · CIC-007 · CIC-013 · CIC-014 · PLA-013]
+  H1 -- Sí --> H2[Cerrar periodo, registrar su validación definitiva, abrir siguiente y resolver borrador<br/>Cycles.CloseAndOpen · Cycles.ValidateCycle · Planning.ResolveAdvanceDraft · CIC-001 · CIC-003 · CIC-006 · CIC-007 · CIC-013 · CIC-014 · PLA-013]
   H2 -- Fallo --> E3[Revertir sin efectos parciales<br/>CIC-014 · CIC-019 · PLA-013]
   E3 --> Z1
   H2 --> Z2([Ciclo cerrado, validado y siguiente abierto])

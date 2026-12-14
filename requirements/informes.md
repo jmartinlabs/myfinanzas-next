@@ -22,7 +22,7 @@ Los informes de ciclo y los informes de periodo (trimestre, año y demás ámbit
 
 ## INF-004 — Aditividad de flujos y no aditividad de saldos y posiciones en periodos
 Los informes de periodo diferencian de forma estricta los **flujos** (aditivos en el periodo) de los **saldos y posiciones** (no aditivos entre ciclos):
-- **Aditividad de flujos:** dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos en estado `Activo` que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. En particular, el gasto neto de cada clasificación (`Subcategoría` y `Categoría`, `GAS-002`) conserva resultados negativos con signo y sin suelo en cero, y el gasto neto total del periodo es la suma de los gastos netos por clasificación, incluidos los negativos.
+- **Aditividad de flujos:** dentro del mismo ámbito temporal, los informes de periodo suman los flujos de los ciclos o hechos en estado `Activo` que los componen, sin doble cómputo, y reconcilian sus particiones con el total del ejercicio. El signo, el resultado negativo y el total del gasto neto se rigen íntegramente por `GAS-002`; este requisito solo fija su aditividad y reconciliación en el periodo, sin añadir regla de cálculo.
 - **No aditividad de saldos y posiciones:** los informes de periodo nunca suman saldos ni posiciones financieras entre ciclos; muestran siempre el valor en la fecha de corte correspondiente (`CUE-006`, `INV-003`, `INV-006`).
 
 ## INF-005 — Año financiado para seguimiento financiero y año natural excepcional
