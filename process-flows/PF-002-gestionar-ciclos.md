@@ -21,7 +21,7 @@ Cerrar y validar el ciclo actual, abrir el siguiente, mostrar el resultado antes
 - **Indivisibilidad total:** cierre del ciclo actual con derivación de su fin, registro de su validación definitiva sobre el periodo realmente cerrado, apertura del siguiente ciclo y resolución del borrador anticipado (si existe) en una única operación atómica (`CIC-001`, `CIC-007`, `CIC-014`, `CIC-019`, `PLA-013`).
 - **Cancelación o fallo:** ante bloqueo, rechazo, cancelación o fallo no se persisten cambios en el ciclo actual, no se crea el siguiente y el borrador anticipado permanece intacto (`CIC-006`, `CIC-014`, `CIC-019`, `PLA-013`).
 - **Comprobación bancaria:** sin persistencia de importes ni efectos sobre cuentas (`CIC-005`).
-- **Validación sobre el periodo resultante:** la validación que se registra corresponde al periodo realmente cerrado —desde el inicio del ciclo hasta el día anterior al nuevo inicio— (`CIC-003`, `CIC-014`). Si la fecha elegida acorta el periodo del ciclo que se cierra respecto del corte ya comprobado, se revisan antes de confirmar las comprobaciones bancarias afectadas sobre el nuevo corte (`CIC-005`, `CIC-014`).
+- **Validación sobre el periodo resultante:** la validación que se registra corresponde al periodo realmente cerrado —desde el inicio del ciclo hasta el día anterior al nuevo inicio— (`CIC-003`, `CIC-014`). Si la fecha de inicio elegida produce un fin derivado distinto del corte ya comprobado, se revisan antes de confirmar las comprobaciones bancarias afectadas sobre el nuevo corte; con la fecha por defecto no cambia el corte y no hay re-chequeo (`CIC-005`, `CIC-014`).
 
 ## Flujo del proceso
 
@@ -38,7 +38,7 @@ flowchart TD
   D2 -- No --> E2[Rechazar fecha propuesta<br/>CIC-014 · CIC-015 · CIC-019]
   E2 --> Z0
 
-  D2 -- Sí --> D3{¿Acorta el corte ya comprobado?}
+  D2 -- Sí --> D3{¿Fin derivado distinto del corte ya comprobado?}
   D3 -- Sí --> D4[Revisar comprobaciones bancarias afectadas sobre el nuevo corte<br/>Cycles.ValidateCycle · Accounts.GetPosition · CIC-005 · CIC-014 · CUE-006]
   D4 --> F1[Advertir nueva ventana de modificación<br/>Cycles.ValidateModificationWindow · CIC-014 · CIC-022]
   D3 -- No --> F1
@@ -74,7 +74,7 @@ flowchart TD
 | Comprobación bancaria opcional de cuentas configuradas (`C1`) | `Cycles.ValidateCycle`, `Accounts.GetPosition` | `CIC-005`, `CUE-004`, `CUE-006` |
 | Proponer y validar fecha de inicio del siguiente ciclo (`D1`) | `Cycles.CloseAndOpen`, `Cycles.ResolveCycle` | `CIC-014`, `CIC-015`, `CIC-017`..`CIC-020` |
 | Validar fecha e intervalo limpio (`D2`, `E2`) | `Cycles.CloseAndOpen`, `Cycles.ResolveCycle` | `CIC-014`, `CIC-015`, `CIC-019` |
-| Revisar comprobaciones bancarias afectadas si se acorta el corte (`D3`, `D4`) | `Cycles.ValidateCycle`, `Accounts.GetPosition` | `CIC-005`, `CIC-014`, `CUE-006` |
+| Revisar comprobaciones bancarias afectadas si el fin derivado difiere del corte ya comprobado (`D3`, `D4`) | `Cycles.ValidateCycle`, `Accounts.GetPosition` | `CIC-005`, `CIC-014`, `CUE-006` |
 | Advertir nueva ventana de modificación (`F1`) | `Cycles.ValidateModificationWindow` | `CIC-014`, `CIC-022` |
 | Seleccionar resolución del borrador anticipado (`F2`, `F3`) | `Planning.ResolveAdvanceDraft` | `PLA-013` |
 | Mostrar resultado antes de confirmar (`G1`) | `Cycles.CloseAndOpen` | `CIC-004`, `CIC-005`, `CIC-014`, `CIC-015`, `CIC-022` |
