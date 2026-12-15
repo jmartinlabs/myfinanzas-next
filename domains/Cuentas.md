@@ -32,6 +32,7 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 ## Propiedad de cálculos
 
 - **Posición de `Efectivo`:** `Accounts.GetPosition` (`CUE-006`), incluida la posición actual a la fecha civil del sistema (`CIC-020`).
+- **`Liquidez`:** magnitud derivada en vivo de la posición vigente de las cuentas elegibles (`CUE-004`, `CUE-006`).
 - **Posición y valoración de `Cartera de inversión`:** Inversiones (`Investments.PortfolioPositionAtDate`, `INV-002`, `INV-003`, `INV-006`). `Accounts.GetPosition` consume directamente la posición, valoración agregada, disponibilidad, completitud y subtotales parciales de `INV`, sin duplicar cálculos ni asumir cero ante ausencias (`CUE-006`, `CUE-010`).
 - **`Exterior`:** sin saldo calculable (`CUE-002`, `CUE-006`).
 

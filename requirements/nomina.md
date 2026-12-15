@@ -44,8 +44,10 @@ A partir de los datos de la paga y su neto válido (`NOM-006`, `NOM-007`) se cal
   - `Ordinaria` con `Guardia` distinto de `Sí`: `Neto`.
   - `Ordinaria` con `Guardia = Sí`: `(Devengo − Variable) − (Base IRPF − Variable) × tipo IRPF − (Devengo − Retención IRPF total − Neto)`.
 
+Si falta algún dato necesario para un derivado (base IRPF, tipo, devengo o neto), el derivado afectado queda `Sin informar` / `No disponible` (`CUE-010`); nunca se asume cero ni se completa con la fecha actual.
+
 ## NOM-009 — Seguimiento fiscal anual
-El sistema mantiene un seguimiento fiscal anual (por año natural, `INF-005`) con devengo, base IRPF, retenciones practicadas, tipo efectivo de retención, deducciones no IRPF y neto acumulado de todas las ordinarias y bonus reales del ejercicio, sin incluir previsiones ni simulaciones. `NOM` es la fuente normativa de estas magnitudes fiscales anuales; `INF` las consume sin duplicar cálculos. Si en el futuro se aprobara un pronóstico salarial (`NOM-012`, actualmente aplazado como mejora futura no vigente), podrá apoyarse en este seguimiento como fuente sin duplicar cálculos.
+El sistema mantiene un seguimiento fiscal anual (por año natural, `INF-005`) con devengo, base IRPF, retenciones practicadas, tipo efectivo de retención, deducciones no IRPF y neto acumulado de todas las ordinarias y bonus reales del ejercicio, sin incluir previsiones ni simulaciones. Si el ejercicio tiene datos fiscales incompletos, los acumulados se presentan como `Parcial` y nunca como completos (`CUE-010`, `INF-001`). `NOM` es la fuente normativa de estas magnitudes fiscales anuales; `INF` las consume sin duplicar cálculos. Si en el futuro se aprobara un pronóstico salarial (`NOM-012`, actualmente aplazado como mejora futura no vigente), podrá apoyarse en este seguimiento como fuente sin duplicar cálculos.
 
 ---
 

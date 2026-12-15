@@ -35,7 +35,7 @@ Los informes de ciclo consumen y presentan los resultados de `GAS` para los gast
 El producto ofrece una pantalla específica de seguimiento de Comida para un ciclo sobre una `Cuenta` ordinaria de naturaleza `Efectivo` (`CUE-001`, `CUE-003`), sin maestro independiente, sin almacenamiento paralelo, sin saldo inicial manual por ciclo, sin clasificación específica ni fórmula temporal propia (`CIC-004`, `CIC-016`, `CIC-020`). Reutilizando exclusivamente las capacidades generales de `CUE`, `MOV`, `GAS`, `TRA`, `TRA-ANT`, `CLA`, `CIC`, `PLA` e `INF`, consume y presenta en vivo para el ciclo consultado:
 - Saldo de apertura y saldo bancario real de cierre o corte de la `Cuenta` (`CUE-006`), mostrados explícitamente separados de los **recursos presupuestarios del ciclo** (`PLA-012`), señalando el importe de `Anticipo`s pendientes o recuperados en el ciclo (`TRA-ANT-001`, `TRA-ANT-002`, `TRA-ANT-003`) para que la diferencia entre ambas magnitudes sea trazable sin duplicar datos.
 - Financiación ordinaria neta recibida en la `Cuenta` (`TRA-001`), recursos presupuestarios del ciclo y efecto neto de gastos `A reponer` y `Reposición de fondos` integrados desde `PLA-012`, derivados exclusivamente de hechos reales en estado `Activo` (`CUE-006`, `MOV-013`, `GAS-004`, `INF-006`), sin duplicar devoluciones ni reposiciones y sin mezclar el gasto propio de Comida con otros gastos.
-- Gasto bruto, devoluciones de gasto (`GAS-002`, `GAS-003`) y gasto neto (`GRE` neto, `INF-004`).
+- Gasto bruto, devoluciones de gasto (`GAS-002`, `GAS-003`) y gasto neto (`GRE` neto, calculado conforme a `GAS-002` y con aditividad en el periodo según `INF-004`).
 - Gastos con `Subtipo = A reponer`, total repuesto y pendiente de reponer (`GAS-004`, `INF-006`), reflejando la regla de devoluciones en la `Cuenta` pagadora frente a otras `Cuenta`s receptoras.
 - Ritmo semanal de gasto integrado desde `PLA-012` (calculado con `CIC-020`; `No disponible` cuando los días transcurridos sean cero, sin división por cero ni valores ficticios, y visible cuando el ciclo abierto supere su duración provisional).
 - Previsión lineal de cierre integrada desde `PLA-012` (`No disponible` si los días transcurridos son cero o si el ciclo abierto supera su duración provisional sin fecha de fin conocida), junto con una barra de progreso como indicador rápido de consumo frente a los recursos del ciclo y un gráfico de evolución diaria con gasto real acumulado, proyección de gasto acumulado (visualmente diferenciada de la realidad) y límite de recursos del ciclo, excluyendo explícitamente movimientos `Pendiente`s y reposiciones no ejecutadas (`MOV-013`).
@@ -71,15 +71,14 @@ El seguimiento financiero calcula en vivo el indicador `Meses de cobertura` como
 
 `Meses de cobertura = Liquidez / Importe esencial mensual`
 
-- **Fuente de `Liquidez`:** suma en vivo de la posición vigente de todas las `Cuenta`s ordinarias con `Liquidez = Sí` (`CUE-004`) que estén en estado `Activa` en la situación actual (`CUE-006`, `CUE-008`), admitiendo valores positivos, cero y negativos reales (`CUE-007`).
+- **Fuente de `Liquidez`:** magnitud calculada y provista en vivo por Cuentas (`CUE-006`) para la situación actual, sin recalcularla en `INF`.
 - **Fuente de `Importe esencial mensual`:** valor definido en la planificación (`PLA-006`) del ciclo en curso (el ciclo abierto según `CIC-006`, `CIC-020`), esté dicha planificación en estado `Borrador` o `Confirmada` (`PLA-008`), sin tomarlo nunca del borrador anticipado (`PLA-013`) ni de la planificación de otro ciclo.
 - **Alcance limitado a la situación actual:** este indicador refleja únicamente la situación actual (liquidez vigente y planificación del ciclo en curso); las consultas históricas a fechas de corte pasadas no forman parte de este indicador sin una decisión expresa del propietario.
 - **Casos y ausencia de información (`CUE-010`):**
-  - **Datos faltantes:** si no existe ninguna `Cuenta` elegible computable con `Liquidez = Sí`, si la posición de cualquier `Cuenta` elegible con `Liquidez = Sí` no está disponible —por ejemplo, porque falta la valoración de algún activo en una `Cartera de inversión` incluida en `Liquidez` (`CUE-006`, `INV-006`) o por cualquier otro estado que impida calcularla (`CUE-010`)—, la `Liquidez` y `Meses de cobertura` se muestran como `No disponible` sin calcular un resultado parcial; del mismo modo, si no existe ciclo en curso o planificación aplicable, o si el `Importe esencial mensual` está sin informar, `Meses de cobertura` se muestra como `No disponible`.
-  - **Disponibilidad parcial:** si `Liquidez` incluye una `Cartera de inversión` cuya valoración global es `No disponible` aunque muestre un subtotal `Parcial` (`CUE-006`, `INV-006`), `Meses de cobertura` permanece como `No disponible` y nunca se calcula a partir de un subtotal parcial.
+  - **Datos faltantes:** si `Liquidez` figura como `No disponible` (`CUE-006`, `CUE-010` —incluida la disponibilidad parcial de alguna `Cartera de inversión` que la integre—), si no existe ciclo en curso o planificación aplicable, o si el `Importe esencial mensual` está sin informar, `Meses de cobertura` se muestra como `No disponible` sin calcular un resultado parcial.
   - **Denominador cero:** si el `Importe esencial mensual` es cero (`0,00 EUR`), `Meses de cobertura` se muestra como `No disponible` (sin división por cero).
-  - **Liquidez cero con importe esencial positivo:** cuando exista al menos una `Cuenta` elegible computable con `Liquidez = Sí`, su suma completa sea `0,00 EUR` y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` es `0` (cero real acreditado, nunca `No disponible`).
-  - **Liquidez negativa con importe esencial positivo:** cuando exista al menos una `Cuenta` elegible computable con `Liquidez = Sí`, su suma completa sea negativa (`< 0`) y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` conserva el signo negativo del cociente sin suelo en cero (`CUE-007`).
+  - **Liquidez cero con importe esencial positivo:** cuando `Liquidez` (`CUE-006`) sea `0,00 EUR` (cero real acreditado) y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` es `0` (nunca `No disponible`).
+  - **Liquidez negativa con importe esencial positivo:** cuando `Liquidez` (`CUE-006`) sea negativa (`< 0`) y el `Importe esencial mensual` sea estrictamente positivo (`> 0`), `Meses de cobertura` conserva el signo negativo del cociente sin suelo en cero (`CUE-007`).
 - **Sin objetivo configurable:** no existe ningún parámetro ni umbral configurable de objetivo de meses de cobertura.
 
 ## INF-012 — Flujo de caja
@@ -106,7 +105,7 @@ Permite consultar y agrupar las posiciones actuales por:
 - **`Naturaleza`** (`Efectivo` y `Cartera de inversión`, `CUE-003`).
 - **`Pocket`** (`CUE-004`).
 - **`Finalidad`** (`CUE-004`, aplicable únicamente a las `Cuenta`s de naturaleza `Efectivo`; declarada expresamente `No aplicable` para `Cartera de inversión`).
-- **`Liquidez`** (`CUE-004`).
+- **`Liquidez`** (`CUE-004`, consumiendo la magnitud derivada de `CUE-006`).
 
 Los `Pockets` y todas las demás agrupaciones son perspectivas distintas de las mismas posiciones financieras y nunca representan importes adicionales que se sumen al patrimonio total.
 
