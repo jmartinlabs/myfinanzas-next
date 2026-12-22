@@ -4,7 +4,7 @@ Proyecto de finanzas personales en fase de inicialización. Todavía no hay stac
 
 ## Punto de entrada
 
-La coordinación se rige por Watsabi 1.0 desde la instalación global, con `watsabi-lets-orchestrate` como punto de entrada. Este archivo no reproduce sus reglas, roles, delegación, autorizaciones ni verificación; solo recoge lo específico de MyFinanzas Next y las decisiones aprobadas que afectan al repositorio.
+La coordinación se rige por Watsabi 2.0 desde la instalación global, con `watsabi-lets-cook` como punto de entrada. Este archivo no reproduce sus reglas, roles, delegación, autorizaciones ni verificación; solo recoge lo específico de MyFinanzas Next y las decisiones aprobadas que afectan al repositorio.
 
 ## Metodología
 
