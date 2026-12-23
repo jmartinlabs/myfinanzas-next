@@ -18,7 +18,7 @@ El subdominio se articula sobre un **`Agrupador` de naturaleza `Compartido` inmu
 - **Presentación viva del reparto (`Coste común`, `Importe asignado` y `Resto por asignar`):** la vista del caso compartido presenta en vivo, sin almacenamiento editable ni redondeos silenciosos:
   - **`Coste común`:** total neto de compras propias y de terceros menos devoluciones comerciales (`GAS-CMP-005`).
   - **`Importe asignado`:** suma de las cuotas asignadas según el acuerdo vigente:
-    - cuando `P_total > 0` y `Remanente >= 0`: suma de las cuotas fijas y ponderadas de los participantes terceros y de la cuota ponderada del propietario (igualando exactamente al `Coste común`);
+    - cuando `P_total > 0` y `Remanente >= 0`: suma de todas las cuotas fijas y ponderadas de los participantes económicos —**incluidas expresamente tanto la cuota fija como la cuota ponderada del propietario**, junto con todas las cuotas fijas y ponderadas de los terceros participantes— (igualando exactamente al `Coste común`);
     - cuando `P_total = 0` y `Remanente >= 0`: `Σ Importes fijos` (cuotas fijas asignadas expresamente a terceros y, si existiera, al propietario).
   - **`Resto por asignar` (informativo):** `max(0, Coste común − Importe asignado)` cuando `Remanente >= 0`:
     - con `P_total > 0`, todo el `Remanente` queda distribuido automáticamente por el algoritmo y `Resto por asignar = 0,00 EUR`;
