@@ -11,4 +11,4 @@ Su identificación funcional utiliza el `Subtipo` opcional del catálogo (`MOV-0
 
 Únicamente `Nómina` y `Bonus` admiten asociación bancaria 1:1 con Nómina conforme a `NOM-005` (`Nómina` con paga `Ordinaria`; `Bonus` con paga `Bonus`); `Intereses`, `Promoción` y `Subtipo` vacío no admiten asociación salarial. Al corregir un `Ingreso` `Activo` asociado a una paga (`MOV-009`), el `Subtipo` debe mantener compatibilidad estricta con el tipo de paga (`NOM-005`).
 
-Quedan excluidas de `Ingreso` las entradas correspondientes a `Recuperación de inversión` (`INV-001`), `Aportación a gasto` (`DEU-012`, `GAS-002`) y `Devolución de gasto` (`GAS-003`), así como las transferencias entre cuentas propias (`TRA-001`, `DEU-011`).
+Quedan excluidas de `Ingreso` las entradas correspondientes a `Recuperación de inversión` (`INV-001`), `Aportación a gasto` (`DEU-012`, `GAS-002`), `Devolución de gasto` (`GAS-003`) y `Devolución de préstamo` desde `Exterior` (`DEU-011`), así como las transferencias entre cuentas propias (`TRA-001`, `DEU-011`).
