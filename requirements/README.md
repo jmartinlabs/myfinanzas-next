@@ -47,7 +47,7 @@ Estado vigente: **12 dominios y 1 subdominio (`GAS-CMP`)**, con **121 requisitos
 | `NOM` | Nómina | [`nomina.md`](nomina.md) | 9 |
 | `INF` | Informes | [`informes.md`](informes.md) | 13 |
 
-Cada requisito tiene un identificador estable con el prefijo de su **dominio o subdominio propietario** y numeración consecutiva dentro de él (`PREFIJO-001`, `PREFIJO-002`, …).
+Cada requisito tiene un identificador estable con el prefijo de su **dominio o subdominio propietario** y numeración secuencial de asignación dentro de él (`PREFIJO-001`, `PREFIJO-002`, …; los requisitos retirados posteriormente dejan huecos que nunca se renumeran ni reutilizan).
 
 - **Un propietario por regla.** Una regla o cálculo vive en un único requisito; los consumidores lo citan y no reproducen su contenido.
 - **Estabilidad de IDs.** Los identificadores de este catálogo son definitivos: no se renumeran por reorganizar secciones ni se reutilizan para otro requisito.
