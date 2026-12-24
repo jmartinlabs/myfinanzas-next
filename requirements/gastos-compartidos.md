@@ -1,6 +1,6 @@
 # Gastos compartidos (`GAS-CMP`)
 
-Subdominio dependiente de `GAS` (único subdominio vigente del catálogo). Gobierna el caso compartido sobre `Agrupador Compartido` (`MOV-017`), el coste común, el acuerdo de distribución determinista, la presentación de `Importe asignado` y `Resto por asignar`, y el cierre/reapertura en cascada. La identidad y asociaciones de personas residen en `MOV-018`; los cobros, reembolsos y saldos individuales residen en `DEU · Compartida`; el gasto neto en `GAS-002`.
+Subdominio dependiente de `GAS` (único subdominio vigente del catálogo). Gobierna el caso compartido sobre `Agrupador Compartido` (`MOV-017`), el coste común, el acuerdo de distribución determinista, la presentación de `Importe asignado` y `Resto por asignar`, y el cierre/reapertura en cascada. La identidad y asociaciones de personas residen en `MOV-018`; la generación automática de **una única obligación compartida estable por `(Agrupador, Participante)`** —sin cuota del propietario como deuda, sin creación manual y sin entidades intermedias en `Movimientos`— así como sus cobros, reembolsos y saldos individuales residen en `DEU · Compartida` (`DEU-001`, `DEU-004`, `DEU-009`, `DEU-012`); el gasto neto en `GAS-002`.
 
 ---
 
@@ -28,7 +28,7 @@ El subdominio se articula sobre un **`Agrupador` de naturaleza `Compartido` inmu
 - **Propiedades garantizadas:** suma exacta igual al `Coste común` (con `Remanente >= 0`), cero cuotas negativas, cero pérdida/invención de céntimos y determinismo total independiente del orden de edición o renombrados.
 
 ## GAS-CMP-004 — Cierre en cascada y reapertura del caso compartido
-El cierre operativo del caso se ejecuta desde el `Agrupador` `Compartido` (`MOV-017`) en cascada sobre su padre `DEU · Compartida` y sus hijos (`DEU-009`).
+El cierre operativo del caso se ejecuta desde el `Agrupador` `Compartido` (`MOV-017`) en cascada sobre su padre `DEU · Compartida` y sus obligaciones hijas automáticas únicas por `(Agrupador, Participante)` (`DEU-001`, `DEU-004`, `DEU-009`, sin cuota del propietario como deuda, sin creación manual y sin entidades intermedias en `Movimientos`).
 - Se **bloquea** el cierre si el acuerdo de reparto es incoherente («Reparto pendiente de ajustar», `GAS-CMP-001`, `GAS-CMP-005`).
 - Con reparto coherente, se **permite cerrar** aunque existan hijos con importes pendientes de cobro o de reembolso: el cierre **no liquida ni extingue** las obligaciones (`DEU-009`).
 - **Estando cerrado:** se bloquean nuevas compras (propias o de terceros) y ajustes manuales del acuerdo de reparto; **se permiten** sin reabrir el `Agrupador` las `Aportación a gasto`, los `Reembolso a participante` (`DEU-012`) y las `Devolución de gasto` comerciales vinculadas (`GAS-003`, `GAS-CMP-005`).
