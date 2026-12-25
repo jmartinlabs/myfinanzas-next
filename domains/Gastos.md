@@ -23,7 +23,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
 | `Expenses.Recognize` | Reconocer gasto | Validar la estructura económica específica de cada variante de `Gasto` y determinar su tratamiento financiero | `GAS-001` |
-| `Expenses.NetByClassification` | Calcular gasto neto | Proveer la fuente única en vivo del gasto neto por clasificación y ciclo real | `GAS-002` |
+| `Expenses.NetByClassification` | Calcular gasto neto | Proveer la fuente única en vivo del gasto neto por clasificación, `Partida` o `Agrupador` en ciclo real | `GAS-002` |
 | `Expenses.ReturnCapacity` | Consultar capacidad devuelta | Calcular en vivo el importe devuelto y la capacidad devuelta pendiente de un `Gasto` | `GAS-003` |
 | `Expenses.RegisterReturn` | Registrar devolución de gasto | Gestionar el alta, corrección y protecciones de `Devolución de gasto` reutilizando `Expenses.ReturnCapacity` | `GAS-003` |
 | `Expenses.RegisterWithFinancing` | Registrar gasto con financiación | Coordinar atómicamente un gasto ordinario propio con su `Transferencia` de financiación asociada y su ciclo de vida | `GAS-005` |
@@ -38,10 +38,10 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 
 ### `Expenses.NetByClassification`
 
-- **ID semántico estable y propósito:** `Expenses.NetByClassification` — Proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación y ciclo real (`GAS-002`).
-- **Entradas y resultado:** Recibe el ciclo real (o periodo compatible) y el eje de clasificación opcional; devuelve el gasto neto calculado en vivo conforme a `GAS-002`.
+- **ID semántico estable y propósito:** `Expenses.NetByClassification` — Proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación, `Partida` o `Agrupador` en ciclo real (`GAS-002`).
+- **Entradas y resultado:** Recibe el ciclo real (o periodo compatible) y el ámbito opcional de consulta (eje de clasificación, `Partida` o `Agrupador`); devuelve el gasto neto calculado en vivo conforme a `GAS-002` (`MOV-017`, `PLA-004`).
 - **Validaciones locales:** Criterios de inclusión, exclusión, signo y no duplicación de la fórmula única (`GAS-002`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`, `MOV-017`) mediante `Movements.Query` para hechos `Activo`s y aportaciones voluntarias en `Agrupador Normal` (`MOV-017`, `GAS-002`), **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle`, **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`, y contexto de consulta de **Préstamos y Deudas** (`DEU`, `DEU-012`) mediante `Debts.PositionsAtDate` para los conceptos de neteo computables de `GAS-002` (que incluyen tanto las aportaciones voluntarias en `Agrupador Normal`, `MOV-017`, como las operaciones de `DEU · Compartida`, `DEU-012`). *Invocada por:* **Movimientos** (`MOV`, `MOV-017`), **Planificación** (`PLA`, `PLA-004`, `Planning.BudgetItemConsumption`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-007`, `INF-012`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`, `MOV-017`) mediante `Movements.Query` para hechos `Activo`s y aportaciones voluntarias en `Agrupador Normal` (`MOV-017`, `GAS-002`), **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle`, **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`, **Planificación** (`PLA`, `PLA-001`) mediante `Planning.GetBudgetItem` cuando el ámbito sea por `Partida` (solo lectura), y contexto de consulta de **Préstamos y Deudas** (`DEU`, `DEU-012`) mediante `Debts.PositionsAtDate` para los conceptos de neteo computables de `GAS-002` (que incluyen tanto las aportaciones voluntarias en `Agrupador Normal`, `MOV-017`, como las operaciones de `DEU · Compartida`, `DEU-012`). *Invocada por:* **Movimientos** (`MOV`, `MOV-017`), **Planificación** (`PLA`, `PLA-004`, `Planning.BudgetItemConsumption`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-007`, `INF-012`).
 - **Requisitos asociados:** `GAS-002`.
 
 ### `Expenses.ReturnCapacity`
