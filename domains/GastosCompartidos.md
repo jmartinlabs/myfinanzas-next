@@ -6,15 +6,15 @@
 
 ## Propósito
 
-Gobernar el caso compartido sobre `Agrupador` de naturaleza `Compartido`: cálculo en vivo del coste común, reparto mixto determinista al céntimo (con presentación de `Importe asignado` y `Resto por asignar`), tratamiento de devoluciones comerciales, ajuste del acuerdo de reparto y cierre/reapertura en cascada. La liquidación económica, las obligaciones estables `(Agrupador, Participante)`, las coberturas y los saldos individuales quedan delegados íntegramente en `DEU · Compartida`.
+Gobernar el caso compartido sobre `Agrupador` de naturaleza `Compartido`: cálculo en vivo del coste común, reparto mixto determinista al céntimo (con `Importe asignado` y `Resto por asignar`), recálculo tras devoluciones comerciales, ajuste del acuerdo de reparto y cierre/reapertura en cascada. La liquidación económica, las obligaciones estables `(Agrupador, Participante)`, las coberturas y los saldos individuales quedan delegados íntegramente en `DEU · Compartida`.
 
 ## Entidades y conceptos del dominio
 
-- **Caso compartido:** realidad funcional articulada sobre un `Agrupador` de naturaleza `Compartido` inmutable desde el alta, sin importe ni efecto financiero propio (`GAS-CMP-001`, `MOV-017`).
-- **Acuerdo global de reparto:** único acuerdo por `Agrupador` que asigna a los participantes económicos (incluido el propietario) un importe fijo o partes ponderadas (`GAS-CMP-001`, `GAS-CMP-007`).
-- **Coste común:** agregado neto en vivo de compras propias y de terceros menos devoluciones comerciales vinculadas al caso (`GAS-CMP-001`, `GAS-CMP-005`).
-- **Importe asignado y Resto por asignar:** magnitudes vivas de presentación del reparto (informativo el `Resto por asignar`, sin constituir deuda ni obligación en `DEU`) (`GAS-CMP-001`).
-- **Descuadre temporal («Reparto pendiente de ajustar»):** estado de incoherencia del acuerdo cuando la suma de importes fijos supera el coste común (`GAS-CMP-001`, `GAS-CMP-004`, `GAS-CMP-005`).
+- **Caso compartido:** realidad funcional articulada sobre un `Agrupador` `Compartido` (`GAS-CMP-001`, `MOV-017`).
+- **Acuerdo global de reparto:** acuerdo único por `Agrupador` sobre los participantes económicos y sus parámetros de reparto (`GAS-CMP-001`, `GAS-CMP-007`).
+- **Coste común:** magnitud agregada en vivo del caso compartido (`GAS-CMP-001`, `GAS-CMP-005`).
+- **Importe asignado y Resto por asignar:** magnitudes vivas de presentación del reparto (`GAS-CMP-001`).
+- **Descuadre temporal («Reparto pendiente de ajustar»):** estado de incoherencia del acuerdo de reparto (`GAS-CMP-001`, `GAS-CMP-004`, `GAS-CMP-005`).
 
 ## Capacidades
 
@@ -22,41 +22,32 @@ Gobernar el caso compartido sobre `Agrupador` de naturaleza `Compartido`: cálcu
 
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
-| `SharedExpenses.AllocateShares` | Calcular coste común y reparto | Calcular en vivo coste común, cuotas deterministas al céntimo, `Importe asignado`, `Resto por asignar` y coherencia del acuerdo | `GAS-CMP-001` |
-| `SharedExpenses.ApplyCommercialReturn` | Aplicar devolución comercial | Evaluar el efecto de una `Devolución de gasto` comercial en el coste común, cuotas ponderadas y estado de coherencia del caso | `GAS-CMP-005` |
-| `SharedExpenses.AdjustAgreement` | Ajustar acuerdo de reparto | Gestionar participantes económicos y parámetros del acuerdo con recálculo automático en vivo mientras el caso esté abierto | `GAS-CMP-007` |
-| `SharedExpenses.CloseAndReopenCase` | Cerrar y reabrir caso | Ejecutar el cierre operativo en cascada sobre `DEU · Compartida` y permitir la reapertura explícita del caso compartido | `GAS-CMP-004` |
+| `SharedExpenses.AllocateShares` | Calcular coste común y reparto | Calcular en vivo coste común, cuotas, `Importe asignado`, `Resto por asignar`, recálculo tras devoluciones comerciales y coherencia del acuerdo | `GAS-CMP-001`, `GAS-CMP-005` |
+| `SharedExpenses.AdjustAgreement` | Ajustar acuerdo de reparto | Gestionar participantes económicos y parámetros del acuerdo con recálculo en vivo mientras el caso esté abierto | `GAS-CMP-007` |
+| `SharedExpenses.CloseAndReopenCase` | Cerrar y reabrir caso | Ejecutar el cierre operativo en cascada sobre `DEU · Compartida` y la reapertura explícita del caso compartido | `GAS-CMP-004` |
 
 ### `SharedExpenses.AllocateShares`
 
-- **ID semántico estable y propósito:** `SharedExpenses.AllocateShares` — Calcular en vivo el `Coste común`, el reparto mixto determinista al céntimo (incluyendo al propietario), `Importe asignado`, `Resto por asignar` y la señal de descuadre temporal (`GAS-CMP-001`).
-- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y, opcionalmente, una fecha de corte `D` (para evaluación coherente sobre reglas vigentes sin versionado histórico); devuelve coste común, cuotas por participante económico, `Importe asignado`, `Resto por asignar` (o `No disponible` ante descuadre) y estado de coherencia del acuerdo (`GAS-CMP-001`).
-- **Validaciones locales:** Naturaleza `Compartido` del caso, incompatibilidad de importes o cuotas negativas, determinismo y reconciliación exacta al céntimo, carácter exclusivamente informativo del `Resto por asignar`, cuota provisional de participantes aún sin asignación y detección de «Reparto pendiente de ajustar» (`GAS-CMP-001`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-017`, `MOV-018`) para el `Agrupador` `Compartido`, hechos en estado `Activo` e identidades estables de `Participante`; **Gastos** (`GAS`, `GAS-001`, `GAS-003`) para compras propias, compras de terceros y devoluciones comerciales; **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) y **Planificación** (`PLA`, `PLA-001`) para la estructura clasificatoria y de `Partida` del `Agrupador`; **Cuentas** (`CUE`, `CUE-010`) para la calificación explícita `No disponible`. *Invocada por:* `SharedExpenses.ApplyCommercialReturn`, `SharedExpenses.AdjustAgreement` y `SharedExpenses.CloseAndReopenCase` (reutilización interna), y **Préstamos y Deudas** (`DEU`, `DEU-007`) para obtener `Coste común(D)` y `Cuota(D)`.
-- **Requisitos asociados:** `GAS-CMP-001`.
-
-### `SharedExpenses.ApplyCommercialReturn`
-
-- **ID semántico estable y propósito:** `SharedExpenses.ApplyCommercialReturn` — Evaluar y reflejar en vivo una `Devolución de gasto` comercial (`GAS-003`) dentro del caso compartido, preservando importes fijos, recalculando cuotas ponderadas y detectando posibles descuadres incluso con el caso cerrado (`GAS-CMP-005`).
-- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y la devolución comercial `Activo` vinculada; devuelve el estado actualizado del reparto en vivo —incluida la advertencia «Reparto pendiente de ajustar» si procede— sin alterar liquidaciones previas ni gasto neto propio cuando sea compra de tercero (`GAS-CMP-005`).
-- **Validaciones locales:** Preservación de importes fijos, no aplicación de reparto proporcional por compra individual, no bloqueo del hecho real ante descuadre temporal y exigencia de reapertura cuando un caso cerrado requiera ajuste manual (`GAS-CMP-005`).
-- **Dependencias de otros dominios:** **Gastos** (`GAS`, `GAS-002`, `GAS-003`) para la devolución vinculada y la exclusión del gasto neto propio en compras de terceros; **Préstamos y Deudas** (`DEU`, `DEU-007`, `DEU-009`) para el reflejo en cobertura neta y eventual reactivación de pendientes en `DEU · Compartida`. *Reutilización interna:* `SharedExpenses.AllocateShares` recalcula en vivo coste común, cuotas, `Importe asignado`, `Resto por asignar` y coherencia del acuerdo (`GAS-CMP-001`).
-- **Requisitos asociados:** `GAS-CMP-005`.
+- **ID semántico estable y propósito:** `SharedExpenses.AllocateShares` — Calcular en vivo el `Coste común`, el reparto mixto determinista al céntimo, `Importe asignado`, `Resto por asignar`, el recálculo tras devoluciones comerciales y la señal de descuadre temporal (`GAS-CMP-001`, `GAS-CMP-005`).
+- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y, opcionalmente, una fecha de corte `D`; devuelve el coste común, las cuotas por participante económico, `Importe asignado`, `Resto por asignar` (o `No disponible`) y el estado de coherencia del acuerdo (`GAS-CMP-001`, `GAS-CMP-005`).
+- **Validaciones locales:** Naturaleza `Compartido` del caso, criterios de reparto mixto determinista y coherencia del acuerdo (`GAS-CMP-001`), y reglas de recálculo ante devoluciones comerciales (`GAS-CMP-005`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-017`, `MOV-018`) para el `Agrupador` `Compartido`, hechos en estado `Activo` e identidades de `Participante`; **Gastos** (`GAS`, `GAS-001`..`GAS-003`) para compras propias, compras de terceros y devoluciones comerciales; **Préstamos y Deudas** (`DEU`, `DEU-007`, `DEU-009`) para el reflejo en cobertura neta y eventual reactivación de pendientes tras devoluciones comerciales (`GAS-CMP-005`); **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) y **Planificación** (`PLA`, `PLA-001`) para la estructura del `Agrupador`; **Cuentas** (`CUE`, `CUE-010`) para la calificación explícita `No disponible`. *Invocada por:* `SharedExpenses.AdjustAgreement` y `SharedExpenses.CloseAndReopenCase` (reutilización interna), y **Préstamos y Deudas** (`DEU`, `DEU-007`) para obtener `Coste común(D)` y `Cuota(D)`.
+- **Requisitos asociados:** `GAS-CMP-001`, `GAS-CMP-005`.
 
 ### `SharedExpenses.AdjustAgreement`
 
-- **ID semántico estable y propósito:** `SharedExpenses.AdjustAgreement` — Permitir la edición del acuerdo global de reparto (alta de participantes económicos, cambio de pesos o importes fijos, retirada sin histórico o fijación de cuota a cero con histórico) mientras el `Agrupador` `Compartido` esté abierto o reabierto, desencadenando recálculo automático en vivo (`GAS-CMP-007`).
-- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y las modificaciones sobre el acuerdo de reparto; devuelve el acuerdo actualizado y su reparto recalculado en vivo, o rechazo íntegro si el caso está cerrado o incumple las restricciones aplicables (`GAS-CMP-007`).
-- **Validaciones locales:** Exigencia de estado abierto del caso, admisión de parámetros válidos, preservación del histórico (prohibición de eliminar participantes con actividad histórica, permitiendo únicamente cuota cero) e independencia del acuerdo frente a movimientos de liquidación (`GAS-CMP-007`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`, `MOV-018`) para la asociación y verificación de actividad histórica de `Participante`s; **Préstamos y Deudas** (`DEU`, `DEU-001`, `DEU-003`, `DEU-007`..`DEU-009`) para la sincronización de obligaciones hijas únicas y la protección frente a borrado con actividad histórica. *(Conforme a `GAS-CMP-007`, ajustar el acuerdo no constituye excepción a `CIC-022` ni dispara `Cycles.MarkPending`, `CIC-011`.)* *Reutilización interna:* `SharedExpenses.AllocateShares` recalcula en vivo el reparto actualizado (`GAS-CMP-001`).
+- **ID semántico estable y propósito:** `SharedExpenses.AdjustAgreement` — Editar el acuerdo global de reparto mientras el `Agrupador` `Compartido` esté abierto o reabierto, desencadenando recálculo automático en vivo (`GAS-CMP-007`).
+- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y las modificaciones del acuerdo; devuelve el acuerdo actualizado y su reparto recalculado en vivo, o rechazo íntegro (`GAS-CMP-007`).
+- **Validaciones locales:** Elegibilidad de estado abierto del caso, validez de parámetros del acuerdo e independencia frente a movimientos de liquidación (`GAS-CMP-007`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`, `MOV-018`) para la asociación y verificación de actividad histórica de `Participante`s (`GAS-CMP-007`); **Préstamos y Deudas** (`DEU`, `DEU-001`, `DEU-003`, `DEU-007`..`DEU-009`) para la sincronización de obligaciones hijas únicas y la comprobación de actividad histórica de participantes (`GAS-CMP-007`). *(Fuera de `CIC-011` y `CIC-022`.)* *Reutilización interna:* `SharedExpenses.AllocateShares` (`GAS-CMP-001`, `GAS-CMP-005`).
 - **Requisitos asociados:** `GAS-CMP-007`.
 
 ### `SharedExpenses.CloseAndReopenCase`
 
-- **ID semántico estable y propósito:** `SharedExpenses.CloseAndReopenCase` — Ejecutar el cierre operativo en cascada del caso compartido sobre `DEU · Compartida` (sin liquidar obligaciones pendientes) y gestionar su reapertura explícita (`GAS-CMP-004`).
-- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y la acción (`Cerrar` o `Reabrir`); devuelve el estado operativo actualizado en cascada o rechazo íntegro ante descuadre temporal en el cierre (`GAS-CMP-004`).
-- **Validaciones locales:** Elegibilidad de cierre y reapertura, bloqueo del cierre ante acuerdo incoherente, preservación de operaciones admitidas en estado cerrado (`Aportación a gasto`, `Reembolso a participante` y `Devolución de gasto` comercial) y bloqueo de nuevas compras y ajustes de reparto mientras permanezca cerrado (`GAS-CMP-004`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`) para el estado operativo del `Agrupador` `Compartido` (y la referencia de reapertura aplicable a `Agrupador`es `Normal`es); **Préstamos y Deudas** (`DEU`, `DEU-001`, `DEU-004`, `DEU-009`, `DEU-012`) para la cascada sobre el padre e hijos de `DEU · Compartida` sin extinguir pendientes y las operaciones de liquidación permitidas con caso cerrado. *Reutilización interna:* `SharedExpenses.AllocateShares` verifica la coherencia del acuerdo antes de autorizar el cierre (`GAS-CMP-001`).
+- **ID semántico estable y propósito:** `SharedExpenses.CloseAndReopenCase` — Ejecutar el cierre operativo en cascada del caso compartido sobre `DEU · Compartida` y gestionar su reapertura explícita (`GAS-CMP-004`).
+- **Entradas y resultado:** Recibe el identificador del `Agrupador` `Compartido` y la acción (`Cerrar` o `Reabrir`); devuelve el estado operativo actualizado en cascada o rechazo íntegro (`GAS-CMP-004`).
+- **Validaciones locales:** Elegibilidad de cierre y reapertura y alcance operativo en estado cerrado conforme a `GAS-CMP-004`.
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`) para el estado operativo del `Agrupador` `Compartido`; **Préstamos y Deudas** (`DEU`, `DEU-001`, `DEU-004`, `DEU-009`, `DEU-012`) para la cascada sobre `DEU · Compartida` y las operaciones admitidas con caso cerrado. *Reutilización interna:* `SharedExpenses.AllocateShares` (`GAS-CMP-001`, `GAS-CMP-005`).
 - **Requisitos asociados:** `GAS-CMP-004`.
 
 ## Propiedad de cálculos

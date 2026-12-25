@@ -9,8 +9,8 @@ Definir la estructura, la identificación funcional por `Subtipo` opcional, el r
 
 ## Entidades y conceptos del dominio
 
-- **Ingreso:** especialización económica de `Movimiento` (`MOV-006`) que representa una entrada real desde `Exterior` hacia una cuenta propia de `Efectivo` con carácter de ingreso económico (`ING-001`).
-- **Subtipo funcional de ingreso:** clasificación opcional (`Nómina`, `Bonus`, `Intereses`, `Promoción` o vacío) procedente del catálogo común (`ING-001`, `MOV-006`).
+- **Ingreso:** especialización económica de `Movimiento` (`MOV-006`) con carácter de ingreso económico (`ING-001`).
+- **Subtipo funcional de ingreso:** clasificación opcional procedente del catálogo común (`ING-001`, `MOV-006`).
 
 ## Capacidades
 
@@ -22,10 +22,10 @@ Definir la estructura, la identificación funcional por `Subtipo` opcional, el r
 
 ### `Income.Recognize`
 
-- **ID semántico estable y propósito:** `Income.Recognize` — Validar la estructura, el `Subtipo` funcional opcional, las exclusiones frente a otras entradas y el reconocimiento económico de un `Ingreso`, preservando la compatibilidad salarial cuando esté asociado a una paga (`ING-001`).
-- **Entradas y resultado:** Recibe la propuesta de `Ingreso` (o corrección de uno `Activo`) con `Cuenta Origen`, `Cuenta Destino` y `Subtipo` opcional; devuelve la calificación económica validada o rechazo íntegro (`ING-001`).
-- **Validaciones locales:** Admisión exclusiva de los subtipos funcionales vigentes (o ausencia de subtipo), prohibición de `Subcategoría`, `Categoría`, `Partida` y `Agrupador`, distinción entre `Promoción` y devolución comercial, y exclusión de entradas que no constituyen ingreso económico (`ING-001`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-009`, `MOV-017`) para la mecánica común, el catálogo de subtipos y la prohibición de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para validar `Exterior` y `Cuenta Destino` `Efectivo` `Activa`; **Nómina** (`NOM`, `NOM-005`) para la compatibilidad estricta de asociación bancaria 1:1 en `Nómina` y `Bonus`, incluida su preservación en corrección. *Invocada o consumida por:* **Nómina** (`NOM`, `NOM-005`, `NOM-007`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-012`).
+- **ID semántico estable y propósito:** `Income.Recognize` — Validar la estructura, el `Subtipo` funcional, las exclusiones y el reconocimiento económico del `Ingreso` (`ING-001`).
+- **Entradas y resultado:** Recibe la propuesta o corrección de `Ingreso`; devuelve la calificación económica validada o rechazo íntegro (`ING-001`).
+- **Validaciones locales:** Elegibilidad de subtipo funcional, atributos excluidos y delimitación frente a otras entradas reales conforme a `ING-001`.
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-009`, `MOV-017`) para mecánica común, catálogo de subtipos y restricciones de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para elegibilidad de cuentas; **Nómina** (`NOM`, `NOM-005`) para compatibilidad con la asociación bancaria 1:1. *Invocada o consumida por:* **Nómina** (`NOM`, `NOM-005`, `NOM-007`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-012`).
 - **Requisitos asociados:** `ING-001`.
 
 ## Propiedad de cálculos

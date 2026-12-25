@@ -9,8 +9,8 @@ Definir la estructura, el registro y el efecto financiero de la `Transferencia` 
 
 ## Entidades y conceptos del dominio
 
-- **Transferencia ordinaria:** especialización de `Movimiento` (`Tipo = Transferencia` con `Subtipo` vacío) que traslada fondos entre dos cuentas propias distintas y activas de `Efectivo`, sin participación de `Exterior` (`TRA-001`, `MOV-006`).
-- **Casilla `Anticipo`:** marca booleana disponible en transferencias ordinarias elegibles (fuera de las generadas por planificación y de los subtipos contextuales) para gestionar un préstamo interno en `DEU · Interna` (`TRA-001`, `DEU-004`).
+- **Transferencia ordinaria:** especialización de `Movimiento` (`MOV-006`) de traslado interno entre cuentas propias de `Efectivo` (`TRA-001`).
+- **Casilla `Anticipo`:** marca booleana en transferencias ordinarias elegibles vinculada a `DEU · Interna` (`TRA-001`, `DEU-004`).
 
 ## Capacidades
 
@@ -22,10 +22,10 @@ Definir la estructura, el registro y el efecto financiero de la `Transferencia` 
 
 ### `Transfers.ExecuteOrdinary`
 
-- **ID semántico estable y propósito:** `Transfers.ExecuteOrdinary` — Validar la estructura, el efecto financiero interno neutro y la elegibilidad de la casilla booleana `Anticipo` de una `Transferencia` ordinaria (`TRA-001`).
-- **Entradas y resultado:** Recibe la propuesta de `Transferencia` ordinaria (`Cuenta Origen`, `Cuenta Destino`, origen funcional y marca opcional `Anticipo`); devuelve el traslado interno validado o rechazo íntegro (`TRA-001`).
-- **Validaciones locales:** Exigencia de `Subtipo` vacío, distinción entre `Cuenta Origen` y `Cuenta Destino`, exclusión de `Exterior`, prohibición de `Subcategoría`, `Categoría`, `Partida` y `Agrupador`, no cómputo como ingreso ni gasto económico, y elegibilidad de la casilla `Anticipo` según el origen de la transferencia (`TRA-001`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-017`) para la mecánica común, estados (incluido `Pendiente`) y prohibición de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para validar dos cuentas ordinarias `Efectivo` `Activa`s y la ausencia de `Exterior`; **Préstamos y Deudas** (`DEU`, `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) para el marcado, desmarcado, reactivación y efectos de la casilla `Anticipo` en `DEU · Interna`. *Invocada o consumida por:* **Gastos** (`GAS`, `GAS-005`) para la financiación asociada; **Planificación** (`PLA`, `PLA-009`, `PLA-010`, `PLA-012`) para transferencias generadas al confirmar planificación y seguimiento presupuestario; **Informes** (`INF`, `INF-012`) para el flujo de caja.
+- **ID semántico estable y propósito:** `Transfers.ExecuteOrdinary` — Validar la estructura, el efecto financiero interno neutro y la elegibilidad de la casilla `Anticipo` de una `Transferencia` ordinaria (`TRA-001`).
+- **Entradas y resultado:** Recibe la propuesta de `Transferencia` ordinaria y su marca opcional `Anticipo`; devuelve el traslado interno validado o rechazo íntegro (`TRA-001`).
+- **Validaciones locales:** Estructura, atributos excluidos, neutralidad económica y elegibilidad de la casilla `Anticipo` conforme a `TRA-001`.
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-017`) para mecánica común, estados y restricciones de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para elegibilidad de cuentas propias y exclusión de `Exterior`; **Préstamos y Deudas** (`DEU`, `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) para el ciclo de vida y efectos de `Anticipo` en `DEU · Interna`. *Invocada o consumida por:* **Gastos** (`GAS`, `GAS-005`), **Planificación** (`PLA`, `PLA-009`, `PLA-010`, `PLA-012`) e **Informes** (`INF`, `INF-012`).
 - **Requisitos asociados:** `TRA-001`.
 
 ## Propiedad de cálculos
