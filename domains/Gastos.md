@@ -5,7 +5,7 @@
 
 ## Propósito
 
-Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer la fuente normativa única del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, y coordinar el registro atómico de un gasto propio con su financiación asociada, sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
+Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, y coordinar el registro atómico de un gasto propio con su financiación asociada, sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
 
 ## Entidades y conceptos del dominio
 
@@ -38,7 +38,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 
 ### `Expenses.NetByClassification`
 
-- **ID semántico estable y propósito:** `Expenses.NetByClassification` — Proveer la fuente normativa única del cálculo en vivo del gasto neto por clasificación y ciclo real (`GAS-002`).
+- **ID semántico estable y propósito:** `Expenses.NetByClassification` — Proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación y ciclo real (`GAS-002`).
 - **Entradas y resultado:** Recibe el ciclo real (o periodo compatible) y el eje de clasificación opcional; devuelve el gasto neto calculado en vivo conforme a `GAS-002`.
 - **Validaciones locales:** Criterios de inclusión, exclusión, signo y no duplicación de la fórmula única (`GAS-002`).
 - **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`, `MOV-017`), **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle`, y **Préstamos y Deudas** (`DEU`, `DEU-012`) para conceptos de neteo computables. *Reutilización interna:* `Expenses.Recognize` (`GAS-001`) y `Expenses.RegisterReturn` (`GAS-003`). *Invocada por:* **Planificación** (`PLA`, `PLA-004`, `PLA-012`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-007`, `INF-012`).

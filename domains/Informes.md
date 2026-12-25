@@ -54,7 +54,7 @@ Componer en vivo los informes, vistas, consultas dinámicas y métricas agregada
 
 - **ID semántico estable y propósito:** `Reports.CoverageMonths` — Calcular en vivo los `Meses de cobertura` del colchón financiero para la situación actual reutilizando `CUE` y `PLA` (`INF-010`, `INF-011`).
 - **Entradas y resultado:** Recibe la solicitud de cálculo de la situación actual; devuelve el indicador `Meses de cobertura` o `No disponible` (`INF-011`, `CUE-010`).
-- **Validaciones locales:** Alcance limitado a la situación actual y criterios normativos de cálculo, ausencia y ausencia de umbral objetivo conforme a `INF-011` y `CUE-010`.
+- **Validaciones locales:** Alcance limitado a la situación actual y criterios de cálculo y disponibilidad conforme a `INF-011` y `CUE-010`.
 - **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-006`, `CUE-010`, `Accounts.GetLiquidity`) para la magnitud `Liquidez` vigente; **Ciclos** (`CIC`, `CIC-006`, `CIC-020`, `Cycles.ResolveCycle`) para el ciclo abierto en curso; **Planificación** (`PLA`, `PLA-006`, `PLA-008`, `PLA-013`) para el `Importe esencial mensual` del ciclo en curso.
 - **Requisitos asociados:** `INF-010`, `INF-011`.
 
@@ -109,13 +109,13 @@ Componer en vivo los informes, vistas, consultas dinámicas y métricas agregada
 
 - **Ciclos (`CIC`):** frontera inicial del seguimiento, ciclo abierto en curso, delimitación por fecha civil, `Mes financiado` y línea temporal (`CIC-006`, `CIC-013`, `CIC-015`..`CIC-017`, `CIC-020`, `INF-001`, `INF-005`, `INF-007`, `INF-008`, `INF-011`, `INF-012`).
 - **Cuentas (`CUE`):** atributos, estado activo, exclusión de `Exterior`, posición en vivo, `Liquidez` y declaración de ausencias (`CUE-001`..`CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`, `INF-004`, `INF-007`, `INF-008`, `INF-011`..`INF-013`).
-- **Movimientos (`MOV`):** hechos en estado `Activo`, exclusión de padres `Split` y compras de terceros, marca `Pendiente de revisar`, `Agrupador`es y `Participante`s (`MOV-006`, `MOV-013`, `MOV-015`, `MOV-017`, `MOV-018`, `INF-002`, `INF-003`, `INF-007`..`INF-009`, `INF-012`, `INF-014`).
+- **Movimientos (`MOV`):** hechos elegibles, estado operativo, marca `Pendiente de revisar`, `Agrupador`es y `Participante`s (`MOV-006`, `MOV-013`, `MOV-015`, `MOV-017`, `MOV-018`, `INF-002`, `INF-003`, `INF-007`..`INF-009`, `INF-012`, `INF-014`).
 - **Gastos (`GAS`) y Gastos compartidos (`GAS-CMP`):** gasto neto propio, financiación coordinada `GAS-005`, `coste común` y advertencia de reparto pendiente de ajustar (`GAS-002`, `GAS-005`, `GAS-CMP-001`, `GAS-CMP-005`, `INF-002`, `INF-007`, `INF-009`, `INF-012`, `INF-014`).
 - **Ingresos (`ING`) y Transferencias (`TRA`):** ingresos por `Subtipo`, resultado económico y traslados internos (`ING-001`, `TRA-001`, `INF-002`, `INF-007`, `INF-012`).
 - **Inversiones (`INV`):** flujos de inversión/recuperación, existencia de posiciones, valoraciones manuales fechadas, capital neto aportado anterior, resultado económico, rentabilidad, agregación/completitud y catálogo de `Activos` (`INV-001`..`INV-007`, `INF-004`, `INF-008`, `INF-012`..`INF-014`).
 - **Préstamos y Deudas (`DEU`):** amortizaciones extraordinarias, bloques separados por naturaleza (`Externa`, `Interna`, `Compartida`), situaciones derivadas y operativas contextuales (`DEU-004`, `DEU-006`, `DEU-007`, `DEU-009`..`DEU-012`, `INF-002`, `INF-007`, `INF-009`, `INF-012`, `INF-014`).
-- **Clasificación (`CLA`):** jerarquía organizativa `Categoría` → `Subcategoría` → `Detalle` (`CLA-001`, `CLA-007`, `INF-002`, `INF-007`, `INF-014`).
-- **Planificación (`PLA`):** consumo por `Partida`, `Importe esencial mensual` del ciclo en curso (excluyendo borrador anticipado), transferencias pendientes de `PLA-009` y seguimiento presupuestario de Comida (`PLA-004`, `PLA-006`, `PLA-008`..`PLA-013`, `INF-007`, `INF-009`, `INF-011`, `INF-014`).
+- **Clasificación (`CLA`):** estructura de clasificación (`Categoría`, `Subcategoría` y `Detalle` dependiente de `Categoría` y transversal a sus subcategorías, `CLA-001`, `CLA-003`, `CLA-007`, `INF-002`, `INF-007`, `INF-014`).
+- **Planificación (`PLA`):** consumo por `Partida`, `Importe esencial mensual` vigente del ciclo en curso, transferencias pendientes de `PLA-009` y seguimiento presupuestario de Comida (`PLA-004`, `PLA-006`, `PLA-008`..`PLA-013`, `INF-007`, `INF-009`, `INF-011`, `INF-014`).
 - **Nómina (`NOM`):** magnitudes salariales y seguimiento fiscal anual en año natural (`NOM-008`, `NOM-009`, `INF-001`, `INF-005`, `INF-010`, `INF-014`).
 
 ## Invariantes (por referencia)

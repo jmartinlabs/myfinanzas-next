@@ -95,8 +95,8 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 
 - **ID semántico estable y propósito:** `Planning.SuggestAmount` — Evaluar en vivo las previsiones y calcular la sugerencia editable `P/N` para `Partida`s raíz `Asignación de fondos` (`PLA-007`, `PLA-010`).
 - **Entradas y resultado:** Recibe la `Partida` raíz y el ciclo consultado; devuelve el seguimiento de previsiones y la sugerencia `P/N` con su calificación de disponibilidad (`PLA-007`, `CUE-010`).
-- **Validaciones locales:** Aplicabilidad por modalidad y estado del ciclo (`PLA-005`, `PLA-007`, `PLA-013`), exclusividad de destino (`PLA-010`), completitud y tratamiento de ausencias (`PLA-007`, `CUE-010`).
-- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-006`, `CUE-010`) mediante `Accounts.GetPosition` para la posición real al corte; **Ciclos** (`CIC`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para ciclos cubiertos, ventana y corte. *Reutilización interna:* `Planning.BudgetItemConsumption` (`PLA-004`).
+- **Validaciones locales:** Aplicabilidad por modalidad (`PLA-005`, `PLA-007`, `PLA-013`), exclusividad de destino (`PLA-010`), completitud y tratamiento de ausencias (`PLA-007`, `CUE-010`).
+- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-006`, `CUE-010`) mediante `Accounts.GetPosition` para la posición real al corte; **Ciclos** (`CIC`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para estado del ciclo, ciclos cubiertos, ventana y corte. *Reutilización interna:* `Planning.BudgetItemConsumption` (`PLA-004`).
 - **Requisitos asociados:** `PLA-005`, `PLA-007`, `PLA-010`.
 
 ### `Planning.PlanMargins`
