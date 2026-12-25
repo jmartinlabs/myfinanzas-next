@@ -33,7 +33,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **ID semántico estable y propósito:** `Expenses.Recognize` — Validar la estructura económica y el reconocimiento específico de cada variante de `Gasto` (`GAS-001`).
 - **Entradas y resultado:** Recibe la propuesta de `Gasto` y sus atributos y vínculos; devuelve la calificación económica validada o rechazo íntegro (`GAS-001`).
 - **Validaciones locales:** Estructura, exclusiones, atributos inmutables y elegibilidad de variantes y `A reponer` conforme a `GAS-001`.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-003`, `MOV-005`, `MOV-006`, `MOV-010`, `MOV-013`, `MOV-017`, `MOV-018`), **Cuentas** (`CUE`, `CUE-002`, `CUE-004`) mediante `Accounts.GetAccount`, **Clasificación** (`CLA`, `CLA-001`, `CLA-007`), **Planificación** (`PLA`, `PLA-001`), **Ciclos** (`CIC`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-017`, `CIC-022`) mediante `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow` y `Cycles.MarkPending`, y **Préstamos y Deudas** (`DEU`, `DEU-003`..`DEU-006`, `DEU-008`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-003`, `MOV-005`, `MOV-006`, `MOV-010`, `MOV-013`, `MOV-017`, `MOV-018`) mediante `Movements.Query`, **Cuentas** (`CUE`, `CUE-002`, `CUE-004`) mediante `Accounts.GetAccount`, **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`, **Planificación** (`PLA`, `PLA-001`) mediante `Planning.GetBudgetItem`, **Ciclos** (`CIC`, `CIC-017`, `CIC-022`) mediante `Cycles.ResolveCycle` y `Cycles.ValidateModificationWindow` *(el marcado de ciclos validados, `CIC-008`, `CIC-009`, `CIC-011`, corresponde a las operaciones de modificación en `MOV` y `GAS`, no a esta validación económica)*, y **Préstamos y Deudas** (`DEU`, `DEU-003`..`DEU-006`, `DEU-008`) para elegibilidad y protecciones aplicables.
 - **Requisitos asociados:** `GAS-001`.
 
 ### `Expenses.NetByClassification`
@@ -41,7 +41,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **ID semántico estable y propósito:** `Expenses.NetByClassification` — Proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación y ciclo real (`GAS-002`).
 - **Entradas y resultado:** Recibe el ciclo real (o periodo compatible) y el eje de clasificación opcional; devuelve el gasto neto calculado en vivo conforme a `GAS-002`.
 - **Validaciones locales:** Criterios de inclusión, exclusión, signo y no duplicación de la fórmula única (`GAS-002`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`, `MOV-017`), **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle`, y **Préstamos y Deudas** (`DEU`, `DEU-012`) para conceptos de neteo computables. *Reutilización interna:* `Expenses.Recognize` (`GAS-001`) y `Expenses.RegisterReturn` (`GAS-003`). *Invocada por:* **Planificación** (`PLA`, `PLA-004`, `PLA-012`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-007`, `INF-012`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`, `MOV-017`) mediante `Movements.Query` para hechos `Activo`s y aportaciones voluntarias en `Agrupador Normal` (`MOV-017`, `GAS-002`), **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle`, **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`, y contexto de consulta de **Préstamos y Deudas** (`DEU`, `DEU-012`) mediante `Debts.PositionsAtDate` para los conceptos de neteo computables de `GAS-002` (que incluyen tanto las aportaciones voluntarias en `Agrupador Normal`, `MOV-017`, como las operaciones de `DEU · Compartida`, `DEU-012`). *Invocada por:* **Movimientos** (`MOV`, `MOV-017`), **Planificación** (`PLA`, `PLA-004`, `Planning.BudgetItemConsumption`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-007`, `INF-012`).
 - **Requisitos asociados:** `GAS-002`.
 
 ### `Expenses.ReturnCapacity`
@@ -49,7 +49,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **ID semántico estable y propósito:** `Expenses.ReturnCapacity` — Calcular en vivo el importe devuelto acumulado y la capacidad devuelta pendiente de un `Gasto` (`GAS-003`).
 - **Entradas y resultado:** Recibe el identificador del `Gasto` (y, en corrección, la devolución excluida); devuelve ambas magnitudes o error explícito (`GAS-003`).
 - **Validaciones locales:** Elegibilidad del gasto y exactitud monetaria conforme a `GAS-003`.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`) para `Devolución de gasto` `Activo`s vinculadas. *Invocada por:* `Expenses.RegisterReturn` (reutilización interna).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-014`) mediante `Movements.Query` para `Devolución de gasto` `Activo`s vinculadas. *Invocada por:* `Expenses.RegisterReturn` (reutilización interna).
 - **Requisitos asociados:** `GAS-003`.
 
 ### `Expenses.RegisterReturn`
@@ -57,7 +57,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **ID semántico estable y propósito:** `Expenses.RegisterReturn` — Gestionar el alta, la corrección, la anulación y las protecciones de las `Devolución de gasto` reutilizando `Expenses.ReturnCapacity` (`GAS-003`).
 - **Entradas y resultado:** Recibe el `Gasto` original (o la devolución existente) y los datos de la operación; devuelve la devolución validada o rechazo íntegro (`GAS-003`).
 - **Validaciones locales:** Elegibilidad contextual, límites de pagador, fecha e importe, atributos editables/inmutables y protecciones del original (`GAS-003`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-002`, `MOV-006`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`), **Cuentas** (`CUE`, `CUE-002`, `CUE-004`) mediante `Accounts.GetAccount`, **Ciclos** (`CIC`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-022`) mediante `Cycles.ValidateModificationWindow` y `Cycles.MarkPending`, **Gastos compartidos** (`GAS-CMP`, `GAS-CMP-004`, `GAS-CMP-005`) y **Préstamos y Deudas** (`DEU`, `DEU-007`..`DEU-009`). *Reutilización interna:* `Expenses.ReturnCapacity` (`GAS-003`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-002`, `MOV-006`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`) mediante `Movements.Register`, `Movements.Correct` y `Movements.Annull`, **Cuentas** (`CUE`, `CUE-002`, `CUE-004`) mediante `Accounts.GetAccount`, **Ciclos** (`CIC`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-022`) mediante `Cycles.ValidateModificationWindow` y `Cycles.MarkPending`, **Gastos compartidos** (`GAS-CMP`, `GAS-CMP-004`, `GAS-CMP-005`) mediante `SharedExpenses.AllocateShares` para el recálculo y estado de coherencia del caso compartido, y **Préstamos y Deudas** (`DEU`, `DEU-007`..`DEU-009`) mediante `Debts.PositionsAtDate`. *Reutilización interna:* `Expenses.ReturnCapacity` (`GAS-003`).
 - **Requisitos asociados:** `GAS-003`.
 
 ### `Expenses.RegisterWithFinancing`
@@ -65,7 +65,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **ID semántico estable y propósito:** `Expenses.RegisterWithFinancing` — Coordinar de forma atómica un `Gasto` ordinario propio con su `Transferencia` de financiación asociada y su ciclo de vida (`GAS-005`).
 - **Entradas y resultado:** Recibe la solicitud del gasto ordinario propio y los datos de financiación asociada; devuelve el par vinculado o rechazo íntegro (`GAS-005`).
 - **Validaciones locales:** Elegibilidad del gasto, estructura del par vinculado y restricciones de corrección y anulación conforme a `GAS-005`.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`), **Transferencias** (`TRA`, `TRA-001`) mediante `Transfers.ExecuteOrdinary`, **Préstamos y Deudas** (`DEU`, `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) y **Ciclos** (`CIC`, `CIC-017`, `CIC-022`) mediante `Cycles.ResolveCycle` y `Cycles.ValidateModificationWindow`. *Reutilización interna:* `Expenses.Recognize` (`GAS-001`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`) mediante `Movements.Register`, `Movements.Correct` y `Movements.Annull`, **Transferencias** (`TRA`, `TRA-001`) mediante `Transfers.ExecuteOrdinary`, **Préstamos y Deudas** (`DEU`, `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) mediante `Debts.PositionsAtDate` para comprobar protecciones y exclusiones mutuas, y **Ciclos** (`CIC`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-017`, `CIC-022`) mediante `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow` y `Cycles.MarkPending`. *Reutilización interna:* `Expenses.Recognize` (`GAS-001`).
 - **Requisitos asociados:** `GAS-005`.
 
 ## Propiedad de cálculos
@@ -81,12 +81,12 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 
 - **Movimientos (`MOV`):** aporta la mecánica común de registro, estados, relaciones de origen, corrección, anulación, atomicidad, `Agrupador`es y `Participante`s (`MOV-002`, `MOV-003`, `MOV-005`, `MOV-006`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`, `MOV-017`, `MOV-018`).
 - **Cuentas (`CUE`):** elegibilidad de `Cuenta Origen`, `Cuenta Destino` y `Exterior` vía `Accounts.GetAccount`, e impacto real en posiciones vía `Accounts.GetPosition` (`CUE-002`, `CUE-004`, `CUE-006`).
-- **Clasificación (`CLA`):** obligatoriedad de `Subcategoría` y `Detalle` condicionado (`CLA-001`, `CLA-007`).
-- **Ciclos (`CIC`):** resolución del ciclo real (`Cycles.ResolveCycle`), ventana de modificación (`Cycles.ValidateModificationWindow`) y marcado de ciclos validados (`Cycles.MarkPending`) (`CIC-008`, `CIC-009`, `CIC-011`, `CIC-017`, `CIC-022`).
+- **Clasificación (`CLA`):** obligatoriedad de `Subcategoría` y `Detalle` condicionado (`Classification.GetHierarchy`, `CLA-001`, `CLA-007`).
+- **Ciclos (`CIC`):** resolución del ciclo real (`Cycles.ResolveCycle`), ventana de modificación (`Cycles.ValidateModificationWindow`) y marcado de ciclos validados en las operaciones de modificación (`Cycles.MarkPending`) (`CIC-008`, `CIC-009`, `CIC-011`, `CIC-017`, `CIC-022`).
 - **Gastos compartidos (`GAS-CMP`):** subdominio dependiente de `GAS`; consume gastos propios, compras de terceros y devoluciones comerciales para calcular el coste común y el reparto (`GAS-CMP-001`, `GAS-CMP-004`, `GAS-CMP-005`).
 - **Transferencias (`TRA`):** financiación ordinaria en `GAS-005` (`TRA-001`) y distinción frente a `Devolución de gasto` (`GAS-003`).
-- **Préstamos y Deudas (`DEU`):** `A reponer`, exclusión mutua con `Anticipo`, cuotas ordinarias, `Amortización extraordinaria`, `Aportación a gasto`, `Reembolso a participante`, pendientes y protecciones (`DEU-003`..`DEU-009`, `DEU-011`, `DEU-012`).
-- **Planificación (`PLA`) e Informes (`INF`):** consumen `Expenses.NetByClassification` sin duplicar la fórmula (`PLA-001`, `PLA-004`, `PLA-012`, `INF-002`, `INF-004`, `INF-007`, `INF-009`, `INF-012`).
+- **Préstamos y Deudas (`DEU`):** `A reponer`, exclusión mutua con `Anticipo`, cuotas ordinarias, `Amortización extraordinaria`, `Aportación a gasto` (incluyendo la distinción entre la voluntaria de `Agrupador Normal` en `MOV-017`/`GAS-002` y la liquidación de `DEU · Compartida`), `Reembolso a participante`, pendientes y protecciones (`DEU-003`..`DEU-009`, `DEU-011`, `DEU-012`).
+- **Planificación (`PLA`) e Informes (`INF`):** consulta de `Partida` (`Planning.GetBudgetItem`, `PLA-001`) y consumo de `Expenses.NetByClassification` sin duplicar la fórmula (`PLA-001`, `PLA-004`, `PLA-012`, `INF-002`, `INF-004`, `INF-007`, `INF-009`, `INF-012`).
 - **Ingresos (`ING`):** excluye `Devolución de gasto` y `Aportación a gasto` del concepto de ingreso económico (`ING-001`).
 
 ## Invariantes (por referencia)

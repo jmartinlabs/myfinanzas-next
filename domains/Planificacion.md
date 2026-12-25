@@ -14,7 +14,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **Modalidad operativa:** `Gasto real` o `Asignación de fondos` (`PLA-005`).
 - **Planificación de ciclo:** máximo una por ciclo, con identidad estable, estado (`Borrador` / `Confirmada`), importes planificados, previsiones por `Mes financiado` y destinos exclusivos (`PLA-006`..`PLA-008`, `PLA-010`).
 - **Borrador anticipado:** único borrador sin ciclo asignado previo al siguiente ciclo (`PLA-013`).
-- **Indicadores derivados en vivo:** consumo neto por `Partida` (`PLA-004`), vista anual derivada y sugerencias `P/N` (`PLA-007`), márgenes (`PLA-011`) y seguimiento presupuestario de Comida (`PLA-012`).
+- **Indicadores derivados en vivo:** consumo neto por `Partida` (`PLA-004`), ejecución real de financiación presupuestaria (`PLA-009`, `PLA-010`), vista anual derivada y sugerencias `P/N` (`PLA-007`), márgenes (`PLA-011`) y seguimiento presupuestario de Comida (`PLA-012`).
 
 ## Capacidades
 
@@ -25,10 +25,12 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 | `Planning.CreateBudgetItem` | Crear `Partida` | Alta de `Partida` en el maestro único bajo modelo D′ | `PLA-001`..`PLA-003` |
 | `Planning.UpdateBudgetItem` | Editar `Partida` | Edición de `Nombre` y relación `Padre`–`Hija` preservando identidad y restricciones | `PLA-001`..`PLA-003` |
 | `Planning.SetBudgetItemStatus` | Gestionar estado de `Partida` | Activar o desactivar sin borrado físico previa verificación de dependencias | `PLA-002`, `PLA-003` |
+| `Planning.GetBudgetItem` | Consultar `Partida` | Consulta reutilizable de atributos, comportamiento **D′**, estado y elegibilidad del maestro de `Partida`s sin calcular consumos ni derivados | `PLA-001`, `PLA-002` |
 | `Planning.ManageCyclePlan` | Gestionar planificación de ciclo | Alta, copia, edición en `Borrador`, modalidades, previsiones, destinos exclusivos y vista anual derivada | `PLA-005`..`PLA-008`, `PLA-010` |
 | `Planning.ConfirmPlan` | Confirmar planificación | Cierre del plan del ciclo abierto, advertencia previa de duplicados y generación de pendientes | `PLA-005`, `PLA-008`..`PLA-010` |
 | `Planning.ReopenDraft` | Retornar a borrador | Reversión controlada en ciclo abierto anulando pendientes nunca confirmados | `PLA-008`, `PLA-009` |
 | `Planning.BudgetItemConsumption` | Calcular consumo | Consumo neto en vivo por `Partida` en ciclo real de ejecución | `PLA-001`, `PLA-004` |
+| `Planning.FundingExecution` | Consultar ejecución real de financiación | Cálculo y consulta en vivo de la ejecución real de financiación presupuestaria atribuida a `Partida`s raíz `Asignación de fondos` | `PLA-009`, `PLA-010` |
 | `Planning.SuggestAmount` | Sugerir importe `P/N` | Seguimiento de previsiones y cálculo en vivo de la sugerencia `P/N` para `Asignación de fondos` | `PLA-005`, `PLA-007`, `PLA-010` |
 | `Planning.PlanMargins` | Calcular márgenes | Cálculo en vivo del margen base y del margen de ciclo | `PLA-006`, `PLA-011` |
 | `Planning.FoodBudgetTracking` | Seguimiento de Comida | Recursos presupuestarios, consumo propio en perímetro de caja, ritmo semanal y proyección en un único ciclo | `PLA-012` |
@@ -48,7 +50,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.UpdateBudgetItem` — Modificar el `Nombre` o las relaciones permitidas de una `Partida` preservando su identidad e integridad **D′** (`PLA-001`..`PLA-003`).
 - **Entradas y resultado:** Recibe el identificador de la `Partida` y los cambios solicitados; devuelve la `Partida` actualizada (con advertencia aplicable) o rechazo íntegro (`PLA-001`..`PLA-003`).
 - **Validaciones locales:** Identidad inmutable (`PLA-001`, `PLA-002`), validez de `Nombre` (`PLA-001`, `PLA-003`), coherencia del modelo **D′** (`PLA-001`..`PLA-003`) y rechazo íntegro (`PLA-003`).
-- **Dependencias de otros dominios:** **Préstamos y Deudas** (`DEU`, `DEU-004`) y **Movimientos** (`MOV`, `MOV-017`) para verificar la compatibilidad entre `Partida`–`Deuda` `Externa` e imputación a `Agrupador` (`PLA-001`).
+- **Dependencias de otros dominios:** **Préstamos y Deudas** (`DEU`, `DEU-004`) mediante `Debts.PositionsAtDate` y **Movimientos** (`MOV`, `MOV-017`) mediante `Movements.Query` para verificar la compatibilidad entre `Partida`–`Deuda` `Externa` e imputación a `Agrupador` (`PLA-001`).
 - **Requisitos asociados:** `PLA-001`..`PLA-003`.
 
 ### `Planning.SetBudgetItemStatus`
@@ -56,15 +58,23 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.SetBudgetItemStatus` — Activar o desactivar una `Partida` sin borrado físico ni fusión, previa verificación de dependencias activas (`PLA-002`, `PLA-003`).
 - **Entradas y resultado:** Recibe el identificador de la `Partida` y el estado destino; devuelve la `Partida` actualizada o rechazo íntegro (`PLA-002`, `PLA-003`).
 - **Validaciones locales:** Ciclo de vida sin borrado ni fusión (`PLA-002`), integridad jerárquica **D′** (`PLA-002`) y rechazo íntegro (`PLA-003`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`) y **Préstamos y Deudas** (`DEU`, `DEU-004`), así como otros dominios con dependencias activas vinculadas (`PLA-002`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-017`) mediante `Movements.Query` y **Préstamos y Deudas** (`DEU`, `DEU-004`) mediante `Debts.PositionsAtDate`, así como otros dominios con dependencias activas vinculadas (`PLA-002`).
 - **Requisitos asociados:** `PLA-002`, `PLA-003`.
+
+### `Planning.GetBudgetItem`
+
+- **ID semántico estable y propósito:** `Planning.GetBudgetItem` — Consultar de forma reutilizable los atributos, el comportamiento **D′**, el estado y la elegibilidad del maestro de `Partida`s sin calcular consumos ni importes derivados (`PLA-001`, `PLA-002`).
+- **Entradas y resultado:** Recibe el identificador de la `Partida` (o filtros del maestro); devuelve identidad, `Nombre`, comportamiento **D′**, `Padre` cuando proceda, `Estado` y elegibilidad aplicable, o error explícito (`PLA-001`, `PLA-002`).
+- **Validaciones locales:** Existencia e inmutabilidad de identidad (`PLA-001`, `PLA-002`), coherencia del modelo **D′** y visibilidad de estado (`PLA-001`, `PLA-002`).
+- **Dependencias de otros dominios:** Ninguna. *Invocada por:* `Planning.BudgetItemConsumption`, `Planning.FundingExecution` y `Planning.SuggestAmount` (reutilización interna), **Movimientos** (`MOV`, `MOV-003`, `MOV-009`, `MOV-017`), **Gastos** (`GAS`, `GAS-001`, `GAS-002`), **Gastos compartidos** (`GAS-CMP`, `GAS-CMP-001`), **Préstamos y Deudas** (`DEU`, `DEU-004`..`DEU-006`) e **Informes** (`INF`, `INF-002`, `INF-003`, `INF-014`).
+- **Requisitos asociados:** `PLA-001`, `PLA-002`.
 
 ### `Planning.ManageCyclePlan`
 
 - **ID semántico estable y propósito:** `Planning.ManageCyclePlan` — Crear, copiar o editar la planificación en `Borrador` del ciclo abierto y derivar la vista anual sin maestro separado (`PLA-005`..`PLA-008`, `PLA-010`).
 - **Entradas y resultado:** Recibe el ciclo objetivo (o consulta de vista anual), la acción y el contenido de planificación; devuelve el `Borrador` actualizado, la vista en solo lectura, la vista anual derivada o rechazo íntegro (`PLA-005`..`PLA-008`, `PLA-010`).
 - **Validaciones locales:** Unicidad e identidad de la planificación por ciclo (`PLA-006`), editabilidad según estado (`PLA-008`), validez de modalidades (`PLA-005`), consistencia de previsiones por `Mes financiado` (`PLA-007`), exclusividad de destino (`PLA-010`) y tratamiento de ausencias (`PLA-007`, `CUE-010`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`, `CIC-013`, `CIC-015`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para ciclo abierto, bloqueo por cierre y `Mes financiado`s (independiente de `Cycles.ValidateModificationWindow`, `CIC-022`); **Cuentas** (`CUE`, `CUE-003`, `CUE-008`) mediante `Accounts.GetAccount` para elegibilidad de destinos (`PLA-010`). *Invocada por:* `Planning.ResolveAdvanceDraft` (reutilización interna) e **Informes** (`INF`, `INF-001`, `INF-003`, `INF-011`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`, `CIC-013`, `CIC-015`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para ciclo abierto, bloqueo por cierre y `Mes financiado`s (independiente de `Cycles.ValidateModificationWindow`, `CIC-022`); **Cuentas** (`CUE`, `CUE-003`, `CUE-008`) mediante `Accounts.GetAccount` para elegibilidad de destinos (`PLA-010`). *(El ciclo de gestión y edición en `Planning.ManageCyclePlan` no acopla a los lectores de solo lectura con operaciones de modificación: las consultas sobre el plan e **Informes** leen directamente los datos del plan de ciclo en `PLA-006` sin invocar esta capacidad.)* *Invocada por:* `Planning.ResolveAdvanceDraft` (reutilización interna).
 - **Requisitos asociados:** `PLA-005`..`PLA-008`, `PLA-010`.
 
 ### `Planning.ConfirmPlan`
@@ -72,7 +82,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.ConfirmPlan` — Confirmar la planificación del ciclo abierto (`Borrador → Confirmada`) y generar de forma atómica las transferencias `Pendiente` de `Asignación de fondos` con advertencia previa de duplicados (`PLA-008`..`PLA-010`).
 - **Entradas y resultado:** Recibe el identificador de la planificación y la confirmación ante advertencias aplicables; devuelve la planificación `Confirmada` junto con los pendientes generados, o rechazo íntegro (`PLA-008`..`PLA-010`).
 - **Validaciones locales:** Elegibilidad de estado `Borrador` (`PLA-008`), exclusividad de destinos y elegibilidad de `Partida`s `Asignación de fondos` (`PLA-005`, `PLA-009`, `PLA-010`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`, `CIC-014`, `CIC-020`) mediante `Cycles.ResolveCycle` para vigencia del ciclo abierto (separada de `Cycles.ValidateModificationWindow`, `CIC-022`) y fecha inicial prevista; **Cuentas** (`CUE`, `CUE-003`, `CUE-008`) mediante `Accounts.GetAccount` para revalidar cuentas destino; **Movimientos** (`MOV`, `MOV-002`, `MOV-006`, `MOV-013`, `MOV-014`) y **Transferencias** (`TRA`, `TRA-001`) para comprobar la unicidad de movimientos `Pendiente` activos (`MOV-013`, `PLA-009`), emitir las transferencias ordinarias `Pendiente` con relación de origen y detectar transferencias previas en el ciclo abierto; **Préstamos y Deudas** (`DEU`, `DEU-008`, `DEU-011`) para aplicar las exclusiones previstas en la advertencia de duplicidad (`PLA-009`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`, `CIC-014`, `CIC-020`) mediante `Cycles.ResolveCycle` para vigencia del ciclo abierto (separada de `Cycles.ValidateModificationWindow`, `CIC-022`) y fecha inicial prevista; **Cuentas** (`CUE`, `CUE-003`, `CUE-008`) mediante `Accounts.GetAccount` para revalidar cuentas destino; **Movimientos** (`MOV`, `MOV-002`, `MOV-006`, `MOV-013`, `MOV-014`) mediante `Movements.Query` y `Movements.Register`, y **Transferencias** (`TRA`, `TRA-001`) para comprobar la unicidad de movimientos `Pendiente` activos (`MOV-013`, `PLA-009`) y emitir las transferencias ordinarias `Pendiente` con relación de origen; **Préstamos y Deudas** (`DEU`, `DEU-008`, `DEU-011`) mediante `Debts.PositionsAtDate` para aplicar las exclusiones previstas en la advertencia de duplicidad (`PLA-009`). *Reutilización interna:* `Planning.FundingExecution` (`PLA-009`, `PLA-010`) para la advertencia previa de duplicidad.
 - **Requisitos asociados:** `PLA-005`, `PLA-008`..`PLA-010`.
 
 ### `Planning.ReopenDraft`
@@ -80,7 +90,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.ReopenDraft` — Devolver a `Borrador` una planificación `Confirmada` anulando sus pendientes nunca confirmados (`PLA-008`, `PLA-009`).
 - **Entradas y resultado:** Recibe el identificador de la planificación confirmada; devuelve la planificación en `Borrador` con sus pendientes anulados, o rechazo íntegro (`PLA-008`, `PLA-009`).
 - **Validaciones locales:** Estado actual y reglas de reversibilidad (`PLA-008`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`) mediante `Cycles.ResolveCycle` para vigencia del ciclo abierto (independiente de `Cycles.ValidateModificationWindow`, `CIC-022`); **Movimientos** (`MOV`, `MOV-008`, `MOV-013`, `MOV-014`) para verificar ausencia de confirmaciones previas y anular atómicamente los `Pendiente` asociados (`PLA-008`, `PLA-009`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-006`) mediante `Cycles.ResolveCycle` para vigencia del ciclo abierto (independiente de `Cycles.ValidateModificationWindow`, `CIC-022`); **Movimientos** (`MOV`, `MOV-008`, `MOV-013`, `MOV-014`) mediante `Movements.Query` y `Movements.Annull` para verificar ausencia de confirmaciones previas y anular atómicamente los `Pendiente` asociados (`PLA-008`, `PLA-009`).
 - **Requisitos asociados:** `PLA-008`, `PLA-009`.
 
 ### `Planning.BudgetItemConsumption`
@@ -88,23 +98,31 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.BudgetItemConsumption` — Calcular en vivo el consumo neto por `Partida` en el ciclo real de ejecución reutilizando la fórmula única de `GAS` (`PLA-001`, `PLA-004`).
 - **Entradas y resultado:** Recibe la `Partida` y el ciclo o ventana consultada; devuelve el consumo neto calculado en vivo (`PLA-004`).
 - **Validaciones locales:** Aplicación del modelo **D′** y prevención de doble cómputo (`PLA-001`, `PLA-004`).
-- **Dependencias de otros dominios:** **Gastos** (`GAS`, `GAS-001`..`GAS-003`) para la fórmula única de gasto neto; **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-014`, `MOV-017`) para hechos `Activo`s, herencia de `Partida` y exclusiones; **Préstamos y Deudas** (`DEU`, `DEU-006`, `DEU-011`, `DEU-012`) para conceptos elegibles y excluidos; **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle` para pertenencia al ciclo real. *Invocada por:* `Planning.SuggestAmount` (reutilización interna) e **Informes** (`INF`, `INF-002`, `INF-003`, `INF-010`).
+- **Dependencias de otros dominios:** **Gastos** (`GAS`, `GAS-001`..`GAS-003`) mediante `Expenses.NetByClassification` para la fórmula única de gasto neto; **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-014`, `MOV-017`) mediante `Movements.Query` para hechos `Activo`s, herencia de `Partida` y exclusiones; **Préstamos y Deudas** (`DEU`, `DEU-006`, `DEU-011`, `DEU-012`) mediante `Debts.PositionsAtDate` para conceptos elegibles y excluidos; **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle` para pertenencia al ciclo real. *Reutilización interna:* `Planning.GetBudgetItem` (`PLA-001`, `PLA-002`). *Invocada por:* `Planning.SuggestAmount` (reutilización interna) e **Informes** (`INF`, `INF-002`, `INF-003`, `INF-010`, `INF-014`).
 - **Requisitos asociados:** `PLA-001`, `PLA-004`.
+
+### `Planning.FundingExecution`
+
+- **ID semántico estable y propósito:** `Planning.FundingExecution` — Calcular y consultar en vivo la ejecución real de financiación presupuestaria (atribución automática de transferencias ordinarias `Activo` a `Partida`s raíz `Asignación de fondos` con destino exclusivo en el ciclo), estrictamente independiente del consumo neto por `Partida` (`Planning.BudgetItemConsumption`, `PLA-004`) y de los recursos de Comida (`Planning.FoodBudgetTracking`, `PLA-012`) (`PLA-009`, `PLA-010`).
+- **Entradas y resultado:** Recibe el ciclo y, opcionalmente, la `Partida` raíz `Asignación de fondos` o su `Cuenta` destino exclusiva; devuelve en vivo la ejecución real atribuida (y las transferencias ordinarias computables para la comprobación de duplicidad en el ciclo abierto) (`PLA-009`, `PLA-010`).
+- **Validaciones locales:** Delimitación a `Partida`s raíz `Asignación de fondos` y destino exclusivo del ciclo (`PLA-005`, `PLA-010`), atribución automática sin imputación manual (`PLA-010`), exclusiones aplicables y estricta separación frente a asignación planificada, consumo neto (`PLA-004`) y recursos de Comida (`PLA-009`, `PLA-012`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-017`) mediante `Cycles.ResolveCycle` para pertenencia al ciclo real; **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-014`) mediante `Movements.Query` y **Transferencias** (`TRA`, `TRA-001`) para transferencias ordinarias `Activo` elegibles; **Préstamos y Deudas** (`DEU`, `DEU-007`..`DEU-009`, `DEU-011`) mediante `Debts.PositionsAtDate` para el estado lógico de `DEU · Interna` y las exclusiones vigentes. *Reutilización interna:* `Planning.GetBudgetItem` (`PLA-001`, `PLA-002`). *Invocada por:* `Planning.ConfirmPlan` (advertencia previa de duplicidad `PLA-009`), `Planning.FoodBudgetTracking` (cuando proceda, `PLA-012`) e **Informes** (`INF`, `INF-002`, `INF-003`, `INF-007`, `INF-010`, `INF-014`).
+- **Requisitos asociados:** `PLA-009`, `PLA-010`.
 
 ### `Planning.SuggestAmount`
 
 - **ID semántico estable y propósito:** `Planning.SuggestAmount` — Evaluar en vivo las previsiones y calcular la sugerencia editable `P/N` para `Partida`s raíz `Asignación de fondos` (`PLA-007`, `PLA-010`).
 - **Entradas y resultado:** Recibe la `Partida` raíz y el ciclo consultado; devuelve el seguimiento de previsiones y la sugerencia `P/N` con su calificación de disponibilidad (`PLA-007`, `CUE-010`).
 - **Validaciones locales:** Aplicabilidad por modalidad (`PLA-005`, `PLA-007`, `PLA-013`), exclusividad de destino (`PLA-010`), completitud y tratamiento de ausencias (`PLA-007`, `CUE-010`).
-- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-006`, `CUE-010`) mediante `Accounts.GetPosition` para la posición real al corte; **Ciclos** (`CIC`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para estado del ciclo, ciclos cubiertos, ventana y corte. *Reutilización interna:* `Planning.BudgetItemConsumption` (`PLA-004`).
+- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-006`, `CUE-010`) mediante `Accounts.GetPosition` para la posición real al corte; **Ciclos** (`CIC`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline` para estado del ciclo, ciclos cubiertos, ventana y corte. *Reutilización interna:* `Planning.GetBudgetItem` (`PLA-001`, `PLA-002`) y `Planning.BudgetItemConsumption` (`PLA-004`).
 - **Requisitos asociados:** `PLA-005`, `PLA-007`, `PLA-010`.
 
 ### `Planning.PlanMargins`
 
 - **ID semántico estable y propósito:** `Planning.PlanMargins` — Calcular en vivo el margen base mensual y el margen de ciclo sobre hechos reales acreditados (`PLA-006`, `PLA-011`).
 - **Entradas y resultado:** Recibe el mes o ciclo consultado; devuelve ambos márgenes con su calificación de cobertura o disponibilidad (`PLA-011`, `CUE-010`, `INF-001`).
-- **Validaciones locales:** Delimitación a hechos reales (`PLA-011`, `PLA-013`) y tratamiento explícito de ausencias y cobertura parcial (`PLA-011`, `CUE-010`, `INF-001`).
-- **Dependencias de otros dominios:** **Nómina** (`NOM`, `NOM-001`, `NOM-002`, `NOM-005`..`NOM-007`) para pagas ordinarias elegibles y netos resueltos; **Ingresos** (`ING`, `ING-001`) y **Movimientos** (`MOV`, `MOV-006`, `MOV-013`) para nómina ordinaria real; **Ciclos** (`CIC`, `CIC-013`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` para delimitación temporal. *Reutilización interna:* `Planning.ManageCyclePlan` (`PLA-006`).
+- **Validaciones locales:** Delimitación a hechos reales y lectura local del estado de planificación del ciclo (`PLA-006`, `PLA-011`, `PLA-013`), y tratamiento explícito de ausencias y cobertura parcial (`PLA-011`, `CUE-010`, `INF-001`).
+- **Dependencias de otros dominios:** **Nómina** (`NOM`, `NOM-001`, `NOM-002`, `NOM-005`..`NOM-007`) mediante `Payroll.NetAndDerived` para pagas ordinarias elegibles y netos resueltos; **Ingresos** (`ING`, `ING-001`) y **Movimientos** (`MOV`, `MOV-006`, `MOV-013`) mediante `Movements.Query` para nómina ordinaria real; **Ciclos** (`CIC`, `CIC-013`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` para delimitación temporal. *(Consulta únicamente el estado local de `PLA-006`, sin invocar capacidades de gestión ni modificación del plan.)* *Invocada por:* **Informes** (`INF`, `INF-002`, `INF-003`, `INF-010`, `INF-014`).
 - **Requisitos asociados:** `PLA-006`, `PLA-011`.
 
 ### `Planning.FoodBudgetTracking`
@@ -112,7 +130,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.FoodBudgetTracking` — Calcular en vivo el seguimiento presupuestario de Comida sobre una `Cuenta` ordinaria de `Efectivo` en un único ciclo (`PLA-012`).
 - **Entradas y resultado:** Recibe la `Cuenta` de seguimiento y un único ciclo; devuelve los recursos del ciclo, el consumo propio en perímetro de caja, ritmo semanal, proyección y margen de cierre con su calificación de disponibilidad (`PLA-012`, `CUE-010`).
 - **Validaciones locales:** Alcance a un único ciclo, separación conceptual de magnitudes, conciliación aplicable y tratamiento de ausencias (`PLA-012`, `CUE-010`).
-- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-001`, `CUE-003`, `CUE-005`, `CUE-006`, `CUE-010`) mediante `Accounts.GetAccount` y `Accounts.GetPosition`; **Ciclos** (`CIC`, `CIC-016`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline`; **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-014`, `MOV-017`), **Gastos** (`GAS`, `GAS-001`..`GAS-003`) y **Transferencias** (`TRA`, `TRA-001`) para los hechos del perímetro de caja; **Préstamos y Deudas** (`DEU`, `DEU-004`, `DEU-007`..`DEU-012`) para el tratamiento de obligaciones internas, reposiciones, aportaciones, reembolsos y exposición viva (`DEU-010`). *Invocada por:* **Informes** (`INF`, `INF-003`, `INF-007`, `INF-010`).
+- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-001`, `CUE-003`, `CUE-005`, `CUE-006`, `CUE-010`) mediante `Accounts.GetAccount` y `Accounts.GetPosition`; **Ciclos** (`CIC`, `CIC-016`, `CIC-017`, `CIC-020`) mediante `Cycles.ResolveCycle` y `Cycles.CycleTimeline`; **Movimientos** (`MOV`, `MOV-006`, `MOV-013`, `MOV-014`, `MOV-017`) mediante `Movements.Query`, **Gastos** (`GAS`, `GAS-001`..`GAS-003`) y **Transferencias** (`TRA`, `TRA-001`) para los hechos del perímetro de caja; **Préstamos y Deudas** (`DEU`, `DEU-004`, `DEU-007`..`DEU-012`) mediante `Debts.PositionsAtDate` para el tratamiento de obligaciones internas, reposiciones, aportaciones, reembolsos y exposición viva (`DEU-010`). *Reutilización interna:* `Planning.FundingExecution` cuando proceda (`PLA-009`, `PLA-010`). *Invocada por:* **Informes** (`INF`, `INF-003`, `INF-007`, `INF-010`, `INF-014`).
 - **Requisitos asociados:** `PLA-012`.
 
 ### `Planning.ManageAdvanceDraft`
@@ -120,7 +138,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.ManageAdvanceDraft` — Gestionar el borrador anticipado único sin ciclo asignado (`PLA-013`).
 - **Entradas y resultado:** Recibe la acción sobre el borrador anticipado y, cuando proceda, su contenido; devuelve el borrador actualizado, confirma su descarte o rechazo íntegro (`PLA-013`).
 - **Validaciones locales:** Unicidad del borrador anticipado (`PLA-006`, `PLA-013`) y restricciones operativas y de alcance respecto a confirmación, pendientes, cálculos y vista anual (`PLA-007`, `PLA-011`, `PLA-013`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-020`) mediante `Cycles.ResolveCycle` únicamente cuando se solicite inicializar o referenciar el ciclo actual (`PLA-013`). *Reutilización interna:* `Planning.ManageCyclePlan` y `Planning.PlanMargins` como referencia informativa (`PLA-006`, `PLA-011`, `PLA-013`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-020`) mediante `Cycles.ResolveCycle` únicamente cuando se solicite inicializar o referenciar el ciclo actual (`PLA-013`). *Reutilización interna:* `Planning.PlanMargins` como referencia informativa del ciclo actual, consultando además los datos locales del plan de ciclo `PLA-006` sin invocar capacidades de modificación (`PLA-006`, `PLA-011`, `PLA-013`).
 - **Requisitos asociados:** `PLA-006`, `PLA-013`.
 
 ### `Planning.ResolveAdvanceDraft`
@@ -133,10 +151,11 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 
 ## Propiedad de cálculos
 
-- **Consumo neto por `Partida` en ciclo real:** `Planning.BudgetItemConsumption` (`PLA-004`), reutilizando la fórmula única de gasto neto de `GAS` (`GAS-002`) sin duplicarla.
-- **Seguimiento de previsiones, vista anual derivada y sugerencia `P/N`:** `Planning.ManageCyclePlan` y `Planning.SuggestAmount` (`PLA-007`), reutilizando `Planning.BudgetItemConsumption` y `Accounts.GetPosition` (`CUE-006`).
-- **Márgenes de planificación (base y de ciclo):** `Planning.PlanMargins` (`PLA-011`), consumiendo magnitudes salariales de `NOM` (`NOM-006`, `NOM-007`) e ingresos reales de `ING` (`ING-001`).
-- **Indicadores presupuestarios de Comida en un único ciclo:** `Planning.FoodBudgetTracking` (`PLA-012`), reutilizando `Accounts.GetPosition` (`CUE-006`), `Cycles.CycleTimeline` (`CIC-016`, `CIC-020`) y los estados/hechos de `MOV`, `GAS`, `TRA` y `DEU`, sin duplicar el gasto neto global de `GAS` (`GAS-002`) ni los saldos de `DEU` (`DEU-007`, `DEU-010`).
+- **Consumo neto por `Partida` en ciclo real:** `Planning.BudgetItemConsumption` (`PLA-004`), reutilizando la fórmula única de gasto neto de `GAS` (`Expenses.NetByClassification`, `GAS-002`) sin duplicarla.
+- **Ejecución real de financiación presupuestaria:** `Planning.FundingExecution` (`PLA-009`, `PLA-010`), atribución automática en vivo de transferencias ordinarias `Activo` a `Partida`s raíz `Asignación de fondos` con destino exclusivo en el ciclo, estrictamente independiente de `Planning.BudgetItemConsumption` (`PLA-004`) y de `Planning.FoodBudgetTracking` (`PLA-012`).
+- **Seguimiento de previsiones, vista anual derivada y sugerencia `P/N`:** `Planning.ManageCyclePlan` y `Planning.SuggestAmount` (`PLA-007`), reutilizando `Planning.GetBudgetItem`, `Planning.BudgetItemConsumption` y `Accounts.GetPosition` (`CUE-006`).
+- **Márgenes de planificación (base y de ciclo):** `Planning.PlanMargins` (`PLA-011`), leyendo localmente `PLA-006` y consumiendo magnitudes salariales de `NOM` (`Payroll.NetAndDerived`, `NOM-006`, `NOM-007`), `Movements.Query` (`MOV-006`, `MOV-013`) e ingresos reales de `ING` (`ING-001`).
+- **Indicadores presupuestarios de Comida en un único ciclo:** `Planning.FoodBudgetTracking` (`PLA-012`), reutilizando `Accounts.GetPosition` (`CUE-006`), `Cycles.CycleTimeline` (`CIC-016`, `CIC-020`), `Movements.Query`, `Debts.PositionsAtDate` (`DEU-007`, `DEU-010`) y `Planning.FundingExecution` cuando proceda (`PLA-009`, `PLA-010`), sin duplicar el gasto neto global de `GAS` (`GAS-002`) ni los saldos de `DEU` (`DEU-007`, `DEU-010`).
 - No calcula saldos bancarios ni posiciones: `Accounts.GetPosition` (`CUE-006`).
 - No calcula saldos ni pendientes de obligaciones: `DEU` (`DEU-007`, `DEU-010`).
 
@@ -150,7 +169,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **Préstamos y Deudas (`DEU`):** asociación `Partida`–`Deuda` `Externa` mutuamente excluyente con `Agrupador` (`DEU-004`, `DEU-006`, `PLA-001`), exclusión presupuestaria de `DEU · Interna` únicamente en estado `Vigente` (`DEU-008`, `PLA-009`, `PLA-010`, `PLA-012`), `Devolución de préstamo` (`DEU-011`), `Aportación a gasto` y `Reembolso a participante` (`DEU-012`) y exposición viva separada (`DEU-010`).
 - **Clasificación (`CLA`):** independencia total entre `Partida` y la jerarquía `Categoría` → `Subcategoría` / `Detalle` (`CLA-001`, `CLA-007`, `PLA-001`).
 - **Nómina (`NOM`) e Ingresos (`ING`):** consumo de pagas ordinarias elegibles y nómina ordinaria real para los márgenes de planificación (`NOM-001`, `NOM-002`, `NOM-005`..`NOM-007`, `ING-001`, `PLA-011`).
-- **Informes (`INF`):** vista de seguimiento de Comida (`INF-007`), importe esencial mensual para `Meses de cobertura` (`INF-011`), vista transversal de pendientes (`INF-009`) y reutilización de cálculos propietarios (`INF-001`, `INF-003`, `INF-010`).
+- **Informes (`INF`):** lectura directa del plan de ciclo (`PLA-006`, sin invocar capacidades de modificación como `Planning.ManageCyclePlan`), consulta de `Partida` (`Planning.GetBudgetItem`), ejecución real de financiación (`Planning.FundingExecution`, `PLA-009`, `PLA-010`), consumo por `Partida` (`Planning.BudgetItemConsumption`, `PLA-004`), márgenes (`Planning.PlanMargins`, `PLA-011`), vista de seguimiento de Comida (`Planning.FoodBudgetTracking`, `INF-007`), importe esencial mensual para `Meses de cobertura` (`INF-011`), vista transversal de pendientes (`INF-009`) y reutilización de cálculos propietarios (`INF-001`, `INF-003`, `INF-010`, `INF-014`).
 
 ## Invariantes (por referencia)
 
