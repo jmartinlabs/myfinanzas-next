@@ -21,12 +21,12 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
 | `Cycles.CreateCycle` | Crear primer ciclo | Alta manual del primer ciclo en el maestro vacío | `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020` |
-| `Cycles.CloseAndOpen` | Cerrar y abrir ciclo | Cierre del ciclo abierto, validación definitiva y apertura atómica del siguiente | `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022` |
-| `Cycles.ValidateCycle` | Validar o revalidar ciclo | Revisión previa de solo lectura, comprobación bancaria, validación de cerrados migrados, revalidación e historial | `CIC-001`..`CIC-007`, `CIC-010`, `CIC-021` |
+| `Cycles.CloseAndOpen` | Cerrar y abrir ciclo | Cierre del ciclo abierto, validación definitiva (reutilizando `Cycles.ValidateCycle`) y apertura atómica del siguiente | `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022` |
+| `Cycles.ValidateCycle` | Validar o revalidar ciclo | Revisión previa de solo lectura, comprobación bancaria, validación de cerrados migrados, revalidación, historial y declaración independiente de ciclo sin hechos | `CIC-001`..`CIC-007`, `CIC-010`, `CIC-021` |
 | `Cycles.MarkPending` | Evaluar y marcar pendiente de revisión | Advertencia previa cancelable y marcado informativo de ciclos validados afectados por cambios financieros | `CIC-008`, `CIC-009`, `CIC-011`, `CIC-012` |
 | `Cycles.ResolveCycle` | Resolver ciclo | Asignación automática por fecha civil y determinación del ciclo actual | `CIC-017`, `CIC-020` |
 | `Cycles.ValidateModificationWindow` | Validar ventana | Evaluación de la ventana permitida para operaciones económicas directas sobre Movimientos | `CIC-017`, `CIC-020`, `CIC-022` |
-| `Cycles.CycleTimeline` | Consultar línea temporal | Duración real y provisional, corte, días transcurridos, aviso de superación y ciclo sin hechos | `CIC-016`, `CIC-020`, `CIC-021` |
+| `Cycles.CycleTimeline` | Consultar línea temporal | Lógica temporal del ciclo: ventana, duración real o provisional, corte, días transcurridos y restantes previstos e indicador de superación | `CIC-016`, `CIC-020` |
 | `Cycles.ConfigureParameters` | Configurar parámetros globales | Actualización del día límite del mes financiado y de la duración provisional del ciclo abierto | `CIC-015`, `CIC-016`, `CIC-019` |
 
 ### `Cycles.CreateCycle`
@@ -39,18 +39,18 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 
 ### `Cycles.CloseAndOpen`
 
-- **ID semántico estable y propósito:** `Cycles.CloseAndOpen` — Ejecutar en una única operación indivisible la validación definitiva y cierre del ciclo abierto junto con la apertura del ciclo siguiente (`CIC-001`, `CIC-014`).
+- **ID semántico estable y propósito:** `Cycles.CloseAndOpen` — Ejecutar en una única operación indivisible la validación definitiva y cierre del ciclo abierto junto con la apertura del ciclo siguiente (`CIC-001`, `CIC-014`), reutilizando las comprobaciones de `Cycles.ValidateCycle`.
 - **Entradas y resultado:** Recibe la solicitud de cierre del ciclo abierto, la confirmación de validación (con datos de contraste bancario y decisión sobre advertencias), la fecha de inicio del siguiente ciclo y, si procede, la decisión sobre el borrador anticipado; devuelve el ciclo anterior cerrado y validado con su registro de historial y el nuevo ciclo abierto (informando el fin derivado, el mes financiado y el aviso sobre la nueva ventana de modificación), o rechazo íntegro (`CIC-001`, `CIC-007`, `CIC-014`, `CIC-019`, `CIC-022`).
-- **Validaciones locales:** Existencia de ciclo abierto y elegibilidad de cierre y validación (`CIC-001`..`CIC-004`, `CIC-006`, `CIC-013`, `CIC-014`), validez temporal de la fecha de inicio y del fin derivado (`CIC-014`, `CIC-018`, `CIC-020`), validez del mes financiado (`CIC-015`) y atomicidad con rechazo íntegro (`CIC-014`, `CIC-019`).
-- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-004`, `CUE-006`) para consultar cuentas y saldos en la comprobación bancaria y su recomprobación cuando varía el corte (`CIC-005`, `CIC-014`); **Movimientos** (`MOV`, `MOV-016`, `MOV-017`) para verificar la limpieza del intervalo previo al inicio elegido (`CIC-014`); **Planificación** (`PLA`, `PLA-008`, `PLA-013`) para advertir sobre planificación no confirmada (`CIC-003`, `CIC-004`) y resolver el borrador anticipado (`CIC-014`); **Préstamos y Deudas** (`DEU`, `DEU-002`, `DEU-009`) para advertir y activar la caducidad derivada al cierre (`CIC-014`).
+- **Validaciones locales:** Existencia de ciclo abierto y elegibilidad de cierre (`CIC-001`, `CIC-013`, `CIC-014`), validez temporal de la fecha de inicio y del fin derivado (`CIC-014`, `CIC-018`, `CIC-020`), validez del mes financiado (`CIC-015`), atomicidad con rechazo íntegro (`CIC-014`, `CIC-019`) y reutilización interna de `Cycles.ValidateCycle` para las comprobaciones de validación y contraste bancario —incluida su recomprobación si varía el corte— (`CIC-001`..`CIC-007`, `CIC-014`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-016`, `MOV-017`) para verificar la limpieza del intervalo previo al inicio elegido (`CIC-014`); **Planificación** (`PLA`, `PLA-013`) para resolver el borrador anticipado (`CIC-014`); **Préstamos y Deudas** (`DEU`, `DEU-002`, `DEU-009`) para advertir y activar la caducidad derivada al cierre (`CIC-014`). *Reutilización interna:* `Cycles.ValidateCycle` ejecuta las comprobaciones de validación, advertencias de planificación y contraste bancario al corte aplicable (`CIC-001`..`CIC-007`, `CIC-014`), sin duplicar aquí sus dependencias directas.
 - **Requisitos asociados:** `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022`.
 
 ### `Cycles.ValidateCycle`
 
-- **ID semántico estable y propósito:** `Cycles.ValidateCycle` — Preparar la revisión previa de solo lectura y registrar la validación inicial (incluida la de ciclos cerrados migrados) o la revalidación independiente de un ciclo, manteniendo su historial inmutable (`CIC-001`..`CIC-007`).
-- **Entradas y resultado:** Recibe el identificador del ciclo, la modalidad (revisión previa, validación o revalidación), los datos de contraste bancario aplicables, la confirmación del revisor y el motivo cuando proceda; devuelve el diagnóstico de revisión previa o el estado de validación actualizado junto con la entrada del historial, o error explícito (`CIC-002`, `CIC-004`..`CIC-007`, `CIC-010`).
-- **Validaciones locales:** Elegibilidad de estado y ventana temporal del ciclo (`CIC-001`, `CIC-003`, `CIC-006`), exigencia de motivo según modalidad (`CIC-010`), reglas de corte y de contraste bancario propias del ciclo (`CIC-005`), e integridad de la determinación del estado (`CIC-006`).
-- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-004`, `CUE-006`) para la comprobación bancaria al corte (`CIC-005`); **Planificación** (`PLA`, `PLA-008`) para las advertencias de planificación (`CIC-003`, `CIC-004`); **Movimientos** (`MOV`, `MOV-017`) y demás fuentes aplicables para la coherencia financiera y la determinación de ciclo sin hechos (`CIC-003`, `CIC-021`).
+- **ID semántico estable y propósito:** `Cycles.ValidateCycle` — Preparar la revisión previa de solo lectura y registrar la validación inicial (incluida la de ciclos cerrados migrados) o la revalidación independiente de un ciclo, manteniendo su historial inmutable (`CIC-001`..`CIC-007`) y cubriendo la comprobación independiente de existencia de hechos registrados (`CIC-021`).
+- **Entradas y resultado:** Recibe el identificador del ciclo, la modalidad (revisión previa, validación o revalidación), los datos de contraste bancario aplicables, la confirmación del revisor y el motivo cuando proceda; devuelve el diagnóstico de revisión previa (incluida la declaración de ciclo sin hechos cuando proceda, independiente de `Cycles.CycleTimeline`) o el estado de validación actualizado junto con la entrada del historial, o error explícito (`CIC-002`, `CIC-004`..`CIC-007`, `CIC-010`, `CIC-021`).
+- **Validaciones locales:** Elegibilidad de estado y ventana temporal del ciclo (`CIC-001`, `CIC-003`, `CIC-006`), exigencia de motivo según modalidad (`CIC-010`), reglas de corte y de contraste bancario propias del ciclo (`CIC-005`), integridad de la determinación del estado (`CIC-006`) y criterios de declaración de ciclo sin hechos de forma independiente a `Cycles.CycleTimeline` (`CIC-021`).
+- **Dependencias de otros dominios:** **Cuentas** (`CUE`, `CUE-004`, `CUE-006`) para la comprobación bancaria al corte (`CIC-005`); **Planificación** (`PLA`, `PLA-008`) para las advertencias de planificación (`CIC-003`, `CIC-004`); **Movimientos** (`MOV`, `MOV-017`) y demás fuentes aplicables para la coherencia financiera y la determinación independiente de ciclo sin hechos (`CIC-003`, `CIC-021`).
 - **Requisitos asociados:** `CIC-001`..`CIC-007`, `CIC-010`, `CIC-021`.
 
 ### `Cycles.MarkPending`
@@ -79,11 +79,11 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 
 ### `Cycles.CycleTimeline`
 
-- **ID semántico estable y propósito:** `Cycles.CycleTimeline` — Calcular y exponer la línea temporal del ciclo y la declaración de ciclo sin hechos registrados (`CIC-016`, `CIC-020`, `CIC-021`).
-- **Entradas y resultado:** Recibe el identificador del ciclo (o la solicitud sobre el ciclo actual); devuelve su ventana, duración real o provisional, corte, días transcurridos y restantes previstos, indicador de superación y, cuando se solicite, el estado de existencia de hechos registrados o error explícito (`CIC-016`, `CIC-020`, `CIC-021`).
-- **Validaciones locales:** Determinación del corte y de la duración aplicable según el estado temporal del ciclo (`CIC-016`, `CIC-020`) y criterios de declaración de ciclo sin hechos (`CIC-021`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV-016`, `MOV-017`) y demás fuentes aplicables con hechos asignables al ciclo para verificar de forma íntegra la existencia de hechos registrados (`CIC-021`).
-- **Requisitos asociados:** `CIC-016`, `CIC-020`, `CIC-021`.
+- **ID semántico estable y propósito:** `Cycles.CycleTimeline` — Calcular y exponer exclusivamente la lógica temporal del ciclo: ventana, duración real o provisional, corte, días transcurridos y restantes previstos e indicador de superación (`CIC-016`, `CIC-020`).
+- **Entradas y resultado:** Recibe el identificador del ciclo (o la solicitud sobre el ciclo actual); devuelve su ventana, duración real o provisional, corte, días transcurridos y restantes previstos e indicador de superación, o error explícito (`CIC-016`, `CIC-020`).
+- **Validaciones locales:** Determinación del corte y de la duración aplicable según el estado temporal del ciclo y la referencia temporal del sistema (`CIC-016`, `CIC-020`).
+- **Dependencias de otros dominios:** Ninguna.
+- **Requisitos asociados:** `CIC-016`, `CIC-020`.
 
 ### `Cycles.ConfigureParameters`
 
@@ -97,10 +97,11 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 
 - Fecha de fin derivada (`CIC-014`).
 - Mes financiado en la creación (`CIC-015`).
-- Duración real, proyección provisional, días transcurridos y restantes (`CIC-016`, `CIC-020`).
+- Duración real, proyección provisional, corte, días transcurridos y restantes previstos e indicador de superación: `Cycles.CycleTimeline` (`CIC-016`, `CIC-020`), sin dependencias externas.
 - Asignación de ciclo por fecha y determinación del ciclo actual (`CIC-017`, `CIC-020`).
 - Ventana de modificación y fecha de corte (`CIC-022`).
-- Estado de validación y declaración de ciclo sin hechos registrados (`CIC-006`, `CIC-011`, `CIC-012`, `CIC-021`).
+- Estado de validación (`CIC-006`, `CIC-011`, `CIC-012`).
+- Declaración de ciclo sin hechos registrados (`CIC-021`): comprobación independiente de `Cycles.CycleTimeline`, cubierta en `Cycles.ValidateCycle` consultando `MOV` y las fuentes aplicables.
 - No calcula la fecha de última actividad: `MOV` (`MOV-016`, `CIC-020`).
 - No calcula saldos bancarios ni posiciones: `Accounts.GetPosition` (`CUE-006`, `CIC-005`).
 
@@ -117,7 +118,8 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 
 ## Invariantes (por referencia)
 
-- Validación, comprobación bancaria, estados e historial: `CIC-001`..`CIC-007`, `CIC-010`, `CIC-021`.
+- Validación, comprobación bancaria, estados e historial: `CIC-001`..`CIC-007`, `CIC-010`.
+- Declaración de ciclo sin hechos registrados (independiente de `Cycles.CycleTimeline`): `CIC-021`.
 - Modificaciones en ciclos validados y marcado pendiente: `CIC-008`, `CIC-009`, `CIC-011`, `CIC-012`.
 - Maestro, vías de creación, cierre y apertura conjunta, inmutabilidad y fechas: `CIC-013`..`CIC-015`, `CIC-018`.
 - Rechazo íntegro: `CIC-019`.

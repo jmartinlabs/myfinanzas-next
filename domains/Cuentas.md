@@ -6,7 +6,7 @@
 
 ## Propósito
 
-Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el catálogo auxiliar propio de entidades financieras, la apertura, la consulta única en vivo de posición financiera a cualquier fecha (incluida `Liquidez`) y su ciclo de vida sin borrado físico.
+Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el catálogo auxiliar propio de entidades financieras, la apertura, la consulta de datos y atributos sin cálculo de posición, la consulta única en vivo de posición financiera a cualquier fecha, la magnitud derivada `Liquidez` y su ciclo de vida sin borrado físico.
 
 ## Entidades y conceptos del dominio
 
@@ -26,7 +26,9 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 | `Accounts.Create` | Crear cuenta | Alta de cuenta ordinaria con naturaleza, atributos, apertura y entidad financiera opcional | `CUE-001`..`CUE-005`, `CUE-007`, `CUE-010` |
 | `Accounts.Update` | Editar cuenta | Modificación ordinaria de nombre, atributos, apertura y relación con entidad financiera | `CUE-001`..`CUE-005`, `CUE-007`, `CUE-009`, `CUE-010` |
 | `Accounts.SetStatus` | Gestionar estado | Activar o desactivar sin borrado físico previa verificación de dependencias activas | `CUE-002`, `CUE-006`, `CUE-008` |
-| `Accounts.GetPosition` | Consultar posición | Consulta única en vivo de la posición financiera a cualquier fecha y de `Liquidez` | `CUE-002`..`CUE-006`, `CUE-008`, `CUE-010` |
+| `Accounts.GetAccount` | Consultar cuenta | Consulta de datos y atributos de una cuenta sin calcular su posición financiera | `CUE-001`..`CUE-005`, `CUE-008`, `CUE-010` |
+| `Accounts.GetPosition` | Consultar posición | Consulta única en vivo de la posición financiera de una cuenta a cualquier fecha | `CUE-002`, `CUE-003`, `CUE-005`, `CUE-006`, `CUE-010` |
+| `Accounts.GetLiquidity` | Consultar liquidez | Cálculo en vivo de `Liquidez` reutilizando `Accounts.GetPosition` sobre cuentas elegibles | `CUE-004`, `CUE-006`, `CUE-008`, `CUE-010` |
 | `Accounts.ManageFinancialEntities` | Gestionar entidades financieras | Alta y mantenimiento del catálogo auxiliar propio de `Entidad financiera` | `CUE-004`, `CUE-007` |
 
 ### `Accounts.Create`
@@ -53,13 +55,29 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 - **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`), **Planificación** (`PLA`, `PLA-010`) y **Préstamos y Deudas** (`DEU`, `DEU-009`), así como cualquier otra relación operativa vigente, para verificar dependencias activas (`CUE-008`).
 - **Requisitos asociados:** `CUE-002`, `CUE-006`, `CUE-008`.
 
+### `Accounts.GetAccount`
+
+- **ID semántico estable y propósito:** `Accounts.GetAccount` — Consultar los datos y atributos de una cuenta (identidad, nombre, naturaleza, estado, atributos de control, apertura y relación opcional con `Entidad financiera`) sin calcular su posición financiera (`CUE-001`..`CUE-005`, `CUE-008`).
+- **Entradas y resultado:** Recibe el identificador de la cuenta; devuelve sus datos de identidad, nombre, naturaleza, estado, atributos de control, datos de apertura y relación opcional con `Entidad financiera` (preservando la distinción explícita ante ausencias), o error explícito si no existe (`CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`).
+- **Validaciones locales:** Existencia del identificador consultado (`CUE-001`), aplicabilidad de atributos según naturaleza y condición de `Exterior` (`CUE-002`..`CUE-004`), reflejo del estado vigente (`CUE-008`) y preservación explícita de ausencias en datos opcionales o apertura (`CUE-005`, `CUE-010`).
+- **Dependencias de otros dominios:** Ninguna.
+- **Requisitos asociados:** `CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`.
+
 ### `Accounts.GetPosition`
 
-- **ID semántico estable y propósito:** `Accounts.GetPosition` — Proveer la consulta única en vivo de la posición financiera de una cuenta a cualquier fecha `D` y de la magnitud derivada `Liquidez` (`CUE-006`, `CUE-010`).
-- **Entradas y resultado:** Recibe el identificador de la cuenta o una solicitud agregada de `Liquidez`, junto con la fecha consultada `D` (o referencia de fecha actual / corte de inicio de ciclo); devuelve la posición individual en vivo —o el resultado agregado de `Liquidez` cuando se solicita—, con calificación explícita de disponibilidad o ausencia y metadatos de completitud aplicables (`CUE-006`, `CUE-010`).
-- **Validaciones locales:** Validez civil de la fecha consultada (`CUE-006`), selección de cálculo por naturaleza (`CUE-002`, `CUE-003`, `CUE-006`), tratamiento de apertura y corte (`CUE-005`, `CUE-006`), elegibilidad e integridad de `Liquidez` (`CUE-004`, `CUE-006`, `CUE-008`) y distinción explícita ante ausencia (`CUE-010`).
+- **ID semántico estable y propósito:** `Accounts.GetPosition` — Proveer la consulta única en vivo de la posición financiera de una cuenta a cualquier fecha `D`, incluido el saldo actual a la fecha civil del sistema y el corte de inicio de ciclo (`CUE-006`, `CUE-010`).
+- **Entradas y resultado:** Recibe el identificador de la cuenta y la fecha consultada `D` (o referencia de fecha actual / corte de inicio de ciclo); devuelve su posición financiera en vivo, con calificación explícita de disponibilidad o ausencia y metadatos de completitud aplicables (`CUE-006`, `CUE-010`).
+- **Validaciones locales:** Validez civil de la fecha consultada (`CUE-006`), selección de cálculo por naturaleza (`CUE-002`, `CUE-003`, `CUE-006`), tratamiento de apertura y corte (`CUE-005`, `CUE-006`) y distinción explícita ante ausencia (`CUE-010`).
 - **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-017`) para los movimientos computables de `Efectivo` (`CUE-006`); **Inversiones** (`INV`, `INV-002`, `INV-003`, `INV-006`, `INV-007`) para la valoración agregada, disponibilidad y completitud de `Cartera de inversión` (`CUE-003`, `CUE-006`, `CUE-010`); **Ciclos** (`CIC`, `CIC-013`, `CIC-020`) para la referencia temporal actual y la frontera inicial del seguimiento (`CUE-006`).
-- **Requisitos asociados:** `CUE-002`..`CUE-006`, `CUE-008`, `CUE-010`.
+- **Requisitos asociados:** `CUE-002`, `CUE-003`, `CUE-005`, `CUE-006`, `CUE-010`.
+
+### `Accounts.GetLiquidity`
+
+- **ID semántico estable y propósito:** `Accounts.GetLiquidity` — Calcular en vivo la magnitud derivada `Liquidez` sobre las cuentas elegibles reutilizando `Accounts.GetPosition` (`CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`).
+- **Entradas y resultado:** Recibe la solicitud de cálculo agregado de `Liquidez` (con la referencia temporal aplicable); devuelve la magnitud derivada en vivo o la declaración explícita de no disponibilidad ante ausencia de cuentas elegibles o falta de posición en alguna de ellas (`CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`).
+- **Validaciones locales:** Elegibilidad de cuentas activas con atributo `Liquidez` (`CUE-004`, `CUE-008`), reutilización interna de `Accounts.GetPosition` sin duplicar el cálculo de posición (`CUE-006`) y tratamiento explícito de ausencias y no disponibilidad conforme a `CUE-006` y `CUE-010`.
+- **Dependencias de otros dominios:** Ninguna (no duplica el cálculo de posición ni sus dependencias directas en `MOV`, `INV` o `CIC`). *Reutilización interna:* `Accounts.GetPosition` provee la posición en vivo y su estado de disponibilidad para cada cuenta elegible (`CUE-006`, `CUE-010`).
+- **Requisitos asociados:** `CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`.
 
 ### `Accounts.ManageFinancialEntities`
 
@@ -72,7 +90,7 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 ## Propiedad de cálculos
 
 - **Posición de `Efectivo`:** `Accounts.GetPosition` (`CUE-006`), incluido el saldo actual a la fecha civil del sistema (`CIC-020`) y el corte de inicio de ciclo.
-- **`Liquidez`:** magnitud derivada en vivo dentro de `Accounts.GetPosition` (`CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`), sin fragmentarse en una capacidad separada ni duplicar el cálculo de posición.
+- **`Liquidez`:** `Accounts.GetLiquidity` (`CUE-004`, `CUE-006`, `CUE-008`, `CUE-010`), magnitud derivada en vivo que reutiliza `Accounts.GetPosition` sobre las cuentas elegibles sin duplicar el cálculo de posición ni sus dependencias directas.
 - **Posición y valoración de `Cartera de inversión`:** propiedad de Inversiones (`INV-002`, `INV-003`, `INV-006`, `INV-007`). `Accounts.GetPosition` consume directamente su resultado, disponibilidad, completitud y subtotales parciales sin duplicar cálculos ni asumir cero ante ausencias (`CUE-006`, `CUE-010`).
 - **`Exterior`:** sin saldo calculable (`CUE-002`, `CUE-006`).
 
@@ -89,6 +107,6 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 ## Invariantes (por referencia)
 
 - Identidad, `Exterior`, naturaleza, atributos y catálogo auxiliar de `Entidad financiera`: `CUE-001`..`CUE-004`.
-- Apertura y posición financiera única a cualquier fecha (incluida `Liquidez`): `CUE-005`, `CUE-006`.
+- Apertura, posición financiera única a cualquier fecha y `Liquidez`: `CUE-005`, `CUE-006`.
 - Precisión monetaria y declaración explícita ante ausencia: `CUE-007`, `CUE-010`.
 - Ciclo de vida, dependencias activas y modificación ordinaria: `CUE-008`, `CUE-009`.
