@@ -31,41 +31,41 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 
 ### `Accounts.Create`
 
-- **ID semántico estable y propósito:** `Accounts.Create` — Dar de alta una cuenta ordinaria con su identidad estable, naturaleza, atributos independientes, datos de apertura opcionales y relación opcional con una entidad financiera.
-- **Entradas y resultado:** Recibe nombre, naturaleza (`Efectivo` o `Cartera de inversión`), atributos de control aplicables, relación opcional con `Entidad financiera`, saldo y fecha de apertura opcionales; devuelve la cuenta creada con identidad estable (más advertencia no bloqueante ante nombre duplicado) o rechazo íntegro.
-- **Validaciones locales:** Nombre no vacío; exclusión de creación de `Exterior`; aplicabilidad de `Finalidad` y `Comprobar al validar ciclo` según naturaleza; existencia de la `Entidad financiera` si se informa; exactitud monetaria al céntimo y validez de fecha civil; obligatoriedad de fecha de apertura cuando se informa saldo de apertura; preservación explícita de ausencias sin rellenar con cero ni fecha actual.
+- **ID semántico estable y propósito:** `Accounts.Create` — Dar de alta una cuenta ordinaria con identidad estable, naturaleza, atributos de control, apertura opcional y relación opcional con `Entidad financiera` (`CUE-001`..`CUE-005`).
+- **Entradas y resultado:** Recibe nombre, naturaleza, atributos de control, relación opcional con `Entidad financiera` y datos de apertura opcionales; devuelve la cuenta creada con su identidad estable (con aviso ante nombre duplicado si procede) o rechazo íntegro (`CUE-001`, `CUE-004`, `CUE-005`, `CUE-007`).
+- **Validaciones locales:** Validez del nombre (`CUE-001`), restricción sobre `Exterior` (`CUE-002`), naturaleza y aplicabilidad de atributos (`CUE-003`, `CUE-004`), existencia de `Entidad financiera` si se informa (`CUE-004`), consistencia de apertura (`CUE-005`), precisión monetaria y validez civil (`CUE-007`), y tratamiento de ausencias (`CUE-010`).
 - **Dependencias de otros dominios:** Ninguna.
 - **Requisitos asociados:** `CUE-001`..`CUE-005`, `CUE-007`, `CUE-010`.
 
 ### `Accounts.Update`
 
-- **ID semántico estable y propósito:** `Accounts.Update` — Modificar el nombre, los atributos de control, los datos de apertura o la relación con entidad financiera de una cuenta ordinaria existente, preservando su identidad e historial.
-- **Entradas y resultado:** Recibe el identificador de la cuenta y los atributos a actualizar; devuelve la cuenta actualizada (con advertencia no bloqueante ante nombre duplicado) o rechazo íntegro sin efectos parciales.
-- **Validaciones locales:** Prohibición de modificar `Exterior`; nombre no vacío; aplicabilidad de atributos según naturaleza; existencia de la `Entidad financiera` si se informa; exactitud monetaria y validez civil; obligatoriedad de fecha de apertura si existe saldo de apertura; preservación de ausencias; no modificación de naturaleza cuando exista uso registrado.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-007`, `MOV-013`) para comprobar que cambiar la fecha de apertura no deje movimientos `Activo` o `Pendiente` anteriores y para detectar uso previo antes de permitir cambiar la naturaleza; **Inversiones** (`INV`, `INV-001`) para detectar operaciones de inversión previas que impidan cambiar la naturaleza; **Ciclos** (`CIC`, `CIC-008`..`CIC-011`) para emitir advertencia simple y marcar ciclos validados ante cambios con efecto financiero.
+- **ID semántico estable y propósito:** `Accounts.Update` — Modificar el nombre, los atributos de control, los datos de apertura, la relación con `Entidad financiera` o la naturaleza (cuando sea elegible, `CUE-009`) de una cuenta ordinaria existente, preservando su identidad e historial.
+- **Entradas y resultado:** Recibe el identificador de la cuenta y los cambios solicitados; devuelve la cuenta actualizada (con aviso ante nombre duplicado si procede) o rechazo íntegro (`CUE-001`, `CUE-007`, `CUE-009`).
+- **Validaciones locales:** Restricción sobre `Exterior` (`CUE-002`), validez del nombre (`CUE-001`), aplicabilidad de atributos según naturaleza (`CUE-003`, `CUE-004`), existencia de `Entidad financiera` si se informa (`CUE-004`), consistencia de apertura (`CUE-005`), precisión monetaria y validez civil (`CUE-007`), y tratamiento de ausencias (`CUE-010`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-007`, `MOV-013`) para comprobar compatibilidad con la fecha de apertura (`CUE-005`) y detectar uso previo para aplicar la restricción de cambio de naturaleza (`CUE-009`); **Inversiones** (`INV`, `INV-001`) para detectar operaciones previas que apliquen la restricción de cambio de naturaleza (`CUE-009`); **Ciclos** (`CIC`, `CIC-008`..`CIC-011`) para la advertencia previa y el marcado de ciclos validados ante cambios con efecto financiero (`CUE-009`).
 - **Requisitos asociados:** `CUE-001`..`CUE-005`, `CUE-007`, `CUE-009`, `CUE-010`.
 
 ### `Accounts.SetStatus`
 
-- **ID semántico estable y propósito:** `Accounts.SetStatus` — Activar o desactivar una cuenta ordinaria sin borrado físico ni movimientos ficticios, protegiendo las dependencias activas que quedarían inoperables.
-- **Entradas y resultado:** Recibe el identificador de la cuenta, el estado destino (`Activa` / `Inactiva`) y, al desactivar con saldo no nulo, la confirmación humana tras la advertencia cancelable; devuelve la cuenta con su nuevo estado preservando identidad, apertura, historial y último valor conocido, o rechazo íntegro.
-- **Validaciones locales:** Prohibición de desactivar o gestionar `Exterior`; consulta del último valor conocido mediante `Accounts.GetPosition` para advertir de forma cancelable si es distinto de cero; conservación íntegra de identidad e historial sin generar movimientos compensatorios ni historial paralelo de estados.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`) para verificar ausencia de movimientos `Pendiente` vinculados; **Planificación** (`PLA`, `PLA-010`) para verificar si es destino exclusivo de una planificación; **Préstamos y Deudas** (`DEU`, `DEU-009`) para verificar protecciones de cuentas con obligaciones vigentes y dependencias activas; y cualquier otra relación operativa vigente que quedaría inoperable (`CUE-008`).
+- **ID semántico estable y propósito:** `Accounts.SetStatus` — Activar o desactivar una cuenta ordinaria conforme al ciclo de vida sin borrado físico (`CUE-008`).
+- **Entradas y resultado:** Recibe el identificador de la cuenta, el estado destino y, cuando proceda, la confirmación tras la advertencia previa; devuelve la cuenta con el estado actualizado o rechazo íntegro (`CUE-008`).
+- **Validaciones locales:** Restricción sobre `Exterior` (`CUE-002`), advertencia por posición mediante `Accounts.GetPosition` (`CUE-006`, `CUE-008`) y reglas del ciclo de vida sin borrado físico (`CUE-008`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`), **Planificación** (`PLA`, `PLA-010`) y **Préstamos y Deudas** (`DEU`, `DEU-009`), así como cualquier otra relación operativa vigente, para verificar dependencias activas (`CUE-008`).
 - **Requisitos asociados:** `CUE-002`, `CUE-006`, `CUE-008`.
 
 ### `Accounts.GetPosition`
 
-- **ID semántico estable y propósito:** `Accounts.GetPosition` — Proveer la consulta única en vivo de la posición financiera de una cuenta a cualquier fecha `D` (incluido el saldo actual y el corte de inicio de ciclo) y de la magnitud derivada `Liquidez`, declarando explícitamente ausencias y no aplicabilidad.
-- **Entradas y resultado:** Recibe el identificador de la cuenta (o solicitud agregada de `Liquidez`), la fecha consultada `D` (o la referencia de corte de inicio de ciclo / fecha actual); devuelve la posición en vivo o su calificación explícita (`No aplicable`, `Sin informar`, `No disponible`), junto con la disponibilidad, completitud y subtotales parciales en carteras de inversión.
-- **Validaciones locales:** Validez civil de la fecha consultada; selección de regla según naturaleza (`Efectivo`, `Cartera de inversión`, `Exterior`); frontera de fecha de apertura y corte de inicio de ciclo; elegibilidad de `Liquidez` (`Activa` y `Liquidez = Sí`) y rechazo de cálculo sobre subtotales parciales; distinción explícita entre ausencia y cero real.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-017`) para obtener exclusivamente movimientos reales en estado `Activo` con impacto propio (y sus exclusiones declaradas en `CUE-006`); **Inversiones** (`INV`, `INV-002`, `INV-003`, `INV-006`, `INV-007`) para consumir directamente la valoración agregada, disponibilidad, completitud y subtotales parciales de `Cartera de inversión`; **Ciclos** (`CIC`, `CIC-013`, `CIC-020`) para la fecha civil del sistema en consultas de saldo actual y el inicio del primer ciclo en consultas de carteras.
+- **ID semántico estable y propósito:** `Accounts.GetPosition` — Proveer la consulta única en vivo de la posición financiera de una cuenta a cualquier fecha `D` y de la magnitud derivada `Liquidez` (`CUE-006`, `CUE-010`).
+- **Entradas y resultado:** Recibe el identificador de la cuenta o una solicitud agregada de `Liquidez`, junto con la fecha consultada `D` (o referencia de fecha actual / corte de inicio de ciclo); devuelve la posición individual en vivo —o el resultado agregado de `Liquidez` cuando se solicita—, con calificación explícita de disponibilidad o ausencia y metadatos de completitud aplicables (`CUE-006`, `CUE-010`).
+- **Validaciones locales:** Validez civil de la fecha consultada (`CUE-006`), selección de cálculo por naturaleza (`CUE-002`, `CUE-003`, `CUE-006`), tratamiento de apertura y corte (`CUE-005`, `CUE-006`), elegibilidad e integridad de `Liquidez` (`CUE-004`, `CUE-006`, `CUE-008`) y distinción explícita ante ausencia (`CUE-010`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`, `MOV-017`) para los movimientos computables de `Efectivo` (`CUE-006`); **Inversiones** (`INV`, `INV-002`, `INV-003`, `INV-006`, `INV-007`) para la valoración agregada, disponibilidad y completitud de `Cartera de inversión` (`CUE-003`, `CUE-006`, `CUE-010`); **Ciclos** (`CIC`, `CIC-013`, `CIC-020`) para la referencia temporal actual y la frontera inicial del seguimiento (`CUE-006`).
 - **Requisitos asociados:** `CUE-002`..`CUE-006`, `CUE-008`, `CUE-010`.
 
 ### `Accounts.ManageFinancialEntities`
 
-- **ID semántico estable y propósito:** `Accounts.ManageFinancialEntities` — Gestionar el catálogo auxiliar propio de `Entidad financiera` (alta y edición de nombre) usado de forma opcional e informativa en las cuentas ordinarias.
-- **Entradas y resultado:** Recibe los datos de alta o cambio de nombre de una `Entidad financiera`; devuelve la entidad creada o actualizada con su identidad estable, o rechazo íntegro ante invalidez o duplicidad.
-- **Validaciones locales:** Nombre obligatorio no vacío; unicidad insensible a mayúsculas y espacios exteriores dentro del catálogo auxiliar; preservación de la identidad estable al renombrar; rechazo íntegro sin efectos parciales.
+- **ID semántico estable y propósito:** `Accounts.ManageFinancialEntities` — Gestionar el catálogo auxiliar propio de `Entidad financiera` (alta y edición de nombre) para su uso opcional en cuentas ordinarias (`CUE-004`).
+- **Entradas y resultado:** Recibe los datos de alta o renombrado de una `Entidad financiera`; devuelve la entidad creada o actualizada con su identidad estable, o rechazo íntegro (`CUE-004`, `CUE-007`).
+- **Validaciones locales:** Obligatoriedad y unicidad de nombre y preservación de identidad estable conforme a `CUE-004`, y rechazo íntegro ante invalidez (`CUE-004`, `CUE-007`).
 - **Dependencias de otros dominios:** Ninguna.
 - **Requisitos asociados:** `CUE-004`, `CUE-007`.
 
