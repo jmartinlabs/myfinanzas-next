@@ -77,8 +77,8 @@ varios dominios. Las escrituras participantes completan juntas o se revierten
 
 1. **Prevalidación en solo lectura.** Se calculan las comprobaciones y
    advertencias aplicables con los datos disponibles. La espera de una
-   confirmación humana ocurre sin una transacción abierta. Los importes
-   bancarios de `CIC-005` son efímeros y quedan fuera de la persistencia.
+   confirmación humana ocurre sin una transacción abierta. El contraste
+   bancario previo se rige por `CIC-005`.
 2. **Ejecución en una transacción atómica.** Al ejecutar la operación, con la
    confirmación cuando proceda, se leen los datos necesarios y se vuelven a
    comprobar los invariantes y las advertencias confirmadas antes de escribir.
