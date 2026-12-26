@@ -18,10 +18,10 @@ La escritura atómica única del `Movimiento` se delega en `PF-002` (`Movements.
 
 - **Operación solicitada:** alta de nueva `Devolución de gasto`, corrección de devolución `Activo` o anulación lógica de devolución `Activo` (`GAS-003`, `MOV-008`, `MOV-009`).
 - **Identificador de contexto:** `Gasto` ordinario `Activo` original (en alta; nunca `Amortización extraordinaria` ni padre `Split`) o `Devolución de gasto` `Activo` existente (en corrección/anulación, `MOV-006`, `MOV-014`).
-- **Datos editables de la devolución (`GAS-003`, `MOV-002`):**
-  - `Fecha` civil no futura, `>= Fecha` del `Gasto` original y dentro de `CIC-022`;
-  - `Importe` estrictamente positivo al céntimo y `<= capacidad devuelta pendiente` (en corrección, excluyendo la propia devolución);
-  - `Cuenta Destino` ordinaria `Efectivo` `Activa` (solo en devolución de compra propia; en corrección puede conservarse la existente si está `Inactiva`) y `Concepto` opcional.
+- **Datos editables de la devolución:**
+  - `Fecha` civil (`MOV-002`, `GAS-003`, `CIC-022`);
+  - `Importe` acotado por la capacidad devuelta pendiente (`GAS-003`);
+  - `Cuenta Destino` (solo en devolución de compra propia) y `Concepto` opcional, bajo las reglas y excepciones de corrección de `GAS-003`.
 - **Confirmaciones explícitas (cuando procedan):** confirmación irreversible en anulación (`MOV-008`) y confirmación previa a afectar ciclos validados únicamente en devolución de compra propia (`CIC-009`).
 
 ## Límites de atomicidad
@@ -30,9 +30,9 @@ La escritura atómica única del `Movimiento` se delega en `PF-002` (`Movements.
   - Las validaciones de elegibilidad del original, capacidad devuelta (`Expenses.ReturnCapacity`), ventana `CIC-022` (`Cycles.ValidateModificationWindow`), inmutabilidades, cuentas (`Accounts.GetAccount`) y evaluación informativa de impacto en obligaciones y caso compartido (`D` mediante `Debts.GetObligation`, `Debts.PositionsAtDate` y `SharedExpenses.AllocateShares`) se ejecutan en **solo lectura sin mutar datos**.
   - La advertencia previa de ciclos validados (`G`, `CIC-009`, solo en devoluciones de compra propia) **no marca todavía ningún ciclo** antes de recibir confirmación expresa.
   - Toda mutación se concentra en un **único paso final (`H`)**, delegando de forma atómica en `Movements.Register` (`PF-002`), `Movements.Correct` (`PF-003`) o `Movements.Annull` (`PF-004`) junto con el marcado informativo `Pendiente de revisión` sobre todos los ciclos validados afectados de la propia devolución cuando sea compra propia (tanto el de origen como el de destino cuando una corrección modifique la fecha, `Cycles.MarkPending`, `CIC-008`, `CIC-011`, sin marcar el ciclo histórico del `Gasto` original).
-- **No bloqueo por exceso sobrevenido ni por `Agrupador` `Cerrado`:** una devolución comercial real se permite con el `Agrupador` `Cerrado` (`GAS-CMP-004`) y no se bloquea si genera exceso sobrevenido en `DEU · Interna`, cobertura negativa sobrevenida en `DEU · Compartida`, reactivación de pendientes tras cierre o descuadre «Reparto pendiente de ajustar» (`GAS-CMP-005`, `DEU-008`, `DEU-009`).
-- **Exclusión de `CIC-011` en devoluciones de terceros:** las devoluciones comerciales de compras pagadas por terceros no afectan a cuentas propias ni a gasto neto propio y no disparan `CIC-009` ni `CIC-011`, aunque siguen sujetas a `CIC-022`.
-- **Rechazo íntegro:** superar la capacidad devuelta pendiente, intentar devolver desde una `Amortización extraordinaria` o padre `Split`, cambiar de pagador o incumplir `CIC-022` rechaza toda la operación sin efectos parciales (`MOV-010`, `GAS-003`).
+- **No bloqueo por exceso sobrevenido ni por `Agrupador` `Cerrado`:** la admisión con `Agrupador` `Cerrado` y la ausencia de bloqueo ante efectos sobrevenidos en obligaciones o reparto se rigen por `GAS-CMP-004`, `GAS-CMP-005`, `DEU-008` y `DEU-009`.
+- **Exclusión de `CIC-011` en devoluciones de terceros:** las devoluciones comerciales de compras pagadas por terceros no disparan `CIC-009` ni `CIC-011`, aunque siguen sujetas a `CIC-022` (a diferencia de las compras propias, cuyos ciclos origen y destino afectados se marcan conforme a `CIC-011`).
+- **Rechazo íntegro:** cualquier incumplimiento de elegibilidad, capacidad devuelta, inmutabilidad de pagador o ventana temporal se rechaza sin efectos parciales (`MOV-010`, `GAS-003`, `CIC-022`).
 
 ## Flujo del proceso
 

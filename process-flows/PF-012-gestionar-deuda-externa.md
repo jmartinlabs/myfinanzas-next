@@ -28,10 +28,10 @@ Este proceso **no registra, corrige ni anula `Movimiento`s**: la escritura atóm
   - Las consultas (`Q`, `B`), las validaciones maestras (`B1`) y las validaciones de cuotas ordinarias y amortizaciones extraordinarias (`C`, `D`) operan exclusivamente en **solo lectura sin mutar obligaciones ni movimientos**.
   - Las advertencias no bloqueantes (`W`, `W1`: `Nombre` duplicado o desactivación con `Capital pendiente > 0`) exigen confirmación expresa antes de persistir cualquier cambio.
   - La única mutación de este proceso es el paso atómico **`H`** (`Debts.ManageObligation`) sobre el maestro de `DEU · Externa` y sus vínculos `Partida`–`Deuda`.
-- **Rechazo íntegro y cancelación sin efectos parciales:** cualquier incompatibilidad de `Partida`–`Deuda` `Externa` (ya usada en un `Agrupador` o con gastos históricos `Activo`/`Anulado`), error en desglose o falta de `Capital de apertura`, `Capital pendiente < 0` en cualquier corte histórico, intento de vincular un `Agrupador` o ventana cerrada (`CIC-022`) produce rechazo íntegro sin efectos parciales (`MOV-010`).
-- **Sin mezcla de naturalezas ni automatismos bancarios:** no se crean cuadros de amortización, movimientos programados ni obligaciones de `DEU · Interna` o `DEU · Compartida`; el vencimiento informativo no extingue el pasivo y `Capital pendiente = 0` expresa `Liquidada` sin desactivar automáticamente la deuda (`DEU-002`, `DEU-009`).
-- **Protección de `Fecha inicio` y `Capital de apertura`:** ambos campos solo son editables cuando no existe ningún movimiento vinculado en estado `Activo` (recuperando editabilidad si todos pasan a `Anulado`), y ningún movimiento vinculado puede tener `Fecha < Fecha inicio` (`DEU-003`).
-- **Conservación en corrección (`PF-003`):** al validar la corrección de una cuota o amortización existente dentro de `CIC-022`, se permite conservar una `Deuda` o `Partida` ya presente aunque esté `Inactiva`; toda nueva selección exige estado `Activa` (`DEU-008`, `PLA-002`).
+- **Rechazo íntegro y cancelación sin efectos parciales:** cualquier incumplimiento de exclusividad de vínculo `Partida`–`Deuda`, desglose, apertura, `Capital pendiente` o ventana temporal produce rechazo íntegro sin efectos parciales (`MOV-010`, `DEU-003`..`008`, `CIC-022`).
+- **Sin mezcla de naturalezas ni automatismos bancarios:** la ausencia de automatismos, el carácter informativo del vencimiento y la situación derivada al saldar el pasivo se rigen por `DEU-002` y `DEU-009`.
+- **Protección de `Fecha inicio` y `Capital de apertura`:** las condiciones de editabilidad y coherencia temporal respecto a movimientos vinculados se rigen por `DEU-003`.
+- **Conservación en corrección (`PF-003`):** las reglas de conservación o nueva selección de `Deuda` y `Partida` dentro de `CIC-022` se rigen por `DEU-008`, `PLA-002` y `CIC-022`.
 
 ## Flujo del proceso
 
