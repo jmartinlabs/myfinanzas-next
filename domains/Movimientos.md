@@ -1,6 +1,6 @@
 # Dominio: Movimientos
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `MOV-001`..`MOV-018` (`18` requisitos vigentes).
 
 ## Propósito

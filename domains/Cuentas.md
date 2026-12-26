@@ -1,6 +1,6 @@
 # Dominio: Cuentas
 
-**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con `main@723aaef9`.
+**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Cuenta» es la entidad del dominio; «Saldo» designa exclusivamente la magnitud financiera de una cuenta.
 **Requisitos cubiertos:** `CUE-001`..`CUE-010` (`10` requisitos vigentes).
 

@@ -1,6 +1,6 @@
 # Dominio: Gastos
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `GAS-001`..`004` (`4` requisitos vigentes).
 
 ## Propósito

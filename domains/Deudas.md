@@ -1,6 +1,6 @@
 # Dominio: Préstamos y Deudas
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Naturalezas:** `Externa`, `Interna` y `Compartida` (fijas, inmutables y nunca mezcladas entre sí).
 **Requisitos cubiertos:** `DEU-001`..`DEU-012` (`12` requisitos vigentes).
 

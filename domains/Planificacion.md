@@ -1,6 +1,6 @@
 # Dominio: Planificación
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Partida presupuestaria» es el nombre funcional; «Partida» la abreviatura usada en el catálogo (`PLA-001`).
 **Requisitos cubiertos:** `PLA-001`..`PLA-013` (`13` requisitos vigentes: maestro de `Partida`s `PLA-001`..`PLA-003`; planificación, consumo e indicadores `PLA-004`..`PLA-013`).
 

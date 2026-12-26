@@ -1,6 +1,6 @@
 # Subdominio: Gastos compartidos
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Dependencia:** Subdominio único vigente dependiente de [Gastos](Gastos.md) (`GAS`).
 **Requisitos cubiertos:** `GAS-CMP-001`..`GAS-CMP-004` (`4` requisitos vigentes).
 

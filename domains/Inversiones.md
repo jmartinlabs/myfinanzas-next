@@ -1,6 +1,6 @@
 # Dominio: Inversiones
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Cartera de inversión» designa la `Cuenta` de `CUE` que agrupa posiciones (`CUE-003`); «Activo» designa el elemento del catálogo auxiliar mínimo propio de `INV` (`INV-007`).
 **Requisitos cubiertos:** `INV-001`..`INV-007` (`7` requisitos vigentes).
 

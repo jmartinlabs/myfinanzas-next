@@ -1,6 +1,6 @@
 # Dominio: Transferencias
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `TRA-001` (`1` requisito vigente).
 
 ## Propósito

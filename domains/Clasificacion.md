@@ -1,6 +1,6 @@
 # Dominio: Clasificación
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `CLA-001`..`CLA-007` (`7` requisitos vigentes).
 
 ## Propósito

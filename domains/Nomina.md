@@ -1,6 +1,6 @@
 # Dominio: Nómina
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `NOM-001`..`NOM-009` (`9` requisitos vigentes).
 
 ## Propósito

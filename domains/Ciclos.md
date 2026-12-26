@@ -1,6 +1,6 @@
 # Dominio: Ciclos
 
-**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con `main@723aaef9`.
+**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `CIC-001`..`CIC-022` (`22` requisitos vigentes).
 
 ## Propósito
