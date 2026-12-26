@@ -36,8 +36,6 @@ Las `Categoría`s, `Subcategoría`s y `Detalle`s (`CLA-007`) nunca se eliminan f
 Se rechaza de forma íntegra y sin efectos parciales cualquier operación sobre el catálogo de clasificación con datos estructuralmente inválidos o incompletos: nombres vacíos, padres inexistentes o inactivos (salvo editar el nombre de un elemento existente cuya `Categoría` esté inactiva, `CLA-005`), `Etiqueta de Detalle` vacía cuando `Requiere Detalle = Sí`, nombres de `Detalle` duplicados dentro de la misma `Categoría` (`CLA-007`), cambio de `Requiere Detalle` con movimientos o `Agrupador`es existentes bajo esa `Categoría` (`CLA-007`), reorganizaciones de `Subcategoría` que dejen movimientos históricos o `Agrupador`es con `Detalle`s incompatibles (`CLA-004`, `CLA-007`), o valores ajenos a los dominios vigentes. Los nombres duplicados de `Subcategoría` advierten sin bloquear (`CLA-003`).
 
 ## CLA-007 — `Detalle` condicionado por `Categoría`
-> *Nota de trazabilidad no normativa: el código `CLA-007` figura como etiqueta histórica pre-`#38` retirada en [`planificacion.md`](planificacion.md) (sustituida por `PLA-004`). Conforme a [`README.md`](README.md), ambos espacios son distintos; este requisito es el único `CLA-007` vigente.*
-
 Una `Categoría` puede habilitar opcionalmente una lista cerrada de valores llamada **`Detalle`**, reutilizable transversalmente entre todas las `Subcategoría`s de esa `Categoría` (ejemplo sintético: `Categoría` «Vehículos» con `Etiqueta de Detalle` = «Vehículo» y valores «Vehículo A», «Vehículo B» compartidos entre «Gasolina», «Seguro», «Mantenimiento» e «ITV», sin duplicar listas ni crear un dominio específico):
 - **Configuración en la `Categoría`:** `Requiere Detalle` (`No` por defecto) y `Etiqueta de Detalle` visible configurable (obligatoria y no vacía si `Requiere Detalle = Sí`; no aplicable si `No`). Una vez exista **cualquier** `Movimiento` (`Activo` o `Anulado`) o `Agrupador` (`Abierto`, `Cerrado` o `Anulado`) bajo alguna `Subcategoría` de esa `Categoría`, queda **bloqueado** cambiar `Requiere Detalle` (`No -> Sí` o `Sí -> No`, `CLA-006`).
 - **Identidad, unicidad y ciclo de vida:** cada `Detalle` pertenece exclusivamente a una `Categoría` y posee identidad estable (`CLA-002`), `Estado` (`Activo` por defecto o `Inactivo`, `CLA-005`) y `Nombre` obligatorio y editable, **único dentro de su `Categoría` ignorando diferencias de mayúsculas y espacios exteriores** (criterio consistente con `CUE-004`), incluidos los `Detalle`s `Inactivo`s. El mismo `Nombre` en `Categoría`s distintas sí está permitido. Los duplicados dentro de la misma `Categoría` se rechazan de forma íntegra (`CLA-006`).
@@ -52,17 +50,3 @@ Una `Categoría` puede habilitar opcionalmente una lista cerrada de valores llam
   - Cualquier `A → B` sin movimientos ni `Agrupador`es asociados: compatible → **Permitido**.
 - **Consulta de uso:** permite consultar los `Movimiento`s vinculados a un `Detalle` a través de las `Subcategoría`s de su `Categoría` (incluidos `Activo`s y `Anulado`s —y `Pendiente`s cuando aplique—), sin sumar importes de tipos de movimiento distintos en un mismo total.
 
----
-
-## Requisitos retirados
-
-*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
-
-| ID original | Título | Motivo | Sustituto |
-| --- | --- | --- | --- |
-| `CLA-004` | Atributos propios de Categoría | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-004` integrado en el requisito de jerarquía única y atributos. | `CLA-003`. |
-| `CLA-005` | Atributos propios y unicidad advertida de Subcategoría | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-005` integrado en el requisito de jerarquía única y atributos. | `CLA-003`. |
-| `CLA-008` | Conservación histórica ante renombrados y cambios estructurales | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-008` integrado en el requisito de carácter organizativo, reorganización y conservación histórica, retirando la remisión a Ciclos al declararse la clasificación exclusivamente organizativa. | `CLA-004`. |
-| `CLA-011` | Efecto de la clasificación en agregados e informes | Decisión del propietario, revisión de Clasificación, 2026-12-09: eliminados los métodos de cálculo configurables por `Categoría`; las reglas económicas y de agregación residen en Movimientos, Gastos, Informes y las áreas correspondientes. | `MOV-005`, `GAS-002`, `INF-002`. |
-| `CLA-012` | Herencia de exigencia de Referencia | Decisión del propietario, revisión de Clasificación, 2026-12-09: eliminada la obligatoriedad de referencias determinada por `Categoría`; la exigencia de referencia reside en `REF`. | `REF-005`. |
-| `CLA-014` | Preservación de ausencias históricas | Decisión del propietario, revisión de Clasificación, 2026-12-09: retirado sin sustituto al desaparecer los atributos cuya ausencia regulaba. | — |

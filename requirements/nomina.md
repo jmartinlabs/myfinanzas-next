@@ -51,17 +51,6 @@ El sistema mantiene un seguimiento fiscal anual (por año natural, `INF-005`) co
 
 ---
 
-## Requisitos retirados
-
-*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes.*
-
-| ID original | Título | Motivo | Sustituto |
-| --- | --- | --- | --- |
-| `NOM-004` | Abono separado de Ordinaria y Bonus sin parciales ni agrupaciones | Integrado en la asociación bancaria 1:1 entre paga e ingreso durante la consolidación normativa (#38). | `NOM-005` |
-| `NOM-009` | Paga nueva sin ingreso asociado | Integrado en el tratamiento del neto de nuevas pagas desde el ingreso asociado durante la consolidación normativa (#38). | `NOM-007` |
-| `NOM-010` | Exclusión de neto documentado y conciliación documental | Integrado en el tratamiento del neto de nuevas pagas desde el ingreso asociado durante la consolidación normativa (#38). | `NOM-007` |
-| `NOM-013` | Escenario prudente fijo +0,27 pp | Eliminado por decisión del propietario; la simulación de escenarios queda descartada y no se recupera en `NOM-012`. | — |
-
 ## Requisitos pendientes de definición o aplazados
 
 ### NOM-012 — Pronóstico salarial

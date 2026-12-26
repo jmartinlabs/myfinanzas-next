@@ -1,6 +1,6 @@
 # Dominio: Inversiones
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Cartera de inversión» designa la `Cuenta` de `CUE` que agrupa posiciones (`CUE-003`); «Activo» designa el elemento del catálogo auxiliar mínimo propio de `INV` (`INV-007`).
 **Requisitos cubiertos:** `INV-001`..`INV-007` (`7` requisitos vigentes).
 
@@ -75,7 +75,7 @@ Gobernar las reglas funcionales de las operaciones de inversión y recuperación
 - **ID semántico estable y propósito:** `Investments.PortfolioPositionAtDate` — Agregar en vivo valoraciones, completitud, subtotales parciales y métricas económicas por `Cartera de inversión` o por `Activo` a fecha `D` (`INV-006`).
 - **Entradas y resultado:** Recibe el eje de agregación, su identificador y la fecha `D`; devuelve la valoración agregada o subtotal `Parcial`, métricas disponibles, calificación de completitud y detalle individual (`INV-006`, `CUE-010`).
 - **Validaciones locales:** Validez del eje y de `D` (`INV-006`), reglas de completitud y subtotales (`INV-006`, `CUE-010`) y agregación de métricas (`INV-006`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `CIC-020`) para frontera inicial y referencia temporal (`INV-002`, `INV-006`). *Reutilización interna:* `Investments.AssetValuationAtDate` (`INV-002`, `INV-003`) e `Investments.Result` (`INV-005`). *Invocada por:* **Cuentas** (`CUE`, `CUE-006`) desde `Accounts.GetPosition` e **Informes** (`INF`, `INF-008`, `INF-011`, `INF-013`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `CIC-020`) para frontera inicial y referencia temporal (`INV-002`, `INV-006`). *Reutilización interna:* `Investments.AssetValuationAtDate` (`INV-002`, `INV-003`) e `Investments.Result` (`INV-005`). *Invocada por:* **Cuentas** (`CUE`, `CUE-006`) desde `Accounts.GetPosition` e **Informes** (`INF`, `INF-007`, `INF-010`, `INF-012`).
 - **Requisitos asociados:** `INV-002`, `INV-003`, `INV-005`, `INV-006`, `INV-007`.
 
 ### `Investments.ManageAssets`
@@ -102,7 +102,7 @@ Gobernar las reglas funcionales de las operaciones de inversión y recuperación
 - **Movimientos (`MOV`):** registro, corrección, anulación y consulta de `Inversión` y `Recuperación de inversión` (`MOV-006`, `MOV-009`, `MOV-010`, `MOV-013`), y exclusión de `Agrupador` (`MOV-017`).
 - **Ciclos (`CIC`):** frontera inicial del seguimiento (`CIC-013`), referencia temporal del sistema (`CIC-020`), consulta de valoraciones manuales fechadas en un intervalo civil mediante `Investments.AssetValuationAtDate` para verificar hechos afectados en `Cycles.CloseAndOpen` (`CIC-014`, `INV-003`), marcado de ciclos validados mediante `Cycles.MarkPending` ante cambios en valoraciones manuales (`CIC-009`, `CIC-011`, `INV-003`), no bloqueo de valoraciones por `Cycles.ValidateModificationWindow` (`CIC-022`, `INV-003`), y exclusión del catálogo de `Activo`s de `CIC-011` y `CIC-022` (`INV-007`).
 - **Clasificación (`CLA`) y Planificación (`PLA`):** las operaciones de inversión carecen de `Subcategoría` y de `Partida` (`CLA-001`, `PLA-001`, `INV-001`).
-- **Informes (`INF`):** consumo en vivo de posiciones, valoraciones, completitud, resultado económico y rentabilidad sin duplicar cálculos (`INF-003`, `INF-008`, `INF-010`, `INF-011`, `INF-013`).
+- **Informes (`INF`):** consumo en vivo de posiciones, valoraciones, completitud, resultado económico y rentabilidad sin duplicar cálculos (`INF-003`, `INF-007`, `INF-009`, `INF-010`, `INF-012`).
 
 ## Invariantes (por referencia)
 

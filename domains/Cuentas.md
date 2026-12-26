@@ -1,6 +1,6 @@
 # Dominio: Cuentas
 
-**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con `main@723aaef9`.
+**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Cuenta» es la entidad del dominio; «Saldo» designa exclusivamente la magnitud financiera de una cuenta.
 **Requisitos cubiertos:** `CUE-001`..`CUE-010` (`10` requisitos vigentes).
 
@@ -102,7 +102,7 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 - **Préstamos y Deudas (`DEU`):** protección frente a desactivación ante obligaciones vigentes y dependencias activas, y reflejo real de liquidaciones y cuotas en la posición (`CUE-006`, `CUE-008`, `DEU-005`, `DEU-009`, `DEU-011`, `DEU-012`).
 - **Planificación (`PLA`):** destinos exclusivos de `Asignación de fondos`, saldo al corte en sugerencia `P/N` y `Cuenta` de seguimiento de Comida (`CUE-006`, `CUE-008`, `PLA-007`, `PLA-010`, `PLA-012`).
 - **Inversiones (`INV`):** provee valoración, completitud y posición agregada de cada `Cartera de inversión` (`CUE-003`, `CUE-006`, `INV-001`..`INV-003`, `INV-006`, `INV-007`).
-- **Informes (`INF`):** resumen de posiciones financieras por cuenta, entidad, naturaleza, `Pockets`, finalidad y liquidez, meses de cobertura y flujo de caja (`CUE-004`, `CUE-006`, `CUE-010`, `INF-004`, `INF-011`..`INF-013`).
+- **Informes (`INF`):** resumen de posiciones financieras por cuenta, entidad, naturaleza, `Pockets`, finalidad y liquidez, meses de cobertura y flujo de caja (`CUE-004`, `CUE-006`, `CUE-010`, `INF-004`, `INF-010`..`INF-012`).
 
 ## Invariantes (por referencia)
 

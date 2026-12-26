@@ -1,6 +1,6 @@
 # Dominio: Ingresos
 
-**Estado:** Fase 2, alineado con `main@723aaef9`.
+**Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Requisitos cubiertos:** `ING-001` (`1` requisito vigente).
 
 ## Propósito
@@ -25,7 +25,7 @@ Definir la estructura, la identificación funcional por `Subtipo` opcional, el r
 - **ID semántico estable y propósito:** `Income.Recognize` — Validar la estructura, el `Subtipo` funcional, las exclusiones y el reconocimiento económico del `Ingreso` (`ING-001`).
 - **Entradas y resultado:** Recibe la propuesta o corrección de `Ingreso`; devuelve la calificación económica validada o rechazo íntegro (`ING-001`).
 - **Validaciones locales:** Elegibilidad de subtipo funcional, atributos excluidos y delimitación frente a otras entradas reales conforme a `ING-001`.
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-009`, `MOV-017`) para mecánica común, catálogo de subtipos y restricciones de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para elegibilidad de cuentas; **Nómina** (`NOM`, `NOM-005`) para compatibilidad con la asociación bancaria 1:1. *Invocada o consumida por:* **Nómina** (`NOM`, `NOM-005`, `NOM-007`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-012`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-006`, `MOV-009`, `MOV-017`) para mecánica común, catálogo de subtipos y restricciones de `Agrupador`; **Cuentas** (`CUE`, `CUE-002`..`CUE-004`) mediante `Accounts.GetAccount` para elegibilidad de cuentas; **Nómina** (`NOM`, `NOM-005`) para compatibilidad con la asociación bancaria 1:1. *Invocada o consumida por:* **Nómina** (`NOM`, `NOM-005`, `NOM-007`) e **Informes** (`INF`, `INF-002`, `INF-004`, `INF-011`).
 - **Requisitos asociados:** `ING-001`.
 
 ## Propiedad de cálculos
@@ -33,7 +33,7 @@ Definir la estructura, la identificación funcional por `Subtipo` opcional, el r
 - No posee cálculos agregados propios: define el reconocimiento económico de `Ingreso` (`ING-001`).
 - **No calcula saldos ni posiciones de cuentas:** `Accounts.GetPosition` (`CUE-006`).
 - **No calcula magnitudes salariales ni fiscales:** `NOM` (`NOM-006`..`NOM-009`).
-- **No calcula agregaciones de periodo ni flujo de caja:** `INF` (`INF-002`, `INF-004`, `INF-012`).
+- **No calcula agregaciones de periodo ni flujo de caja:** `INF` (`INF-002`, `INF-004`, `INF-011`).
 
 ## Relaciones con otros dominios
 
@@ -42,7 +42,7 @@ Definir la estructura, la identificación funcional por `Subtipo` opcional, el r
 - **Clasificación (`CLA`) y Planificación (`PLA`):** excluidas expresamente en `Ingreso` (`CLA-001`, `PLA-001`).
 - **Nómina (`NOM`):** asociación bancaria 1:1 exclusiva para los subtipos `Nómina` y `Bonus` y derivación de neto desde el ingreso asociado (`NOM-005`, `NOM-007`).
 - **Gastos (`GAS`), Inversiones (`INV`), Transferencias (`TRA`) y Préstamos y Deudas (`DEU`):** delimitación explícita que excluye del concepto de `Ingreso` a `Devolución de gasto` (`GAS-003`), `Recuperación de inversión` (`INV-001`), transferencias ordinarias (`TRA-001`), `Devolución de préstamo` (`DEU-011`) y `Aportación a gasto` (`DEU-012`, `GAS-002`).
-- **Informes (`INF`):** consumo del reconocimiento económico de ingresos en agregaciones y flujo de caja (`INF-002`, `INF-004`, `INF-012`).
+- **Informes (`INF`):** consumo del reconocimiento económico de ingresos en agregaciones y flujo de caja (`INF-002`, `INF-004`, `INF-011`).
 
 ## Invariantes (por referencia)
 
