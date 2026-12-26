@@ -47,7 +47,7 @@ flowchart TD
 
   S -- "Participante o asociación" --> P["Validar datos del participante,<br/>unicidad de nombre o vínculo"]
   P --> P1{"¿Solicita retirar asociación?"}
-  P1 -- "Sí" --> P2["Comprobar actividad histórica y obligaciones<br/>compartidas vinculadas en solo lectura"]
+  P1 -- "Sí" --> P2["Comprobar ausencia de actividad económica histórica<br/>en movimientos y obligación compartida vinculada"]
   P2 --> P3{"¿Gestión de participante válida?"}
   P1 -- "No" --> P3
   P3 -- "No" --> E1["Rechazar sin efectos parciales"]
@@ -105,7 +105,7 @@ flowchart TD
 | Bifurcar entre maestro auxiliar de `Participante`s y operaciones de `Agrupador` (`S`) | — | `MOV-017`, `MOV-018` |
 | Validar alta, renombrado (unicidad insensible a mayúsculas/espacios), estado o nueva asociación `(Agrupador, Participante)` (`P`) | `Movements.ManageParticipants`, `Movements.Query` | `MOV-010`, `MOV-014`, `MOV-017`, `MOV-018` |
 | Determinar si la operación solicita retirar una asociación existente (`P1`) | — | `MOV-018` |
-| Comprobar en solo lectura ausencia de actividad económica histórica (`Activo` o `Anulado`) y de obligaciones `DEU · Compartida` vinculadas antes de retirar la asociación (`P2`) | `Movements.Query`, `Debts.GetObligation` | `MOV-014`, `MOV-017`, `MOV-018`, `DEU-008`, `DEU-009`, `DEU-012` |
+| Comprobar en solo lectura ausencia de actividad económica histórica (`Activo` o `Anulado`, movimientos o liquidaciones históricas en la obligación `DEU · Compartida` vinculada, sin exigir ausencia de la propia obligación hija cuando aún no registra actividad económica) antes de retirar la asociación (`P2`) | `Movements.Query`, `Debts.GetObligation` | `MOV-014`, `MOV-017`, `MOV-018`, `DEU-003`, `DEU-008`, `DEU-009`, `DEU-012` |
 | Decidir validez de la operación sobre `Participante` o asociación (`P3`) | — | `MOV-010`, `MOV-018` |
 | Persistir atómicamente el cambio en el maestro auxiliar de `Participante`s o asociaciones (`H1`) | `Movements.ManageParticipants` | `MOV-010`, `MOV-014`, `MOV-018` |
 | Consultar en solo lectura `Agrupador`, estado operativo, uso, jerarquía de clasificación y `Partida` (`B`) | `Movements.Query`, `Classification.GetHierarchy`, `Planning.GetBudgetItem` | `MOV-014`, `MOV-017`, `CLA-001`, `CLA-003`, `CLA-005`, `CLA-007`, `PLA-001`, `PLA-002` |

@@ -22,14 +22,14 @@ La escritura atómica única del `Movimiento` se delega en `PF-002` (`Movements.
   - `Fecha` civil no futura, `>= Fecha` del `Gasto` original y dentro de `CIC-022`;
   - `Importe` estrictamente positivo al céntimo y `<= capacidad devuelta pendiente` (en corrección, excluyendo la propia devolución);
   - `Cuenta Destino` ordinaria `Efectivo` `Activa` (solo en devolución de compra propia; en corrección puede conservarse la existente si está `Inactiva`) y `Concepto` opcional.
-- **Confirmaciones explícitas (cuando procedan):** confirmación irreversible en anulación (`MOV-008`) y confirmación previa a afectar un ciclo validado únicamente en devolución de compra propia (`CIC-009`).
+- **Confirmaciones explícitas (cuando procedan):** confirmación irreversible en anulación (`MOV-008`) y confirmación previa a afectar ciclos validados únicamente en devolución de compra propia (`CIC-009`).
 
 ## Límites de atomicidad
 
 - **Separación estricta entre validación previa (solo lectura) y ejecución atómica (`MOV-010`):**
   - Las validaciones de elegibilidad del original, capacidad devuelta (`Expenses.ReturnCapacity`), ventana `CIC-022` (`Cycles.ValidateModificationWindow`), inmutabilidades, cuentas (`Accounts.GetAccount`) y evaluación informativa de impacto en obligaciones y caso compartido (`D` mediante `Debts.GetObligation`, `Debts.PositionsAtDate` y `SharedExpenses.AllocateShares`) se ejecutan en **solo lectura sin mutar datos**.
-  - La advertencia previa de ciclo validado (`G`, `CIC-009`, solo en devoluciones de compra propia) **no marca todavía el ciclo** antes de recibir confirmación expresa.
-  - Toda mutación se concentra en un **único paso final (`H`)**, delegando de forma atómica en `Movements.Register` (`PF-002`), `Movements.Correct` (`PF-003`) o `Movements.Annull` (`PF-004`) junto con el marcado informativo `Pendiente de revisión` sobre el ciclo validado afectado de la propia devolución cuando sea compra propia (`Cycles.MarkPending`, `CIC-008`, `CIC-011`, sin marcar el ciclo histórico del `Gasto` original).
+  - La advertencia previa de ciclos validados (`G`, `CIC-009`, solo en devoluciones de compra propia) **no marca todavía ningún ciclo** antes de recibir confirmación expresa.
+  - Toda mutación se concentra en un **único paso final (`H`)**, delegando de forma atómica en `Movements.Register` (`PF-002`), `Movements.Correct` (`PF-003`) o `Movements.Annull` (`PF-004`) junto con el marcado informativo `Pendiente de revisión` sobre todos los ciclos validados afectados de la propia devolución cuando sea compra propia (tanto el de origen como el de destino cuando una corrección modifique la fecha, `Cycles.MarkPending`, `CIC-008`, `CIC-011`, sin marcar el ciclo histórico del `Gasto` original).
 - **No bloqueo por exceso sobrevenido ni por `Agrupador` `Cerrado`:** una devolución comercial real se permite con el `Agrupador` `Cerrado` (`GAS-CMP-004`) y no se bloquea si genera exceso sobrevenido en `DEU · Interna`, cobertura negativa sobrevenida en `DEU · Compartida`, reactivación de pendientes tras cierre o descuadre «Reparto pendiente de ajustar» (`GAS-CMP-005`, `DEU-008`, `DEU-009`).
 - **Exclusión de `CIC-011` en devoluciones de terceros:** las devoluciones comerciales de compras pagadas por terceros no afectan a cuentas propias ni a gasto neto propio y no disparan `CIC-009` ni `CIC-011`, aunque siguen sujetas a `CIC-022`.
 - **Rechazo íntegro:** superar la capacidad devuelta pendiente, intentar devolver desde una `Amortización extraordinaria` o padre `Split`, cambiar de pagador o incumplir `CIC-022` rechaza toda la operación sin efectos parciales (`MOV-010`, `GAS-003`).
@@ -63,7 +63,7 @@ flowchart TD
   M2 -- "Sí" --> D
 
   D --> D1{"¿Compra propia o de tercero?"}
-  D1 -- "De tercero" --> H["Ejecutar operación atómica delegada en el<br/>movimiento y marcar ciclo si aplica"]
+  D1 -- "De tercero" --> H["Ejecutar operación atómica delegada en el<br/>movimiento y marcar ciclos si aplica"]
   D1 -- "Propia" --> G["Evaluar afectación a ciclo validado<br/>(sin marcar todavía)"]
   G --> G1{"¿Afecta a ciclo validado?"}
   G1 -- "Sí" --> G2{"¿Confirmar modificación<br/>del ciclo validado?"}
@@ -96,9 +96,9 @@ flowchart TD
 | Validar estado `Activo` y ventana `CIC-022` en anulación y solicitar confirmación irreversible (`M`, `M1`, `M2`) | `Expenses.RegisterReturn`, `Cycles.ValidateModificationWindow` | `GAS-003`, `MOV-008`, `MOV-013`, `CIC-022` |
 | Evaluar en solo lectura y sin bloquear el impacto informativo en `DEU · Interna` (incluido `Caducado` y exceso sobrevenido), `DEU · Compartida` (cobertura negativa sobrevenida o reactivación tras cierre) y recálculo del reparto (`D`) | `Debts.GetObligation`, `Debts.PositionsAtDate`, `SharedExpenses.AllocateShares` *(cuando proceda)* | `GAS-003`, `GAS-CMP-004`, `GAS-CMP-005`, `DEU-007`..`009` |
 | Bifurcar por pagador original: devolver compra de tercero omite `CIC-009`/`CIC-011` (`D1`) | — | `GAS-003`, `CIC-011` |
-| Evaluar afectación a ciclo validado de la devolución propia sin marcar todavía —sin afectar al ciclo histórico del original— (`G`, `G1`, `G2`) | `Cycles.MarkPending` *(solo evaluación previa de advertencia, sin mutar)* | `CIC-009`, `CIC-011` |
+| Evaluar afectación a los ciclos validados afectados de la devolución propia (origen y destino si cambia la fecha) sin marcar todavía —sin afectar al ciclo histórico del original— (`G`, `G1`, `G2`) | `Cycles.MarkPending` *(solo evaluación previa de advertencia, sin mutar)* | `CIC-009`, `CIC-011` |
 | Rechazar de forma íntegra sin efectos parciales (`E1`, `Z0`) | — | `MOV-010`, `GAS-003`, `CIC-022` |
-| Ejecutar la operación atómica única delegando en `PF-002`, `PF-003` o `PF-004` y marcando el ciclo validado de la devolución cuando sea compra propia y proceda (`H`, `Z2`) | `Movements.Register` *(alta)*, `Movements.Correct` *(corrección)*, `Movements.Annull` *(anulación)*, `Cycles.MarkPending` *(marcado efectivo solo en compras propias)* | `GAS-003`, `MOV-008`..`010`, `MOV-013`, `MOV-014`, `GAS-CMP-005`, `DEU-007`..`009`, `CIC-008`, `CIC-011` |
+| Ejecutar la operación atómica única delegando en `PF-002`, `PF-003` o `PF-004` y marcando todos los ciclos validados afectados de la devolución (origen y destino si cambia la fecha) cuando sea compra propia y proceda (`H`, `Z2`) | `Movements.Register` *(alta)*, `Movements.Correct` *(corrección)*, `Movements.Annull` *(anulación)*, `Cycles.MarkPending` *(marcado efectivo solo en compras propias)* | `GAS-003`, `MOV-008`..`010`, `MOV-013`, `MOV-014`, `GAS-CMP-005`, `DEU-007`..`009`, `CIC-008`, `CIC-011` |
 | Revertir sin efectos parciales ante fallo o cancelación (`E2`, `Z1`) | — | `MOV-010`, `CIC-009` |
 
 ## Ejemplo
