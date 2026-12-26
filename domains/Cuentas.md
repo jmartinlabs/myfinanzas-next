@@ -1,6 +1,6 @@
 # Dominio: Cuentas
 
-**Estado:** Fase 1 (piloto detallado para validación de formato y granularidad), alineado con `main@723aaef9`.
+**Estado:** Fase 1 (piloto aprobado, ampliado en cierre de Fase 2), alineado con `main@723aaef9`.
 **Nomenclatura:** «Cuenta» es la entidad del dominio; «Saldo» designa exclusivamente la magnitud financiera de una cuenta.
 **Requisitos cubiertos:** `CUE-001`..`CUE-010` (`10` requisitos vigentes).
 
@@ -26,7 +26,7 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 | `Accounts.Create` | Crear cuenta | Alta de cuenta ordinaria con naturaleza, atributos, apertura y entidad financiera opcional | `CUE-001`..`CUE-005`, `CUE-007`, `CUE-010` |
 | `Accounts.Update` | Editar cuenta | Modificación ordinaria de nombre, atributos, apertura y relación con entidad financiera | `CUE-001`..`CUE-005`, `CUE-007`, `CUE-009`, `CUE-010` |
 | `Accounts.SetStatus` | Gestionar estado | Activar o desactivar sin borrado físico previa verificación de dependencias activas | `CUE-002`, `CUE-006`, `CUE-008` |
-| `Accounts.GetAccount` | Consultar cuenta | Consulta de datos y atributos de una cuenta sin calcular su posición financiera | `CUE-001`..`CUE-005`, `CUE-008`, `CUE-010` |
+| `Accounts.GetAccount` | Consultar cuenta(s) | Consulta de solo lectura de una cuenta por identificador o filtrado por atributos sin calcular posiciones financieras | `CUE-001`..`CUE-005`, `CUE-008`, `CUE-010` |
 | `Accounts.GetPosition` | Consultar posición | Consulta única en vivo de la posición financiera de una cuenta a cualquier fecha | `CUE-002`, `CUE-003`, `CUE-005`, `CUE-006`, `CUE-010` |
 | `Accounts.GetLiquidity` | Consultar liquidez | Cálculo en vivo de `Liquidez` reutilizando `Accounts.GetPosition` sobre cuentas elegibles | `CUE-004`, `CUE-006`, `CUE-008`, `CUE-010` |
 | `Accounts.ManageFinancialEntities` | Gestionar entidades financieras | Alta y mantenimiento del catálogo auxiliar propio de `Entidad financiera` | `CUE-004`, `CUE-007` |
@@ -52,14 +52,14 @@ Gestionar las cuentas del producto, su naturaleza, sus atributos de control, el 
 - **ID semántico estable y propósito:** `Accounts.SetStatus` — Activar o desactivar una cuenta ordinaria conforme al ciclo de vida sin borrado físico (`CUE-008`).
 - **Entradas y resultado:** Recibe el identificador de la cuenta, el estado destino y, cuando proceda, la confirmación tras la advertencia previa; devuelve la cuenta con el estado actualizado o rechazo íntegro (`CUE-008`).
 - **Validaciones locales:** Restricción sobre `Exterior` (`CUE-002`), advertencia por posición mediante `Accounts.GetPosition` (`CUE-006`, `CUE-008`) y reglas del ciclo de vida sin borrado físico (`CUE-008`).
-- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`), **Planificación** (`PLA`, `PLA-010`) y **Préstamos y Deudas** (`DEU`, `DEU-009`), así como cualquier otra relación operativa vigente, para verificar dependencias activas (`CUE-008`).
+- **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-013`) mediante `Movements.Query`, **Planificación** (`PLA`, `PLA-010`) mediante `Planning.GetCyclePlan` y **Préstamos y Deudas** (`DEU`, `DEU-009`) mediante `Debts.ValidateAccountDependencies`, así como cualquier otra relación operativa vigente, para verificar dependencias activas (`CUE-008`).
 - **Requisitos asociados:** `CUE-002`, `CUE-006`, `CUE-008`.
 
 ### `Accounts.GetAccount`
 
-- **ID semántico estable y propósito:** `Accounts.GetAccount` — Consultar los datos y atributos de una cuenta (identidad, nombre, naturaleza, estado, atributos de control, apertura y relación opcional con `Entidad financiera`) sin calcular su posición financiera (`CUE-001`..`CUE-005`, `CUE-008`).
-- **Entradas y resultado:** Recibe el identificador de la cuenta; devuelve sus datos de identidad, nombre, naturaleza, estado, atributos de control, datos de apertura y relación opcional con `Entidad financiera` (preservando la distinción explícita ante ausencias), o error explícito si no existe (`CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`).
-- **Validaciones locales:** Existencia del identificador consultado (`CUE-001`), aplicabilidad de atributos según naturaleza y condición de `Exterior` (`CUE-002`..`CUE-004`), reflejo del estado vigente (`CUE-008`) y preservación explícita de ausencias en datos opcionales o apertura (`CUE-005`, `CUE-010`).
+- **ID semántico estable y propósito:** `Accounts.GetAccount` — Consultar en solo lectura los datos y atributos de una cuenta por identificador individual o listar cuentas filtrando por sus atributos (identidad, nombre, naturaleza, estado, atributos de control, apertura y relación opcional con `Entidad financiera`) sin calcular posiciones financieras (`CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`).
+- **Entradas y resultado:** Recibe el identificador de la cuenta o filtros por atributos (`Estado`, `Naturaleza`, `Liquidez`, `Pockets`, `Permite salida a Exterior`, `Comprobar al validar ciclo`, `Finalidad`, `Entidad financiera` e inclusión/exclusión de `Exterior`); devuelve la(s) cuenta(s) coincidente(s) con sus datos de identidad, nombre, naturaleza, estado, atributos de control, datos de apertura y relación opcional con `Entidad financiera` (preservando la distinción explícita ante ausencias), o error explícito si un identificador concreto no existe (`CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`).
+- **Validaciones locales:** Existencia del identificador consultado o validez de los filtros de atributo (`CUE-001`..`CUE-004`), aplicabilidad de atributos según naturaleza y condición/inclusión de `Exterior` (`CUE-002`..`CUE-004`), reflejo del estado vigente (`CUE-008`) y preservación explícita de ausencias en datos opcionales o apertura (`CUE-005`, `CUE-010`).
 - **Dependencias de otros dominios:** Ninguna.
 - **Requisitos asociados:** `CUE-001`..`CUE-005`, `CUE-008`, `CUE-010`.
 
