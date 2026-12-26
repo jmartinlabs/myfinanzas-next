@@ -71,7 +71,7 @@ Componer en vivo los informes, vistas, consultas dinámicas y métricas agregada
 - **ID semántico estable y propósito:** `Reports.PendingOverview` — Reunir en vivo la vista transversal de elementos pendientes en cuatro bloques funcionales (`INF-003`, `INF-009`, `INF-010`).
 - **Entradas y resultado:** Recibe la solicitud de consulta; devuelve en vivo los cuatro bloques diferenciados con su calificación de disponibilidad conforme a `INF-009` y `CUE-010`.
 - **Validaciones locales:** Delimitación de bloques, exclusiones, no duplicidad, tratamiento de ausencias y ejecución en vivo conforme a `INF-003`, `INF-009` y `CUE-010`.
-- **Dependencias de otros dominios:** **Préstamos y Deudas** (`DEU`, `DEU-007`, `DEU-009`, `DEU-010`, `DEU-012`, `Debts.PositionsAtDate`), **Gastos compartidos** (`GAS-CMP`, `GAS-CMP-005`, `SharedExpenses.AllocateShares`), **Movimientos** (`MOV`, `MOV-013`, `MOV-015`, `MOV-017`, `Movements.Query`), **Planificación** (`PLA`, `PLA-008`, `PLA-009` —lectura del estado del plan de ciclo y pendientes asociados vía `Movements.Query`—) y **Gastos** (`GAS`, `GAS-005`).
+- **Dependencias de otros dominios:** **Préstamos y Deudas** (`DEU`, `DEU-007`, `DEU-009`, `DEU-010`, `DEU-012`, `Debts.PositionsAtDate`), **Gastos compartidos** (`GAS-CMP`, `GAS-CMP-005`, `SharedExpenses.AllocateShares`), **Movimientos** (`MOV`, `MOV-013`, `MOV-015`, `MOV-017`, `Movements.Query`), **Planificación** (`PLA`, `PLA-008`, `PLA-009`, `Planning.GetCyclePlan` —para la lectura del estado del plan de ciclo y la exclusión de planificaciones en borrador conforme a `INF-009`, `PLA-008`, `PLA-009`—) y **Gastos** (`GAS`, `GAS-005`).
 - **Requisitos asociados:** `INF-003`, `INF-009`, `INF-010`.
 
 ### `Reports.FoodTrackingView`
