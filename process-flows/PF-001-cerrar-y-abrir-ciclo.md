@@ -1,4 +1,6 @@
-# PF-002 — Cerrar y abrir ciclo
+# PF-001 — Cerrar y abrir ciclo
+
+> **Estado:** renumerado desde el antiguo PF-002; pendiente de actualización completa de contenido tras validar el piloto PF-002.
 
 **Dominios implicados:** Ciclos (propietario); Cuentas (`CUE-004`, `CUE-006`); Planificación (`PLA-008`, `PLA-013`).
 **Capacidades empleadas:** `Cycles.CloseAndOpen`, `Cycles.ValidateCycle`, `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Accounts.GetPosition`, `Planning.ResolveAdvanceDraft`.
