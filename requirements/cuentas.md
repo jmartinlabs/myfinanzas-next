@@ -53,14 +53,3 @@ Se permite modificar el nombre y los atributos de una `Cuenta` conservando su id
 ## CUE-010 — Declaración explícita ante ausencia de información
 El sistema mantiene la distinción explícita entre `No aplicable`, `Sin informar`, `No disponible` y cero real. Ninguna ausencia de información o falta de valoración disponible se rellena automáticamente ni se presenta como cero.
 
----
-
-## Requisitos retirados
-
-*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
-
-| ID original | Título | Motivo | Sustituto |
-| --- | --- | --- | --- |
-| `SAL-005` | Valores iniciales en alta ordinaria y preservación en edición | Decisión del propietario, revisión de Saldos, 2026-12-09: los valores predeterminados de los campos pasan al diseño; la regla financiera de no rellenar ausencias con cero ni con la fecha actual se conserva en `CUE-005` y `CUE-010`. | `CUE-005`, `CUE-010`. |
-| `SAL-007` | Cálculo del saldo actual según la naturaleza | Decisión del propietario, Misión #38 (2026-12-13): el cálculo del saldo actual se unifica como caso particular de la consulta única de posición financiera a cualquier fecha en `CUE-006`, delegando la valoración y completitud de carteras en Inversiones (`INV-003`, `INV-006`). | `CUE-006` (`INV-003`, `INV-006` para valoraciones de inversión). |
-| `SAL-009` | Comprobación histórica frente al saldo actual | Decisión del propietario, Misión #38 (2026-12-13): las fronteras temporales anteriores a la fecha de apertura y el tratamiento de ausencia histórica se integran en la consulta única de posición financiera (`CUE-006`). | `CUE-006`. |

@@ -2,7 +2,7 @@
 
 **Dominios implicados:** `MOV` (propietario); `CIC`, `CUE`, `CLA`, `PLA`, `GAS`, `GAS-CMP`, `ING`, `TRA`, `INV`, `DEU`.
 **Capacidades empleadas:** `Movements.Register`, `Movements.DetectPossibleDuplicate`, `Accounts.GetAccount`, `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow`, `Cycles.MarkPending`, `Classification.GetHierarchy`, `Planning.GetBudgetItem`, `Expenses.Recognize`, `Income.Recognize`, `Transfers.ExecuteOrdinary`, `Investments.ValidateOperation`, `Debts.GetObligation`, `Debts.ManageObligation`, `Debts.ValidateInstallment`, `Debts.ValidateExtraordinaryAmortization`.
-**Requisitos aplicables:** `MOV-001`..`007`, `MOV-010`, `MOV-011`, `MOV-013`, `MOV-014`, `MOV-017`, `MOV-018`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-012`, `CIC-017`, `CIC-020`, `CIC-022`, `CUE-002`..`005`, `CUE-008`, `CLA-001`, `CLA-003`, `CLA-005`, `CLA-007`, `PLA-001`, `PLA-002`, `PLA-006`, `PLA-009`, `GAS-001`, `GAS-CMP-001`, `GAS-CMP-007`, `ING-001`, `TRA-001`, `INV-001`, `INV-002`, `INV-007`, `DEU-003`..`009`, `DEU-012`.
+**Requisitos aplicables:** `MOV-001`..`007`, `MOV-010`, `MOV-011`, `MOV-013`, `MOV-014`, `MOV-017`, `MOV-018`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-012`, `CIC-017`, `CIC-020`, `CIC-022`, `CUE-002`..`005`, `CUE-008`, `CLA-001`, `CLA-003`, `CLA-005`, `CLA-007`, `PLA-001`, `PLA-002`, `PLA-006`, `PLA-009`, `GAS-001`, `GAS-CMP-001`, `GAS-CMP-004`, `ING-001`, `TRA-001`, `INV-001`, `INV-002`, `INV-007`, `DEU-003`..`009`, `DEU-012`.
 
 ## Objetivo
 
@@ -124,9 +124,9 @@ flowchart TD
 | Validar `Transferencia` ordinaria o variante contextual delegada en `MOV` (`D3`) | `Transfers.ExecuteOrdinary` *(cuando proceda)* | `TRA-001`, `MOV-006`, `MOV-014`, `MOV-017` |
 | Validar `Inversión` / `Recuperación de inversión` (`D4`) | `Investments.ValidateOperation` | `INV-001`, `INV-002`, `INV-007` |
 | Comprobar validez de las reglas del tipo económico (`D6`) | — | `MOV-010`, `GAS-001`, `ING-001`, `TRA-001`, `INV-001`, `INV-002`, `INV-007`, `DEU-004`..`006`, `MOV-006`, `MOV-014`, `MOV-017` |
-| Evaluar si el alta `Activo` implica obligación o vínculo `DEU` (`D7`) | — | `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-007`, `MOV-014`, `MOV-017` |
-| Comprobar en solo lectura `A reponer`, `Anticipo`, `Agrupador` `Compartido` o vínculo opcional de `Aportación a gasto` voluntaria en `DEU`, sin crear ni mutar obligaciones (`D5`) | `Debts.GetObligation` | `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-007`, `MOV-014`, `MOV-017` |
-| Comprobar validez de las comprobaciones previas de `DEU` (`D8`) | — | `MOV-010`, `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-007` |
+| Evaluar si el alta `Activo` implica obligación o vínculo `DEU` (`D7`) | — | `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-004`, `MOV-014`, `MOV-017` |
+| Comprobar en solo lectura `A reponer`, `Anticipo`, `Agrupador` `Compartido` o vínculo opcional de `Aportación a gasto` voluntaria en `DEU`, sin crear ni mutar obligaciones (`D5`) | `Debts.GetObligation` | `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-004`, `MOV-014`, `MOV-017` |
+| Comprobar validez de las comprobaciones previas de `DEU` (`D8`) | — | `MOV-010`, `DEU-003`..`009`, `DEU-012`, `GAS-CMP-001`, `GAS-CMP-004` |
 | Detectar posibles duplicados de ejecución frente a hechos `Activo`s y decidir continuación —distinto del aviso previo `PLA-009` en `PF-010`— (`F`, `F1`, `F2`, rama `Activo`) | `Movements.DetectPossibleDuplicate` | `MOV-011` |
 | Evaluar afectación a ciclo validado sin marcar todavía y confirmar advertencia no bloqueante (`G`, `G1`, `G2`, rama `Activo`) | `Cycles.MarkPending` *(solo evaluación previa de advertencia, sin mutar)* | `CIC-009`, `CIC-011`, `CIC-012` |
 | Validar estructura, origen permitido (`PF-010`/`PLA-009` o `PF-005`), `Cuenta Destino` (exclusiva del ciclo y sin exigir `Cuenta Origen` en `PLA-009`, o la fijada por el flujo orquestador en `PF-005`), relación de origen y fecha inicial prevista del alta `Pendiente`, posponiendo validaciones de ejecución, `MOV-011` y `CIC-009`/`CIC-011` a `PF-006` (`P`, `P1`, rama `Pendiente`) | `Movements.Register`, `Accounts.GetAccount`, `Cycles.ResolveCycle`, `Transfers.ExecuteOrdinary` | `MOV-001`..`004`, `MOV-006`, `MOV-013`, `MOV-014`, `CUE-002`..`004`, `CUE-008`, `CIC-017`, `CIC-020`, `PLA-006`, `PLA-009`, `TRA-001` |

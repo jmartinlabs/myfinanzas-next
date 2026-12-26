@@ -47,7 +47,7 @@ Gestionar la estructura salarial y fiscal de las pagas (incluyendo guardias en p
 - **ID semántico estable y propósito:** `Payroll.NetAndDerived` — Resolver el neto de una paga y calcular en vivo sus derivados salariales y fiscales sin sobrescribir datos originales (`NOM-001`, `NOM-004`, `NOM-006`..`NOM-008`).
 - **Entradas y resultado:** Recibe el identificador de la paga (o conjunto de pagas); devuelve el neto resuelto y los derivados con calificación explícita ante ausencia (`NOM-006`..`NOM-008`, `CUE-010`).
 - **Validaciones locales:** Aplicación del régimen de neto (`NOM-006`, `NOM-007`), preservación de datos originales (`NOM-001`, `NOM-004`, `NOM-008`) y tratamiento de ausencias (`NOM-008`, `CUE-010`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `Cycles.ResolveCycle`) para distinguir régimen histórico frente a paga nueva (`NOM-006`, `NOM-007`); **Ingresos** (`ING`, `ING-001`) y **Movimientos** (`MOV`, `MOV-013`) para el importe del `Ingreso` `Activo` asociado (`NOM-005`, `NOM-007`). *Invocada por:* **Planificación** (`PLA`, `PLA-011`) e **Informes** (`INF`, `INF-010`, `INF-014`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `Cycles.ResolveCycle`) para distinguir régimen histórico frente a paga nueva (`NOM-006`, `NOM-007`); **Ingresos** (`ING`, `ING-001`) y **Movimientos** (`MOV`, `MOV-013`) para el importe del `Ingreso` `Activo` asociado (`NOM-005`, `NOM-007`). *Invocada por:* **Planificación** (`PLA`, `PLA-011`) e **Informes** (`INF`, `INF-009`, `INF-013`).
 - **Requisitos asociados:** `NOM-001`, `NOM-004`, `NOM-006`..`NOM-008`.
 
 ### `Payroll.AnnualTaxSummary`
@@ -55,7 +55,7 @@ Gestionar la estructura salarial y fiscal de las pagas (incluyendo guardias en p
 - **ID semántico estable y propósito:** `Payroll.AnnualTaxSummary` — Consolidar en vivo el seguimiento fiscal anual por año natural con magnitudes salariales y fiscales reales (`NOM-001`, `NOM-002`, `NOM-006`..`NOM-009`).
 - **Entradas y resultado:** Recibe el año natural consultado; devuelve los acumulados reales del ejercicio junto con la calificación de cobertura aplicable (`NOM-009`, `CUE-010`, `INF-001`).
 - **Validaciones locales:** Agrupación por año natural (`INF-005`), elegibilidad de pagas reales (`NOM-002`, `NOM-009`) y calificación de cobertura (`NOM-009`, `CUE-010`, `INF-001`).
-- **Dependencias de otros dominios:** Ninguna directa. *Reutilización interna:* `Payroll.NetAndDerived` (`NOM-006`..`NOM-008`). *Invocada por:* **Informes** (`INF`, `INF-001`, `INF-005`, `INF-010`, `INF-014`).
+- **Dependencias de otros dominios:** Ninguna directa. *Reutilización interna:* `Payroll.NetAndDerived` (`NOM-006`..`NOM-008`). *Invocada por:* **Informes** (`INF`, `INF-001`, `INF-005`, `INF-009`, `INF-013`).
 - **Requisitos asociados:** `NOM-001`, `NOM-002`, `NOM-006`..`NOM-009`.
 
 ## Propiedad de cálculos
@@ -71,7 +71,7 @@ Gestionar la estructura salarial y fiscal de las pagas (incluyendo guardias en p
 - **Ciclos (`CIC`):** frontera inicial del seguimiento financiero para distinguir régimen histórico frente a pagas nuevas (`CIC-013`, `NOM-006`, `NOM-007`) y asignación independiente del ciclo bancario del abono (`CIC-017`, `Cycles.ResolveCycle`, `NOM-003`).
 - **Movimientos (`MOV`) e Ingresos (`ING`):** estado `Activo`, `Subtipo` compatible (`Nómina`/`Bonus`), importe bancario y validación de correcciones compatibles sobre ingresos asociados 1:1 (`MOV-006`, `MOV-009`, `MOV-013`, `ING-001`, `NOM-005`, `NOM-007`).
 - **Planificación (`PLA`):** consume el neto resuelto de pagas ordinarias elegibles para el cálculo del margen base (`PLA-011`, `NOM-006`, `NOM-007`).
-- **Informes (`INF`):** consume magnitudes salariales y el seguimiento fiscal anual como excepción explícita de año natural (`INF-001`, `INF-005`, `INF-010`, `INF-014`, `NOM-008`, `NOM-009`).
+- **Informes (`INF`):** consume magnitudes salariales y el seguimiento fiscal anual como excepción explícita de año natural (`INF-001`, `INF-005`, `INF-009`, `INF-013`, `NOM-008`, `NOM-009`).
 
 ## Invariantes (por referencia)
 

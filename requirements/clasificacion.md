@@ -52,17 +52,3 @@ Una `Categoría` puede habilitar opcionalmente una lista cerrada de valores llam
   - Cualquier `A → B` sin movimientos ni `Agrupador`es asociados: compatible → **Permitido**.
 - **Consulta de uso:** permite consultar los `Movimiento`s vinculados a un `Detalle` a través de las `Subcategoría`s de su `Categoría` (incluidos `Activo`s y `Anulado`s —y `Pendiente`s cuando aplique—), sin sumar importes de tipos de movimiento distintos en un mismo total.
 
----
-
-## Requisitos retirados
-
-*Los identificadores de la columna «ID original» corresponden al catálogo anterior a la renumeración integral (#38); la columna «Sustituto» indica los identificadores definitivos vigentes. Esta sección no es normativa y esos IDs no se reutilizan.*
-
-| ID original | Título | Motivo | Sustituto |
-| --- | --- | --- | --- |
-| `CLA-004` | Atributos propios de Categoría | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-004` integrado en el requisito de jerarquía única y atributos. | `CLA-003`. |
-| `CLA-005` | Atributos propios y unicidad advertida de Subcategoría | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-005` integrado en el requisito de jerarquía única y atributos. | `CLA-003`. |
-| `CLA-008` | Conservación histórica ante renombrados y cambios estructurales | Consolidación normativa del catálogo (`2026-12-14`, #38): ID original `CLA-008` integrado en el requisito de carácter organizativo, reorganización y conservación histórica, retirando la remisión a Ciclos al declararse la clasificación exclusivamente organizativa. | `CLA-004`. |
-| `CLA-011` | Efecto de la clasificación en agregados e informes | Decisión del propietario, revisión de Clasificación, 2026-12-09: eliminados los métodos de cálculo configurables por `Categoría`; las reglas económicas y de agregación residen en Movimientos, Gastos, Informes y las áreas correspondientes. | `MOV-005`, `GAS-002`, `INF-002`. |
-| `CLA-012` | Herencia de exigencia de Referencia | Decisión del propietario, revisión de Clasificación, 2026-12-09: eliminada la obligatoriedad de referencias determinada por `Categoría`; la exigencia de referencia reside en `REF`. | `REF-005`. |
-| `CLA-014` | Preservación de ausencias históricas | Decisión del propietario, revisión de Clasificación, 2026-12-09: retirado sin sustituto al desaparecer los atributos cuya ausencia regulaba. | — |
