@@ -1,6 +1,6 @@
 # MyFinanzas Next
 
-Proyecto de finanzas personales en fase de inicialización. Todavía no hay stack, arquitectura ni código de aplicación definidos y no deben asumirse.
+Proyecto de finanzas personales en fase de inicialización. Los fundamentos de arquitectura están definidos en [Architecture Foundations](architecture/README.md). Todavía no hay stack ni código de aplicación definidos y no deben asumirse.
 
 ## Punto de entrada
 
@@ -9,6 +9,10 @@ La coordinación se rige por Watsabi 2.0 desde la instalación global, con `wats
 ## Metodología
 
 `METHODOLOGY.md` define cómo se recorre el producto desde los requisitos hasta la implementación y la validación: artefactos, dominios, procesos, SPEC y trazabilidad. No sustituye a Watsabi ni al catálogo de requisitos.
+
+## Arquitectura
+
+Consulta [Architecture Foundations](architecture/README.md) para aplicar los fundamentos aprobados.
 
 ## Datos
 
