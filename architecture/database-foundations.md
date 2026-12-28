@@ -1015,7 +1015,7 @@ La aplicación registra y calcula los `Decimal` con aritmética decimal/racional
 
 ### 4.4 Claves, integridad y unicidad
 
-- Cada `*_id` lógico es `TEXT PRIMARY KEY NOT NULL`; los FKs usan el mismo almacenamiento. La generación continúa detrás del puerto `D3`, sin tabla de IDs.
+- Cada identificador primario lógico se almacena como `TEXT PRIMARY KEY NOT NULL`. Las claves foráneas usan el mismo tipo de almacenamiento y conservan la obligatoriedad, nulabilidad y cardinalidad definidas para cada relación en el modelo lógico. La generación de identificadores continúa detrás del puerto `D3`, sin tabla de IDs.
 - Toda relación lógica se materializa como FK obligatoria u opcional según el modelo lógico. Las FKs usan `ON DELETE RESTRICT` por defecto. Los ciclos, movimientos, obligaciones, catálogos y demás identidades conservadas se desactivan o anulan según sus requisitos, no se borran físicamente. El descarte/incorporación de borrador elimina explícitamente sus filas dependientes, en orden y dentro de la misma transacción.
 - Cada conexión activa FKs antes de iniciar cualquier transacción y comprueba que `PRAGMA foreign_keys` devuelve `1`. Si no puede activarlas, la conexión no atiende escrituras. Tras restaurar o migrar se ejecuta `PRAGMA foreign_key_check`; antes de cada commit de migración también debe superarlo (§4.8).
 - Se aplican como `PRIMARY KEY`, `UNIQUE` o índice único todas las claves candidatas aprobadas en el modelo lógico: identidades por tabla, líneas por padre/partida, destinos exclusivos, valoraciones por `(cartera, activo, fecha)`, vínculo de financiación único, asociaciones únicas y demás pares indicados en las entidades lógicas.
