@@ -9,7 +9,10 @@ El [catálogo de requisitos](../requirements/README.md) define las reglas
 financieras. El [mapa de dominios](../domains/README.md) identifica sus
 propietarios y capacidades. El [mapa de procesos](../process-flows/README.md)
 documenta cómo se combinan. Estos fundamentos fijan restricciones técnicas
-para los bloques siguientes de la [metodología](../METHODOLOGY.md).
+para los bloques siguientes de la [metodología](../METHODOLOGY.md). El bloque
+de persistencia se concreta en [Database Foundations](database-foundations.md),
+que consolida el modelo conceptual, el modelo lógico y el diseño físico SQLite
+aprobados con referencias a `requirements/`, `domains/` y `process-flows/`.
 
 ## D1. Propiedad y dependencias
 
@@ -134,11 +137,11 @@ Estas convenciones corresponden a la categoría 3 de la metodología.
 El cálculo en vivo sigue `INF-003`, sin optimizaciones especulativas.
 `NOM-012` permanece aplazado y excluido del diseño.
 
-## Alcance de los bloques siguientes
+## Alcance de los bloques
 
-| Bloque | Diseño diferido |
+| Bloque | Diseño |
 | --- | --- |
-| 4 · Database Foundations | Modelo y fuentes de verdad, identidad e integridad persistente, evolución del esquema, mecanismos de aislamiento y estrategia operativa de copias y restauración. |
+| 4 · Database Foundations | Consolidado en [Database Foundations](database-foundations.md): modelo conceptual, lógico y diseño físico SQLite. |
 | 5 · Backend & API Foundations | Contratos de casos de uso acordados con frontend, representación de resultados y errores, idempotencia, implementación de la coordinación transaccional y de la protección concurrente. |
 | 6 · Frontend & UI Foundations | Arquitectura de información, navegación, sistema visual, componentes accesibles e interacción para mostrar advertencias y confirmar operaciones. |
 
