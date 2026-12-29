@@ -99,11 +99,14 @@ técnico repite la operación desde lecturas nuevas.
 La base sigue el [diseño físico aprobado](database-foundations.md): un archivo
 SQLite local, las 29 tablas de dominio `STRICT`, FKs activas con nulabilidad
 según el modelo lógico, restricciones e índices justificados y los objetos de
-integridad aprobados. `norm()` se
-registra de forma determinista en cada conexión que lo necesite y antes de
-preparar o ejecutar SQL dependiente de sus índices. Las conexiones verifican
-versión SQLite y activación efectiva de FKs; las comprobaciones y migraciones
-fallan de forma cerrada si no pueden satisfacer estos requisitos.
+integridad aprobados. `norm()` se ofrece mediante una única extensión SQLite
+versionada, con semántica idéntica en cada cliente: Active Record carga esa
+extensión en cada conexión y el cliente SQLite usado por Rails para reconstruir
+`structure.sql` la carga mediante `structure_load_flags`. No basta con
+registrarla en la conexión de Active Record, porque la carga SQL usa otro
+proceso y otra conexión. Las conexiones verifican versión SQLite y activación
+efectiva de FKs; las comprobaciones y migraciones fallan de forma cerrada si
+no pueden satisfacer estos requisitos.
 
 Se usa el migrador nativo de Rails (`bin/rails db:migrate`) y
 `schema_migrations` como la única fuente de versiones del esquema. No se usa
@@ -129,10 +132,11 @@ Se configura `structure.sql` como formato de esquema Rails porque el formato
 Ruby no conserva fielmente triggers y otros objetos SQL. Rails incluye en el
 dump las versiones registradas en `schema_migrations`. El archivo es una
 representación para reconstrucción, no otro marcador de versión. La
-reconstrucción se verifica desde una base limpia: registra `norm()` en la
-conexión antes de cargar `structure.sql` o ejecutar cualquier comprobación que
-use índices de expresión; compara las definiciones de tablas `STRICT`, FKs,
-restricciones, índices y triggers con el esquema aprobado; confirma que
+reconstrucción se verifica desde una base limpia: carga la misma extensión
+`norm()` en el proceso SQLite que ejecuta `structure.sql` y verifica la
+disponibilidad y semántica esperada antes de evaluar índices de expresión;
+compara las definiciones de tablas `STRICT`, FKs, restricciones, índices y
+triggers con el esquema aprobado; confirma que
 `schema_migrations` refleja ese esquema y que `ar_internal_metadata` conserva
 el entorno; y exige `PRAGMA integrity_check` y `PRAGMA foreign_key_check`
 satisfactorios. Si la representación o carga de Rails no conserva un objeto
