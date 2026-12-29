@@ -86,9 +86,11 @@ varios dominios. Las escrituras participantes completan juntas o se revierten
    bancario previo se rige por `CIC-005`.
 2. **Ejecución en una transacción atómica.** Al ejecutar la operación, con la
    confirmación cuando proceda, se leen los datos necesarios y se vuelven a
-   comprobar los invariantes y las advertencias confirmadas antes de escribir.
-   Si aparece una advertencia que requiere una nueva confirmación, se cierra
-   la transacción sin escribir y se solicita confirmación fuera de ella.
+   comprobar los invariantes y el conjunto completo de advertencias ligadas a
+   la confirmación antes de escribir. Si ese conjunto difiere en cualquier
+   aspecto de lo confirmado —por aparición, desaparición o cambio de una
+   advertencia— se cierra la transacción sin escribir y se solicita una nueva
+   confirmación fuera de ella.
 
 Las comprobaciones de la segunda fase se protegen frente a cambios entre
 validación y escritura (TOCTOU). La garantía cubre tanto filas leídas como

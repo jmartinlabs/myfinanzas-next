@@ -88,25 +88,25 @@ advertencias confirmadas antes de escribir. Rails 8.1.3 configura el adaptador
 SQLite con modo de transacción `IMMEDIATE` por defecto; se conserva ese
 comportamiento en la línea Rails adoptada. No se asume bloqueo de filas.
 
-Si una advertencia nueva requiere confirmación, se revierte sin escrituras,
-se solicita confirmación fuera de la transacción y se repite la fase final con
-lecturas frescas. Los errores y conflictos revierten todos los efectos
-participantes. El límite de espera por contención es acotado y el reintento
-técnico repite la operación desde lecturas nuevas.
+La fase final compara el conjunto completo de advertencias con el conjunto
+concreto ligado a la confirmación: cualquier diferencia —añadida, retirada o
+modificada— obliga a `ROLLBACK` sin escrituras. Se solicita una confirmación
+nueva fuera de la transacción y se repite la fase final con lecturas frescas.
+Los errores y conflictos revierten todos los efectos participantes. El límite
+de espera por contención es acotado y el reintento técnico repite la operación
+desde lecturas nuevas.
 
 ## 4. SQLite, conexiones y migraciones
 
 La base sigue el [diseño físico aprobado](database-foundations.md): un archivo
 SQLite local, las 29 tablas de dominio `STRICT`, FKs activas con nulabilidad
 según el modelo lógico, restricciones e índices justificados y los objetos de
-integridad aprobados. `norm()` se ofrece mediante una única extensión SQLite
-versionada, con semántica idéntica en cada cliente: Active Record carga esa
-extensión en cada conexión y el cliente SQLite usado por Rails para reconstruir
-`structure.sql` la carga mediante `structure_load_flags`. No basta con
-registrarla en la conexión de Active Record, porque la carga SQL usa otro
-proceso y otra conexión. Las conexiones verifican versión SQLite y activación
-efectiva de FKs; las comprobaciones y migraciones fallan de forma cerrada si
-no pueden satisfacer estos requisitos.
+integridad aprobados. La implementación versionada de `norm()` es una función
+Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
+conexión Active Record antes de preparar SQL que dependa de sus índices. No se
+requiere una extensión SQLite compilada aparte. Las conexiones verifican la
+versión SQLite y la activación efectiva de FKs; las comprobaciones y
+migraciones fallan de forma cerrada si no pueden satisfacer estos requisitos.
 
 Se usa el migrador nativo de Rails (`bin/rails db:migrate`) y
 `schema_migrations` como la única fuente de versiones del esquema. No se usa
@@ -121,54 +121,49 @@ entornos protegidos, incluido `production`; no se deshabilita ni se omite esa
 comprobación en tareas de base de datos.
 
 El adaptador SQLite de Rails admite transacciones DDL. En cada migración,
-`PRAGMA foreign_key_check` debe ejecutarse dentro de la migración, devolver cero
-violaciones y hacerlo antes de que la migración retorne. Rails registra la
-versión en `schema_migrations` dentro de la misma transacción; si la migración
-o la comprobación falla, se revierte tanto el cambio del esquema como el
-registro de versión. Las conexiones usadas para tareas de base de datos
-registran y verifican `norm()` antes de cualquier control que dependa de ella.
+`PRAGMA integrity_check` debe devolver únicamente `ok` y
+`PRAGMA foreign_key_check` cero infracciones, dentro de la migración y antes
+de que esta retorne. Rails registra la versión en `schema_migrations` dentro
+de la misma transacción; si la migración o cualquiera de las comprobaciones
+falla, se revierten tanto los cambios del esquema como el registro de versión.
+Las conexiones usadas para tareas de base de datos registran y verifican
+`norm()` antes de cualquier control que dependa de ella.
 
-Se configura `structure.sql` como formato de esquema Rails porque el formato
-Ruby no conserva fielmente triggers y otros objetos SQL. Rails incluye en el
-dump las versiones registradas en `schema_migrations`. El archivo es una
-representación para reconstrucción, no otro marcador de versión. Rails 8.1.3
-no propaga el código de salida del proceso SQLite que carga el archivo. Por
-eso, la carga se mantiene en el ciclo nativo de `db:schema:load`, con una
-integración acotada alrededor del cargador: pasa `-bail` y la carga de la
-extensión `norm()` por `structure_load_flags`, y comprueba el estado de salida
-antes de retornar. Si el proceso falla, levanta un error antes de que Rails
-registre `ar_internal_metadata`. No sustituye el migrador ni introduce un
-runner de migraciones.
+Las bases vacías se reconstruyen con las migraciones nativas: se crea una base
+nueva y se ejecuta `bin/rails db:migrate` desde la versión cero. Para este
+propósito no se usan `db:setup`, `db:prepare` ni `db:schema:load`, que pueden
+cargar el volcado de esquema en lugar de recorrer las migraciones. Se conserva
+`structure.sql` como volcado generado por Rails para inspección y comparación
+de objetos; no es una ruta de reconstrucción ni otra fuente de versionado.
+Así, las migraciones usan conexiones Rails con `norm()` registrada en Ruby y
+no requieren ni un cargador adaptado ni una extensión SQLite compilada.
 
-Toda reconstrucción se dirige primero a un archivo aislado que no está en
-servicio. Antes de aceptarlo, la integración compara desde una base limpia las
-definiciones de tablas `STRICT`, FKs, restricciones, índices y triggers con el
-esquema aprobado; comprueba la disponibilidad y semántica esperada de `norm()`
-antes de evaluar índices de expresión; confirma que
-`schema_migrations` refleja ese esquema y que `ar_internal_metadata` conserva
-el entorno; y exige `PRAGMA integrity_check` y `PRAGMA foreign_key_check`
-satisfactorios. La barrera se ejecuta después de que termine la tarea nativa y
-antes de incorporar el archivo al servicio. Si la carga o cualquier
-comprobación falla, se descarta el archivo aislado —aunque Rails ya haya
-escrito metadatos técnicos— y no se atienden escrituras con él. Todas las
-rutas de reconstrucción usan esta barrera; ninguna carga directa en el archivo
-operativo se considera válida.
+La reconstrucción se ejecuta primero en un archivo aislado que no está en
+servicio. Tras completar las migraciones, una barrera compara las definiciones
+de las 29 tablas `STRICT`, FKs, restricciones, índices y triggers con el diseño
+aprobado; comprueba la disponibilidad y semántica esperada de `norm()`;
+confirma que `schema_migrations` refleja las migraciones aplicadas y que
+`ar_internal_metadata` conserva el entorno; y exige `PRAGMA integrity_check`
+y `PRAGMA foreign_key_check` satisfactorios. Solo después se incorpora el
+archivo al servicio. Si cualquier comprobación falla, se descarta el archivo
+aislado y no se atienden escrituras con él. Todas las rutas de reconstrucción
+usan esta barrera.
 
 Las copias de seguridad permanecen cifradas y consistentes conforme a D5 y a
-Database Foundations §4.8. Restaurar datos desde una copia y reconstruir el
-esquema desde `structure.sql` son operaciones distintas: ambas requieren
-verificar versión de SQLite, `norm()`, integridad referencial y consistencia
-antes de reabrir escrituras. La estrategia de copia no convierte el snapshot
-de esquema en una fuente paralela de versionado.
+Database Foundations §4.8. Restaurar datos desde una copia y reconstruir una
+base vacía ejecutando migraciones son operaciones distintas: ambas requieren
+verificar versión de SQLite, `norm()`, integridad y consistencia antes de
+reabrir escrituras. El `structure.sql` generado no se convierte en una fuente
+paralela de versionado ni en una ruta de restauración.
 
 ## 5. Pruebas y evolución
 
 Se aprovechan las pruebas integradas de Rails y las tareas convencionales de
 Bundler. Los controles incrementales de D6 cubren módulos, cálculos exactos,
 atomicidad, concurrencia, idempotencia y restauración con datos sintéticos.
-La reconstrucción desde `structure.sql` se verifica al cambiar el esquema,
-incluyendo una comparación de todos los objetos SQLite aprobados y controles
-de `norm()` e integridad.
+La reconstrucción desde una base vacía se verifica ejecutando todas las
+migraciones nativas en orden; el `structure.sql` generado se compara con los
+objetos SQLite aprobados. Se revisan también `norm()` e integridad.
 
 Este documento no especifica endpoints exhaustivos, autenticación detallada,
 paquetes, middleware, infraestructura adicional ni código ejecutable. Esas
@@ -183,5 +178,6 @@ financieras fuera de `requirements/`.
 - [Rails SchemaMigration 8.1.3](https://github.com/rails/rails/blob/v8.1.3/activerecord/lib/active_record/schema_migration.rb)
 - [Rails InternalMetadata 8.1.3](https://github.com/rails/rails/blob/v8.1.3/activerecord/lib/active_record/internal_metadata.rb)
 - [Rails DatabaseTasks 8.1.3](https://github.com/rails/rails/blob/v8.1.3/activerecord/lib/active_record/tasks/database_tasks.rb)
+- [sqlite3-ruby: SQLite3::Database#create_function](https://sparklemotion.github.io/sqlite3-ruby/SQLite3/Database.html)
 - [Rails Active Record Basics](https://guides.rubyonrails.org/active_record_basics.html)
 - [Rails Active Record Validations](https://guides.rubyonrails.org/active_record_validations.html)
