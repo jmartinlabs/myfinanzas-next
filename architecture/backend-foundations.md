@@ -131,16 +131,28 @@ registran y verifican `norm()` antes de cualquier control que dependa de ella.
 Se configura `structure.sql` como formato de esquema Rails porque el formato
 Ruby no conserva fielmente triggers y otros objetos SQL. Rails incluye en el
 dump las versiones registradas en `schema_migrations`. El archivo es una
-representación para reconstrucción, no otro marcador de versión. La
-reconstrucción se verifica desde una base limpia: carga la misma extensión
-`norm()` en el proceso SQLite que ejecuta `structure.sql` y verifica la
-disponibilidad y semántica esperada antes de evaluar índices de expresión;
-compara las definiciones de tablas `STRICT`, FKs, restricciones, índices y
-triggers con el esquema aprobado; confirma que
+representación para reconstrucción, no otro marcador de versión. Rails 8.1.3
+no propaga el código de salida del proceso SQLite que carga el archivo. Por
+eso, la carga se mantiene en el ciclo nativo de `db:schema:load`, con una
+integración acotada alrededor del cargador: pasa `-bail` y la carga de la
+extensión `norm()` por `structure_load_flags`, y comprueba el estado de salida
+antes de retornar. Si el proceso falla, levanta un error antes de que Rails
+registre `ar_internal_metadata`. No sustituye el migrador ni introduce un
+runner de migraciones.
+
+Toda reconstrucción se dirige primero a un archivo aislado que no está en
+servicio. Antes de aceptarlo, la integración compara desde una base limpia las
+definiciones de tablas `STRICT`, FKs, restricciones, índices y triggers con el
+esquema aprobado; comprueba la disponibilidad y semántica esperada de `norm()`
+antes de evaluar índices de expresión; confirma que
 `schema_migrations` refleja ese esquema y que `ar_internal_metadata` conserva
 el entorno; y exige `PRAGMA integrity_check` y `PRAGMA foreign_key_check`
-satisfactorios. Si la representación o carga de Rails no conserva un objeto
-aprobado, no se acepta la reconstrucción ni se relajan las garantías.
+satisfactorios. La barrera se ejecuta después de que termine la tarea nativa y
+antes de incorporar el archivo al servicio. Si la carga o cualquier
+comprobación falla, se descarta el archivo aislado —aunque Rails ya haya
+escrito metadatos técnicos— y no se atienden escrituras con él. Todas las
+rutas de reconstrucción usan esta barrera; ninguna carga directa en el archivo
+operativo se considera válida.
 
 Las copias de seguridad permanecen cifradas y consistentes conforme a D5 y a
 Database Foundations §4.8. Restaurar datos desde una copia y reconstruir el
