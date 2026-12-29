@@ -90,7 +90,7 @@ Se definen **29 entidades conceptuales persistidas** (conforme a las decisiones 
 
 ### 2.3 Relaciones y cardinalidades
 
-Correspondencia 1:1 exacta con el diagrama `erDiagram` de la sección 5 (**49 relaciones**; `PARAMETROS_CICLO` no mantiene relaciones con otras entidades).
+Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**49 relaciones**; `PARAMETROS_CICLO` no mantiene relaciones con otras entidades).
 
 | Entidad origen | Relación conceptual | Cardinalidad | Entidad destino | Propietario de la integridad | Referencias |
 | --- | --- | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ Correspondencia 1:1 exacta con el diagrama `erDiagram` de la sección 5 (**49 re
 | `ASOCIACION_AGRUPADOR_PARTICIPANTE` | identifica pagador o participante en operación *(fuente única persistida para compras de tercero `Pagado por`, `Aportación a gasto` en `Normal` y `Compartido`, y `Reembolso a participante`, derivando `AGRUPADOR` y resolviendo vía `1:0..1` la obligación hija en `Compartido`; ver `DM-8a` e invariantes)* | `0..1 : 0..*` | `MOVIMIENTO` | `MOV` *(reglas compartidas en `DEU-012`)* | `MOV-003`, `MOV-014`, `MOV-017`, `MOV-018`, `DEU-004`, `DEU-012` |
 | `AGRUPADOR` | mantiene acuerdo de reparto *(unicidad de regla del propietario; ver invariantes)* | `1 : 0..*` | `REGLA_REPARTO_PARTICIPANTE` | `GAS-CMP` | `GAS-CMP-001`, `GAS-CMP-004` |
 | `ASOCIACION_AGRUPADOR_PARTICIPANTE` | titular tercero de regla *(mismo `AGRUPADOR`; ver `DM-4` e invariantes)* | `0..1 : 0..1` | `REGLA_REPARTO_PARTICIPANTE` | `GAS-CMP` | `GAS-CMP-001`, `GAS-CMP-004`, `MOV-018` |
-| `AGRUPADOR` | sustenta padre compartido *(`1:1` cuando naturaleza = `Compartido`, ver nota en sección 5)* | `1 : 0..1` | `OBLIGACION_COMPARTIDA_PADRE` | `DEU` | `DEU-001`, `DEU-004`, `GAS-CMP-002` |
+| `AGRUPADOR` | sustenta padre compartido *(`1:1` cuando naturaleza = `Compartido`, ver nota en §2.5)* | `1 : 0..1` | `OBLIGACION_COMPARTIDA_PADRE` | `DEU` | `DEU-001`, `DEU-004`, `GAS-CMP-002` |
 | `OBLIGACION_COMPARTIDA_PADRE` | agrupa obligaciones hijas *(mismo `AGRUPADOR` que la asociación; ver invariantes)* | `1 : 0..*` | `OBLIGACION_COMPARTIDA_HIJA` | `DEU` | `DEU-001`, `DEU-003`, `DEU-009` |
 | `ASOCIACION_AGRUPADOR_PARTICIPANTE` | corresponde a obligación hija *(mismo `AGRUPADOR`, unicidad por par en `DEU-001`, `DEU-003`, `MOV-018`, eje de acceso a `DEU-012`)* | `1 : 0..1` | `OBLIGACION_COMPARTIDA_HIJA` | `DEU` | `DEU-001`, `DEU-003`, `DEU-004`, `DEU-012`, `MOV-018` |
 | `PAGA` | asocia ingreso bancario | `0..1 : 0..1` | `MOVIMIENTO` | `NOM` *(compatibilidad con `ING`/`MOV`)* | `NOM-005`, `NOM-007`, `ING-001`, `MOV-009` |
