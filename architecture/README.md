@@ -12,7 +12,9 @@ documenta cómo se combinan. Estos fundamentos fijan restricciones técnicas
 para los bloques siguientes de la [metodología](../METHODOLOGY.md). El bloque
 de persistencia se concreta en [Database Foundations](database-foundations.md),
 que consolida el modelo conceptual, el modelo lógico y el diseño físico SQLite
-aprobados con referencias a `requirements/`, `domains/` y `process-flows/`.
+aprobados con referencias a `requirements/`, `domains/` y `process-flows/`. El
+backend y la API se concretan en [Backend Foundations](backend-foundations.md),
+incluida la decisión Rails aprobada y sus convenciones de integración.
 
 ## D1. Propiedad y dependencias
 
@@ -84,9 +86,11 @@ varios dominios. Las escrituras participantes completan juntas o se revierten
    bancario previo se rige por `CIC-005`.
 2. **Ejecución en una transacción atómica.** Al ejecutar la operación, con la
    confirmación cuando proceda, se leen los datos necesarios y se vuelven a
-   comprobar los invariantes y las advertencias confirmadas antes de escribir.
-   Si aparece una advertencia que requiere una nueva confirmación, se cierra
-   la transacción sin escribir y se solicita confirmación fuera de ella.
+   comprobar los invariantes y el conjunto completo de advertencias ligadas a
+   la confirmación antes de escribir. Si ese conjunto difiere en cualquier
+   aspecto de lo confirmado —por aparición, desaparición o cambio de una
+   advertencia— se cierra la transacción sin escribir y se solicita una nueva
+   confirmación fuera de ella.
 
 Las comprobaciones de la segunda fase se protegen frente a cambios entre
 validación y escritura (TOCTOU). La garantía cubre tanto filas leídas como
@@ -142,11 +146,11 @@ El cálculo en vivo sigue `INF-003`, sin optimizaciones especulativas.
 | Bloque | Diseño |
 | --- | --- |
 | 4 · Database Foundations | Consolidado en [Database Foundations](database-foundations.md): modelo conceptual, lógico y diseño físico SQLite. |
-| 5 · Backend & API Foundations | Contratos de casos de uso acordados con frontend, representación de resultados y errores, idempotencia, implementación de la coordinación transaccional y de la protección concurrente. |
+| 5 · Backend & API Foundations | Candidato documental en [Backend Foundations](backend-foundations.md): convenciones de casos de uso, resultados, idempotencia, coordinación transaccional, protección concurrente e integración con Rails y SQLite. |
 | 6 · Frontend & UI Foundations | Arquitectura de información, navegación, sistema visual, componentes accesibles e interacción para mostrar advertencias y confirmar operaciones. |
 
-Los bloques se concretan de forma coordinada. La selección de stack y el
-código de aplicación quedan fuera de Architecture Foundations.
+Los bloques se concretan de forma coordinada. La implementación de código de
+aplicación queda fuera de Architecture Foundations.
 
 ## Decisiones aprobadas
 
