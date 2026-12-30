@@ -157,7 +157,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.ResolveAdvanceDraft` — Resolver de forma atómica el borrador anticipado al crear el primer ciclo o cerrar y abrir un nuevo ciclo (`PLA-013`).
 - **Entradas y resultado:** Recibe el identificador del nuevo ciclo abierto y la decisión explícita sobre el borrador; devuelve el `Borrador` inicial del nuevo ciclo o revierte íntegramente (`PLA-013`).
 - **Validaciones locales:** Atomicidad, conservación de contenido y eliminación condicionada al éxito (`PLA-013`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-013`, `CIC-014`, `CIC-019`) como límite transaccional común. *Reutilización interna:* `Planning.ManageCyclePlan` (`PLA-006`..`PLA-010`). *Invocada por:* `Cycles.CreateCycle` (`CIC-013`) y `Cycles.CloseAndOpen` (`CIC-014`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-013`, `CIC-014`, `CIC-019`) como límite transaccional común. *Reutilización interna:* `Planning.ManageCyclePlan` (`PLA-006`..`PLA-010`). *Invocada por:* `Cycles.CreateCycle` (`CIC-013`), `Cycles.CloseAndOpen` (`CIC-014`) y `PF-017` al habilitar el ciclo abierto final de la migración inicial (`Cycles.ImportHistoricalCycle`, `CIC-013`).
 - **Requisitos asociados:** `PLA-006`..`PLA-010`, `PLA-013`.
 
 ### `Planning.EstimateExpenseForecast`

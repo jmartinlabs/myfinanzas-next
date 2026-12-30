@@ -1,14 +1,14 @@
 # PF-010 — Planificar un ciclo
 
-**Dominios implicados:** `PLA` (propietario); `MOV`, `TRA`, `CUE`, `CIC`, `DEU`.
-**Capacidades empleadas:** `Planning.GetCyclePlan`, `Planning.ManageCyclePlan`, `Planning.ConfirmPlan`, `Planning.ReopenDraft`, `Planning.FundingExecution`, `Planning.SuggestAmount`, `Planning.PlanMargins`, `Movements.Query`, `Movements.Register`, `Movements.Annull`, `Accounts.GetAccount`, `Accounts.GetPosition`, `Cycles.ResolveCycle`, `Cycles.CycleTimeline`, `Debts.GetObligation`.
-**Requisitos aplicables:** `PLA-004`..`011`, `MOV-002`, `MOV-006`, `MOV-008`, `MOV-013`, `MOV-014`, `TRA-001`, `CUE-003`, `CUE-006`, `CUE-008`, `CUE-010`, `CIC-001`, `CIC-006`, `CIC-013`..`015`, `CIC-017`, `CIC-020`, `DEU-008`, `DEU-011`.
+**Dominios implicados:** `PLA` (propietario); `MOV`, `TRA`, `CUE`, `CIC`, `DEU`, `GAS`.
+**Capacidades empleadas:** `Planning.GetCyclePlan`, `Planning.ManageCyclePlan`, `Planning.ConfirmPlan`, `Planning.ReopenDraft`, `Planning.FundingExecution`, `Planning.SuggestAmount`, `Planning.PlanMargins`, `Planning.EstimateExpenseForecast`, `Expenses.NetByClassification`, `Expenses.ManageHistoricalExpense`, `Movements.Query`, `Movements.Register`, `Movements.Annull`, `Accounts.GetAccount`, `Accounts.GetPosition`, `Cycles.ResolveCycle`, `Cycles.CycleTimeline`, `Debts.GetObligation`.
+**Requisitos aplicables:** `PLA-004`..`011`, `PLA-014`, `GAS-002`, `GAS-005`, `MOV-002`, `MOV-006`, `MOV-008`, `MOV-013`, `MOV-014`, `TRA-001`, `CUE-003`, `CUE-006`, `CUE-008`, `CUE-010`, `CIC-001`, `CIC-006`, `CIC-013`..`015`, `CIC-017`, `CIC-020`, `DEU-008`, `DEU-011`.
 
 ## Objetivo
 
 Gestionar el ciclo de vida completo de la planificación única del ciclo `Abierto` (`PLA-006`, `PLA-008`) —separada del cierre/validación del ciclo (`PF-001`) y de la ventana de modificación de movimientos— mediante tres acciones explícitas:
 
-- **Gestionar `Borrador` (`Planning.ManageCyclePlan`):** crear, inicializar/copiar desde otro ciclo existente o editar `base mensual`, `esencial mensual`, importes de ciclo, modalidades (`Gasto real` / `Asignación de fondos`), previsiones por rango inclusivo de `Mes financiado` y destinos exclusivos, apoyándose en consultas de solo lectura de sugerencias `P/N`, márgenes y ejecución real de financiación (`PLA-004`..`007`, `PLA-010`, `PLA-011`).
+- **Gestionar `Borrador` (`Planning.ManageCyclePlan`):** crear, inicializar/copiar desde otro ciclo existente o editar `base mensual`, `esencial mensual`, importes de ciclo, modalidades (`Gasto real` / `Asignación de fondos`), previsiones por rango inclusivo de `Mes financiado` y destinos exclusivos, apoyándose en consultas de solo lectura de sugerencias `P/N`, estimación opcional basada en gasto histórico y real, márgenes y ejecución de financiación (`PLA-004`..`007`, `PLA-010`, `PLA-011`, `PLA-014`).
 - **Confirmar planificación (`Borrador -> Confirmada`, `Planning.ConfirmPlan`):** cerrar y bloquear la planificación del ciclo `Abierto`, evaluar en solo lectura la advertencia previa no bloqueante de duplicidad propia de `PLA-009` y delegar en `PF-002` (`Movements.Register`, rama `Pendiente`) el alta atómica de las `Transferencia`s ordinarias `Pendiente` sin `Cuenta Origen` determinada y por el importe planificado íntegro (`PLA-008`..`010`, `MOV-013`, `MOV-014`, `TRA-001`).
 - **Retornar a `Borrador` (`Confirmada -> Borrador`, `Planning.ReopenDraft`):** revertir la planificación únicamente mientras el ciclo permanezca `Abierto` y ninguno de sus movimientos generados haya sido confirmado (`Activo`) en ningún momento, delegando en `PF-004` (`Movements.Annull`) la anulación lógica atómica de los `Pendiente` generados (`PLA-008`, `PLA-009`, `MOV-008`, `MOV-013`, `MOV-014`).
 
