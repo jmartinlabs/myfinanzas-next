@@ -21,7 +21,7 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 | ID | Capacidad | Intención | Requisitos |
 | --- | --- | --- | --- |
 | `Cycles.CreateCycle` | Crear primer ciclo | Alta manual del primer ciclo en el maestro vacío | `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020` |
-| `Cycles.ImportHistoricalCycle` | Importar ciclo histórico | Incorporación inicial de un ciclo cerrado y sin validar desde su registro de origen, conservando fechas y sin crear actos de validación | `CIC-006`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020` |
+| `Cycles.ImportHistoricalCycle` | Importar ciclo histórico | Incorporación inicial de la secuencia completa: ciclos anteriores `Cerrado` / `Sin validar` y último ciclo `Abierto` / `Sin validar`, sin crear actos de validación | `CIC-006`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020` |
 | `Cycles.CloseAndOpen` | Cerrar y abrir ciclo | Cierre del ciclo abierto, validación definitiva (reutilizando `Cycles.ValidateCycle`) y apertura atómica del siguiente | `CIC-001`..`CIC-007`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`, `CIC-022` |
 | `Cycles.ValidateCycle` | Validar o revalidar ciclo | Revisión previa de solo lectura, comprobación bancaria, validación de cerrados migrados, revalidación, historial y declaración independiente de ciclo sin hechos | `CIC-001`..`CIC-007`, `CIC-010`, `CIC-021` |
 | `Cycles.MarkPending` | Evaluar y marcar pendiente de revisión | Advertencia previa cancelable y marcado informativo de ciclos validados afectados por cambios financieros | `CIC-008`, `CIC-009`, `CIC-011`, `CIC-012` |
@@ -40,9 +40,9 @@ Delimitar los periodos financieros del producto mediante un maestro único, prov
 
 ### `Cycles.ImportHistoricalCycle`
 
-- **ID semántico estable y propósito:** `Cycles.ImportHistoricalCycle` — Incorporar un ciclo histórico durante la importación inicial conservando su intervalo y el estado `Cerrado` / `Sin validar`, sin registrar una validación inventada (`CIC-006`).
-- **Entradas y resultado:** Recibe las fechas reales del ciclo y su `Mes financiado`; devuelve el ciclo histórico incorporado en el estado permitido por `CIC-006`, o rechazo íntegro.
-- **Validaciones locales:** Integridad temporal, orden y unicidad de ciclos, fechas civiles y `Mes financiado` según `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`; no crea historial de validaciones.
+- **ID semántico estable y propósito:** `Cycles.ImportHistoricalCycle` — Incorporar durante la migración inicial la secuencia completa de ciclos del origen, sin registrar validaciones inventadas (`CIC-006`, `CIC-013`). Los ciclos anteriores al último quedan `Cerrado` / `Sin validar`; el último queda `Abierto` / `Sin validar`, sin fecha de fin, conforme a `CIC-014`.
+- **Entradas y resultado:** Recibe el conjunto ordenado de fechas reales de inicio y `Mes financiado` de los ciclos del origen; devuelve la secuencia íntegra incorporada o rechazo íntegro. La operación valida el conjunto y persiste ciclos y correspondencias de origen de forma atómica; no expone una secuencia parcial.
+- **Validaciones locales:** Integridad temporal, orden y unicidad del conjunto, fechas civiles y `Mes financiado` según `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`; fecha de fin derivada del inicio siguiente; estado temporal del último ciclo abierto; no crea historial de validaciones. No se usa `Cycles.CreateCycle` ni `Cycles.CloseAndOpen` para reproducir ciclos de origen.
 - **Dependencias de otros dominios:** Se invoca únicamente desde la importación inicial (`PF-017`), que conserva por separado su correspondencia técnica de origen; no agrega procedencia ni estado de importación al modelo de `CICLO`.
 - **Requisitos asociados:** `CIC-006`, `CIC-013`..`CIC-015`, `CIC-018`..`CIC-020`.
 
