@@ -146,8 +146,8 @@ El cálculo en vivo sigue `INF-003`, sin optimizaciones especulativas.
 | Bloque | Diseño |
 | --- | --- |
 | 4 · Database Foundations | Consolidado en [Database Foundations](database-foundations.md): modelo conceptual, lógico y diseño físico SQLite. |
-| 5 · Backend & API Foundations | Candidato documental en [Backend Foundations](backend-foundations.md): convenciones de casos de uso, resultados, idempotencia, coordinación transaccional, protección concurrente e integración con Rails y SQLite. |
-| 6 · Frontend & UI Foundations | Arquitectura de información, navegación, sistema visual, componentes accesibles e interacción para mostrar advertencias y confirmar operaciones. |
+| 5 · Backend & API Foundations | Consolidado en [Backend Foundations](backend-foundations.md): convenciones de casos de uso, resultados, idempotencia, coordinación transaccional, protección concurrente e integración con Rails y SQLite. |
+| 6 · Frontend & UI Foundations | Candidato documental en [Frontend Foundations](frontend-foundations.md): tecnología Rails + Hotwire, navegación responsive, Graphite Lime, reutilización, accesibilidad y coordinación con el backend. |
 
 Los bloques se concretan de forma coordinada. La implementación de código de
 aplicación queda fuera de Architecture Foundations.
