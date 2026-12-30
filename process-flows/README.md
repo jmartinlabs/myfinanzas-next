@@ -6,7 +6,7 @@ Inventario de los procesos funcionales de MyFinanzas Next. Cada proceso persigue
 
 El inventario reúne **18 procesos activos** (`PF-001`..`PF-018`):
 
-- **13 con documento individual y diagrama Mermaid:** procesos transversales que cruzan varias entidades, cambian estados o exigen atomicidad (`PF-001`..`PF-010`, `PF-012`, `PF-016` y `PF-017`).
+- **13 con documento individual; 12 con diagrama Mermaid:** procesos transversales que cruzan varias entidades, cambian estados o exigen atomicidad (`PF-001`..`PF-010`, `PF-012`, `PF-016` y `PF-017`). `PF-017` se presenta como secuencia textual.
 - **5 únicamente en el índice:** procesos acotados cuya cobertura funcional queda suficientemente representada por su fila del mapa y su dominio propietario (`PF-011`, `PF-013`, `PF-014`, `PF-015` y `PF-018`).
 
 ## Procesos
