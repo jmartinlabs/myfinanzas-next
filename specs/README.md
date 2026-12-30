@@ -2,7 +2,7 @@
 
 Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, navegación, entradas, feedback y alternativas— vive en la SPEC de cada funcionalidad, que referencia los procesos y requisitos sin volver a documentarlos.
 
-## Recorridos (22)
+## Recorridos (24)
 
 | Funcionalidad | Actor | Objetivo | Procesos | Requisitos | SPEC |
 | --- | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Gestión de cuentas | Propietario | Crear, editar, activar o desactivar cuentas y entidades financieras, y consultar posiciones | — | `CUE-001..010` | Pendiente |
 | Gestión de clasificación | Propietario | Crear, renombrar, reorganizar y activar o desactivar categorías, subcategorías y detalles condicionados | — | `CLA-001..007` | Pendiente |
 | Gestión de partidas presupuestarias | Propietario | Crear, editar y activar o desactivar partidas presupuestarias | — | `PLA-001..003` | Pendiente |
+| Gestión de gastos históricos | Propietario | Consultar, dar de alta, corregir y eliminar gastos acreditados anteriores al seguimiento | `PF-018` | `GAS-005`, `CIC-013`, `CLA-001`, `CLA-007`, `PLA-001` | Pendiente |
 | Registro de gasto | Propietario | Registrar un gasto (individual, Split o compra de tercero) con su clasificación, agrupador opcional y ciclo | `PF-002` | `GAS-001`, `GAS-CMP-001`, `MOV-001..007`, `MOV-010`, `MOV-011`, `MOV-013`, `MOV-017`, `MOV-018`, `CLA-001`, `CLA-007`, `CIC-017`, `CIC-022` | Pendiente |
 | Registro de ingreso | Propietario | Registrar una entrada de dinero | `PF-002` | `ING-001`, `MOV-006`, `MOV-007`, `MOV-010`, `MOV-011`, `MOV-013`, `CIC-017`, `CIC-022` | Pendiente |
 | Transferencia interna | Propietario | Mover dinero entre cuentas propias | `PF-002` | `TRA-001`, `MOV-007`, `MOV-010`, `MOV-011`, `MOV-013`, `CIC-017`, `CIC-022` | Pendiente |
@@ -20,7 +21,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Agrupadores normales y compartidos | Propietario | Administrar agrupadores normales y compartidos, maestro auxiliar de participantes, acuerdo de reparto y cierre o reapertura | `PF-008` | `MOV-017`, `MOV-018`, `GAS-CMP-001`..`GAS-CMP-004`, `GAS-002`, `DEU-003`, `DEU-004`, `DEU-007..010`, `DEU-012`, `CLA-001`, `CLA-007` | Pendiente |
 | Liquidación de obligaciones compartidas | Propietario | Registrar, corregir o anular aportaciones a gasto y reembolsos a participantes en obligaciones compartidas | `PF-016` | `DEU-001`, `DEU-004`, `DEU-007..009`, `DEU-012`, `GAS-CMP-002`, `GAS-002`, `MOV-008..010`, `MOV-013`, `MOV-014`, `MOV-017`, `CIC-022` | Pendiente |
 | Devolución de gasto | Propietario | Registrar, corregir o anular devoluciones comerciales vinculadas a gastos elegibles | `PF-009` | `GAS-002`, `GAS-003`, `GAS-CMP-002`, `GAS-CMP-003`, `DEU-007..009`, `MOV-008..010`, `MOV-013`, `MOV-014`, `CIC-022` | Pendiente |
-| Planificación del ciclo | Propietario | Definir previsiones y destinos en la planificación del ciclo abierto y generar pendientes | `PF-010` | `PLA-004..011` | Pendiente |
+| Planificación del ciclo | Propietario | Definir previsiones y destinos en la planificación del ciclo abierto, consultar estimaciones opcionales de gasto y generar pendientes | `PF-010` | `PLA-004..011`, `PLA-014`, `GAS-002`, `GAS-005` | Pendiente |
 | Borrador anticipado | Propietario | Preparar cambios presupuestarios sin esperar al ciclo siguiente | `PF-015` | `PLA-006`, `PLA-011`, `PLA-013`, `CIC-020` | Pendiente |
 | Inversiones | Propietario | Registrar operaciones de inversión, gestionar activos, valoraciones y capital anterior, y consultar indicadores | `PF-011` | `INV-001..007`, `INF-007` | Pendiente |
 | Deuda externa | Propietario | Gestionar deuda externa, vínculos con partidas, cuotas ordinarias y amortizaciones extraordinarias | `PF-012` | `DEU-001..009`, `GAS-001`, `GAS-002`, `PLA-001`, `PLA-002`, `PLA-004`, `CLA-001`, `CIC-022` | Pendiente |
@@ -28,6 +29,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Validación de ciclos | Propietario | Revisar y validar ciclos cerrados migrados o revalidar ciclos cerrados | `PF-014` | `CIC-001..012`, `CIC-021`, `CUE-004`, `CUE-006`, `PLA-008`, `MOV-017` | Pendiente |
 | Revisión y pendientes | Propietario | Consultar la vista transversal y marcar o desmarcar movimientos como «Pendiente de revisar» | — | `MOV-015`, `INF-008` | Pendiente |
 | Informes | Propietario | Consultar GRE, flujo de caja, resumen de posiciones, Comida, cobertura e informes dinámicos | — | `INF-001..013` | Pendiente |
+| Importación inicial asistida | Propietario | Incorporar progresivamente datos históricos de Excel, reanudar sin duplicados y conciliar resultados | `PF-017` | `CIC-006`, `CIC-013`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `GAS-005`, `INV-004`, `NOM-006`, `INF-001`, `INF-002` | Pendiente |
 
 ## Notas
 

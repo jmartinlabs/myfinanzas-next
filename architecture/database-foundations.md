@@ -2,7 +2,7 @@
 
 MyFinanzas Next consolida en este documento los fundamentos de persistencia del bloque *Database Foundations*: modelo conceptual, modelo lógico y diseño físico aprobados sobre SQLite. Las reglas, invariantes y cálculos financieros permanecen en el [catálogo de requisitos](../requirements/README.md); los propietarios y capacidades en el [mapa de dominios](../domains/README.md); los procesos en el [mapa de procesos](../process-flows/README.md); y los principios técnicos en [Architecture Foundations](README.md) (`D1`–`D6`). Este documento referencia esos IDs y no duplica ni redefine reglas financieras.
 
-El motor aprobado es **SQLite** para el escenario confirmado: aplicación privada y monousuario, un único servidor con almacenamiento persistente local, accesible desde varios dispositivos a través de ese servidor. El diseño conserva exactamente **29 entidades conceptuales y lógicas**, **49 relaciones conceptuales**, **121 requisitos activos** (`NOM-012` excluido por `D6`), **83 capacidades** y **16 Process Flows**.
+El motor aprobado es **SQLite** para el escenario confirmado: aplicación privada y monousuario, un único servidor con almacenamiento persistente local, accesible desde varios dispositivos a través de ese servidor. El diseño conserva **30 entidades conceptuales y lógicas**, **52 relaciones conceptuales**, **123 requisitos activos** (`NOM-012` excluido por `D6`), **86 capacidades** y **18 Process Flows**. `GASTO_HISTORICO` es propiedad de `GAS`; `INF` sigue sin entidades de dominio.
 
 ## 1. Decisiones aprobadas
 
@@ -49,7 +49,7 @@ El motor aprobado es **SQLite** para el escenario confirmado: aplicación privad
 
 ### 2.2 Entidades conceptuales persistidas
 
-Se definen **29 entidades conceptuales persistidas** (conforme a las decisiones aprobadas `DM-1..DM-9`):
+Se definen **30 entidades conceptuales persistidas** (conforme a las decisiones aprobadas `DM-1..DM-9` y a `GAS-005`):
 
 | # | Entidad conceptual | Dominio propietario | Qué representa conceptualmente | Ciclo de vida / pertenencia | Referencias (`requirements/` · `domains/`) |
 | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,7 @@ Se definen **29 entidades conceptuales persistidas** (conforme a las decisiones 
 | 27 | `PREVISION_PARTIDA_PADRE` | `PLA` | Previsión agrupada de una `PARTIDA` `Padre` por periodo de aplicación (vigente o propuesta en borrador anticipado) | Vigente anclada a `PARTIDA` y `Mes financiado` (`PLA-007`, `CIC-015`, `DM-5b`); propuesta vinculada a la instancia borrador de `PLANIFICACION_CICLO` sin `CICLO` (`PLA-013`, `DM-5a`) | `PLA-001`, `PLA-007`, `PLA-013`, `CIC-015` · `Planning.GetCyclePlan`, `Planning.ManageCyclePlan`, `Planning.SuggestAmount`, `Planning.ManageAdvanceDraft`, `Planning.ResolveAdvanceDraft` |
 | 28 | `LINEA_PREVISION_HIJA` | `PLA` | Línea de previsión por `PARTIDA` `Hija` dentro de una `PREVISION_PARTIDA_PADRE` (vigente o borrador anticipado) | Pertenece a `PREVISION_PARTIDA_PADRE` (`PLA-007`, `PLA-013`, `DM-5a`) | `PLA-001`, `PLA-007`, `PLA-013` · `Planning.GetCyclePlan`, `Planning.ManageCyclePlan`, `Planning.SuggestAmount`, `Planning.ManageAdvanceDraft`, `Planning.ResolveAdvanceDraft` |
 | 29 | `PAGA` | `NOM` | Registro salarial y fiscal de una nómina | Según `NOM-001`, `NOM-002`, `NOM-006`, `NOM-007` *(`DM-8b`)* | `NOM-001`..`NOM-007` · `Payroll.RegisterPayslip`, `Payroll.LinkIncome`, `Payroll.NetAndDerived` |
+| 30 | `GASTO_HISTORICO` | `GAS` | Gasto acreditado anterior al inicio del seguimiento, sin cuenta, ciclo ni efecto sobre posiciones | Según `GAS-005` | `GAS-005`, `CIC-013`, `CLA-001`, `CLA-007`, `PLA-001`, `INF-001`, `INF-002` · `Expenses.ManageHistoricalExpense` |
 
 > **Fronteras de no persistencia relacional y configuración técnica:**
 > - No existen vínculos persistidos `CICLO`–`MOVIMIENTO`, `CICLO`–`PREVISION_PARTIDA_PADRE` ni ciclo propio almacenado en `PRESTAMO_INTERNO`: sus asociaciones temporales se resuelven en vivo (`CIC-014`, `CIC-015`, `CIC-017`, `PLA-007`, `DEU-002`, `NOM-003`).
@@ -90,7 +91,7 @@ Se definen **29 entidades conceptuales persistidas** (conforme a las decisiones 
 
 ### 2.3 Relaciones y cardinalidades
 
-Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**49 relaciones**; `PARAMETROS_CICLO` no mantiene relaciones con otras entidades).
+Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**52 relaciones**; `PARAMETROS_CICLO` no mantiene relaciones con otras entidades).
 
 | Entidad origen | Relación conceptual | Cardinalidad | Entidad destino | Propietario de la integridad | Referencias |
 | --- | --- | --- | --- | --- | --- |
@@ -112,11 +113,14 @@ Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**49 relacio
 | `CATEGORIA` | organiza | `1 : 0..*` | `SUBCATEGORIA` | `CLA` | `CLA-001`, `CLA-003`, `CLA-005` |
 | `CATEGORIA` | habilita | `1 : 0..*` | `DETALLE` | `CLA` | `CLA-003`, `CLA-005`, `CLA-007` |
 | `SUBCATEGORIA` | clasifica | `0..1 : 0..*` | `MOVIMIENTO` | `MOV` *(validez en `CLA`)* | `CLA-001`, `MOV-003`, `GAS-001` |
+| `SUBCATEGORIA` | clasifica gasto histórico | `1 : 0..*` | `GASTO_HISTORICO` | `GAS` *(validez en `CLA`)* | `GAS-005`, `CLA-001` |
 | `SUBCATEGORIA` | clasifica (heredable) | `1 : 0..*` | `AGRUPADOR` | `MOV` *(validez en `CLA`)* | `MOV-017`, `CLA-001` |
 | `DETALLE` | detalla | `0..1 : 0..*` | `MOVIMIENTO` | `MOV` *(compatibilidad en `CLA`)* | `CLA-007`, `MOV-003`, `GAS-001` |
+| `DETALLE` | clasifica gasto histórico | `0..1 : 0..*` | `GASTO_HISTORICO` | `GAS` *(compatibilidad en `CLA`)* | `GAS-005`, `CLA-007` |
 | `DETALLE` | detalla (heredable) | `0..1 : 0..*` | `AGRUPADOR` | `MOV` *(compatibilidad en `CLA`)* | `MOV-017`, `CLA-007` |
 | `PARTIDA` | jerarquía `D′` | `0..1 : 0..*` | `PARTIDA` | `PLA` | `PLA-001`..`PLA-003` |
 | `PARTIDA` | imputa | `0..1 : 0..*` | `MOVIMIENTO` | `MOV` *(elegibilidad en `PLA`)* | `PLA-001`, `MOV-003`, `GAS-001` |
+| `PARTIDA` | imputa gasto histórico | `0..1 : 0..*` | `GASTO_HISTORICO` | `GAS` *(elegibilidad en `PLA`)* | `GAS-005`, `PLA-001` |
 | `PARTIDA` | imputa (heredable) | `0..1 : 0..*` | `AGRUPADOR` | `MOV` *(elegibilidad en `PLA`/`DEU`)* | `MOV-017`, `PLA-001`, `PLA-002`, `DEU-004` |
 | `PARTIDA` | asocia pasivo externo | `0..* : 0..1` | `DEUDA_EXTERNA` | `DEU` *(reglas en `DEU-004`, `PLA-001`)* | `DEU-004`, `DEU-005`, `PLA-001`, `PLA-002` |
 | `PARTIDA` | referenciada en línea de plan *(o borrador anticipado)* | `1 : 0..*` | `LINEA_PLANIFICACION` | `PLA` | `PLA-001`, `PLA-005`, `PLA-006`, `PLA-010`, `PLA-013` |
@@ -161,7 +165,7 @@ Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**49 relacio
 | `CIC` | `CICLO`, `REGISTRO_VALIDACION_CICLO`, `PARAMETROS_CICLO` *(zona horaria de `CIC-020` en configuración técnica/puerto de reloj, `D3`/`D5`)* | Fin derivado (`CIC-014`), línea temporal (`CIC-016`, `CIC-020`), ciclo actual y asignación por fecha (`CIC-017`, `CIC-020`), ventana de modificación (`CIC-022`), declaración de ciclo sin hechos (`CIC-021`) | Contraste bancario manual (`CIC-005`), diagnóstico previo (`CIC-002`), lectura del reloj del sistema (`CIC-020`, `D3`/`D5`) |
 | `CUE` | `ENTIDAD_FINANCIERA`, `CUENTA` | Posición financiera / `Saldo` y `Liquidez` (`CUE-006`, `CUE-010`) | Advertencias previas (`CUE-008`) |
 | `MOV` | `TIPO_MOVIMIENTO`, `SUBTIPO_MOVIMIENTO`, `MOVIMIENTO`, `AGRUPADOR`, `PARTICIPANTE`, `ASOCIACION_AGRUPADOR_PARTICIPANTE` | Importe de padre `Split` (`MOV-002`), fecha de última actividad (`MOV-016`), totales de `AGRUPADOR` (`MOV-017`), atributos heredados (`MOV-003`, `MOV-014`, `MOV-017`), `AGRUPADOR` heredado desde `ASOCIACION_AGRUPADOR_PARTICIPANTE` o `MOVIMIENTO` origen según modalidad (`MOV-014`, `GAS-003`, `DEU-004`, `DEU-012`), pagador/asociación derivados desde `MOVIMIENTO` origen en `Devolución de gasto` (`GAS-003`, `MOV-014`), marcas `A reponer` y `Anticipo` derivadas de la existencia de `PRESTAMO_INTERNO` en estado lógico `Vigente` sin booleanos redundantes en `MOVIMIENTO` (`DEU-004`, `DEU-008`, `DEU-009`, `DL-A2`) | Detección/confirmación de posibles duplicados (`MOV-011`), filtros de consulta (`MOV-012`, `MOV-015`) |
-| `GAS` | *(Se expresa en `MOVIMIENTO` y sus vínculos `MOV-014`; `DESGLOSE_CUOTA_EXTERNA` pertenece a `DEU`; `Expenses.Recognize`, `Expenses.RegisterReturn` y `Expenses.RegisterWithFinancing` coordinan la escritura existente en `MOVIMIENTO`)* | Gasto neto (`Expenses.NetByClassification`, `GAS-002`), capacidad devuelta (`Expenses.ReturnCapacity`, `GAS-003`) | Prevalidaciones y confirmaciones previas (`PF-005`, `PF-009`) |
+| `GAS` | `GASTO_HISTORICO`; el resto de operaciones se expresa en `MOVIMIENTO` y sus vínculos (`MOV-014`); `DESGLOSE_CUOTA_EXTERNA` pertenece a `DEU` | Gasto neto (`Expenses.NetByClassification`, `GAS-002`), capacidad devuelta (`Expenses.ReturnCapacity`, `GAS-003`) | Prevalidaciones y confirmaciones previas (`PF-005`, `PF-009`, `PF-017`, `PF-018`) |
 | `GAS-CMP` | `REGLA_REPARTO_PARTICIPANTE` | `Coste común`, `Remanente`, cuotas e indicadores de reparto (`GAS-CMP-001`, `GAS-CMP-003`, `DEU-007`) | Previsualizaciones previas al ajuste o cierre (`PF-008`) |
 | `ING` | Ninguno propio (`D2`; `Income.Recognize` se expresa en `MOVIMIENTO`) | Reconocimiento económico y compatibilidad (`ING-001`) | — |
 | `TRA` | Ninguno propio (`D2`; `Transfers.ExecuteOrdinary` se expresa en `MOVIMIENTO`) | Reconocimiento de traslado interno (`TRA-001`) | — |
@@ -176,7 +180,7 @@ Correspondencia 1:1 exacta con el diagrama `erDiagram` de la §2.5 (**49 relacio
 
 ### 2.5 Diagrama Entidad-Relación conceptual
 
-Diagrama estrictamente conceptual (**29 entidades**, **49 relaciones**, sin atributos, columnas, tipos, claves físicas ni índices).
+Diagrama estrictamente conceptual (**30 entidades**, **52 relaciones**, sin atributos, columnas, tipos, claves físicas ni índices).
 
 ```mermaid
 erDiagram
@@ -204,12 +208,15 @@ erDiagram
     CATEGORIA ||--o{ SUBCATEGORIA : "organiza"
     CATEGORIA ||--o{ DETALLE : "habilita"
     SUBCATEGORIA |o--o{ MOVIMIENTO : "clasifica"
+    SUBCATEGORIA ||--o{ GASTO_HISTORICO : "clasifica_historico"
     SUBCATEGORIA ||--o{ AGRUPADOR : "clasifica_heredable"
     DETALLE |o--o{ MOVIMIENTO : "detalla"
+    DETALLE |o--o{ GASTO_HISTORICO : "detalle_historico"
     DETALLE |o--o{ AGRUPADOR : "detalla_heredable"
 
     PARTIDA |o--o{ PARTIDA : "padre_hija"
     PARTIDA |o--o{ MOVIMIENTO : "imputa"
+    PARTIDA |o--o{ GASTO_HISTORICO : "imputa_historico"
     PARTIDA |o--o{ AGRUPADOR : "imputa_heredable"
     PARTIDA }o--o| DEUDA_EXTERNA : "asocia_externa"
     PARTIDA ||--o{ LINEA_PLANIFICACION : "planifica"
@@ -255,29 +262,29 @@ erDiagram
 
 ### 2.6 Cobertura de dominios y entidades conceptuales
 
-Cobertura de `12` dominios + `GAS-CMP`: `121` requisitos activos, `83` capacidades, `16` Process Flows y `29` entidades conceptuales persistidas.
+Cobertura de `12` dominios + `GAS-CMP`: `123` requisitos activos, `86` capacidades, `18` Process Flows y `30` entidades conceptuales persistidas.
 
 | Prefijo | Dominio / Subdominio | Requisitos activos | Capacidades | Procesos principales | Entidades conceptuales persistidas | Resultados solo derivados en vivo | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `CIC` | Ciclos | 22 (`CIC-001`..`CIC-022`) | 8 | `PF-001`, `PF-014` *(y soporte transversal)* | `CICLO`, `REGISTRO_VALIDACION_CICLO`, `PARAMETROS_CICLO` | `CIC-014`, `CIC-016`, `CIC-017`, `CIC-020`..`CIC-022` *(efímero `CIC-005`)* | Cubierto |
+| `CIC` | Ciclos | 22 (`CIC-001`..`CIC-022`) | 9 | `PF-001`, `PF-014`, `PF-017` *(y soporte transversal)* | `CICLO`, `REGISTRO_VALIDACION_CICLO`, `PARAMETROS_CICLO` | `CIC-014`, `CIC-016`, `CIC-017`, `CIC-020`..`CIC-022` *(efímero `CIC-005`)* | Cubierto |
 | `CUE` | Cuentas | 10 (`CUE-001`..`CUE-010`) | 7 | `PF-001`, `PF-002`, `PF-006`, `PF-010`, `PF-011` | `ENTIDAD_FINANCIERA`, `CUENTA` | `CUE-006`, `CUE-010` | Cubierto |
 | `MOV` | Movimientos | 18 (`MOV-001`..`MOV-018`) | 10 | `PF-002`..`PF-004`, `PF-006`, `PF-008` | `TIPO_MOVIMIENTO`, `SUBTIPO_MOVIMIENTO`, `MOVIMIENTO`, `AGRUPADOR`, `PARTICIPANTE`, `ASOCIACION_AGRUPADOR_PARTICIPANTE` | `MOV-002`, `MOV-011`, `MOV-016`, `MOV-017` | Cubierto |
-| `GAS` | Gastos | 4 (`GAS-001`..`GAS-004`) | 5 | `PF-002`..`PF-005`, `PF-009` | *(Reutiliza `MOVIMIENTO` y vínculos `MOV-014`)* | `GAS-002`, `GAS-003` | Cubierto |
+| `GAS` | Gastos | 5 (`GAS-001`..`GAS-005`) | 6 | `PF-002`..`PF-005`, `PF-009`, `PF-017`, `PF-018` | `GASTO_HISTORICO`, `MOVIMIENTO` | `GAS-002`, `GAS-003`, `GAS-005` | Cubierto |
 | `GAS-CMP` | Gastos compartidos *(submódulo de `GAS`)* | 4 (`GAS-CMP-001`..`GAS-CMP-004`) | 3 | `PF-002`..`PF-004`, `PF-008`, `PF-009`, `PF-016` | `REGLA_REPARTO_PARTICIPANTE` | `GAS-CMP-001`, `GAS-CMP-003` | Cubierto |
 | `ING` | Ingresos *(módulo ligero)* | 1 (`ING-001`) | 1 | `PF-002`, `PF-003`, `PF-013` | Ninguna propia (`D2`) | `ING-001` | Cubierto |
 | `TRA` | Transferencias *(módulo ligero)* | 1 (`TRA-001`) | 1 | `PF-002`, `PF-005`, `PF-006`, `PF-010` | Ninguna propia (`D2`) | `TRA-001` | Cubierto |
 | `INV` | Inversiones | 7 (`INV-001`..`INV-007`) | 7 | `PF-001`..`PF-003`, `PF-011` | `ACTIVO_INVERSION`, `VALORACION_MANUAL`, `CAPITAL_ANTERIOR_POSICION` | `INV-002`, `INV-003`, `INV-005`, `INV-006` | Cubierto |
 | `DEU` | Préstamos y Deudas | 12 (`DEU-001`..`DEU-012`) | 8 | `PF-001`..`PF-010`, `PF-012`, `PF-016` | `DEUDA_EXTERNA`, `DESGLOSE_CUOTA_EXTERNA`, `PRESTAMO_INTERNO`, `OBLIGACION_COMPARTIDA_PADRE`, `OBLIGACION_COMPARTIDA_HIJA` | `DEU-007`, `DEU-009`, `DEU-010` | Cubierto |
 | `CLA` | Clasificación | 7 (`CLA-001`..`CLA-007`) | 6 | `PF-002`, `PF-003`, `PF-008`, `PF-012` | `CATEGORIA`, `SUBCATEGORIA`, `DETALLE` | `CLA-003`, `CLA-007` | Cubierto |
-| `PLA` | Planificación | 13 (`PLA-001`..`PLA-013`) | 15 | `PF-001`, `PF-002`, `PF-006`, `PF-010`, `PF-015` | `PARTIDA`, `PLANIFICACION_CICLO`, `LINEA_PLANIFICACION`, `PREVISION_PARTIDA_PADRE`, `LINEA_PREVISION_HIJA` | `PLA-004`, `PLA-007`, `PLA-009`..`PLA-012` | Cubierto |
+| `PLA` | Planificación | 14 (`PLA-001`..`PLA-014`) | 16 | `PF-001`, `PF-002`, `PF-006`, `PF-010`, `PF-015` | `PARTIDA`, `PLANIFICACION_CICLO`, `LINEA_PLANIFICACION`, `PREVISION_PARTIDA_PADRE`, `LINEA_PREVISION_HIJA` | `PLA-004`, `PLA-007`, `PLA-009`..`PLA-012`, `PLA-014` | Cubierto |
 | `NOM` | Nómina | 9 (`NOM-001`..`NOM-009`) | 4 | `PF-003`, `PF-004`, `PF-013` | `PAGA` | `NOM-006`..`NOM-009` | Cubierto |
 | `INF` | Informes | 13 (`INF-001`..`INF-013`) | 8 | Consultas en vivo (`INF-003`, `INF-009`) | Ninguna propia (`INF-003`, `D3`) | `INF-001`..`INF-013` | Cubierto |
 
-*(Los 4 procesos solo presentes en el índice —`PF-011`, `PF-013`, `PF-014`, `PF-015`— quedan cubiertos por sus dominios propietarios.)*
+*(Los 5 procesos solo presentes en el índice —`PF-011`, `PF-013`, `PF-014`, `PF-015`, `PF-018`— quedan cubiertos por sus dominios propietarios.)*
 
 ## 3. Modelo lógico
 
-Modelo lógico de las **29 entidades** persistentes, agnóstico de motor en sus tipos y restricciones lógicas, con nomenclatura `snake_case` de atributos y claves foráneas. Incluye la confirmación de **0 entidades persistidas propias** para `GAS`, `ING`, `TRA` e `INF` y la exclusión explícita de `NOM-012` por `D6`.
+Modelo lógico de las **30 entidades** persistentes, agnóstico de motor en sus tipos y restricciones lógicas, con nomenclatura `snake_case` de atributos y claves foráneas. Incluye la confirmación de **0 entidades persistidas propias** para `ING`, `TRA` e `INF`; `GAS` conserva su entidad `GASTO_HISTORICO` y la exclusión explícita de `NOM-012` por `D6`.
 
 ### 3.1 Vocabulario, tipos lógicos y convenciones
 
@@ -678,7 +685,27 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
   - Concurrencia (`D4`): restricción única `(agrupador_id, participante_id)` contra *phantom reads*; retirada serializada sobre `asociacion_id` protegiendo consultas de ausencia (*phantom reads*) de dependencias históricas (`MOV-018`, `DEU-008`).
 - **Fuente única de verdad:** entidad puramente relacional; no duplica `naturaleza`, `nombre`, cuota, `Cobertura neta` ni situación de `DEU · Compartida` (`MOV-018`, `GAS-CMP-001`, `DEU-007`, `DEU-009`).
 
-### 3.6 Dominio `GAS-CMP` (submódulo de `GAS`, 1 entidad)
+### 3.6 Dominio `GAS` (1 entidad)
+
+#### `GASTO_HISTORICO`
+- **Dominio propietario:** `GAS` (`GAS-005`).
+- **Identificadores:** primario `gasto_historico_id` (`Id`, estable e inmutable; `GAS-005`, `D3`). No tiene clave candidata adicional.
+
+| Atributo lógico | Tipo lógico | Obligatoriedad | Mutabilidad | Referencia |
+| --- | --- | --- | --- | --- |
+| `gasto_historico_id` | `Id` | Obligatorio | Inmutable | `GAS-005`, `D3` |
+| `fecha` | `CivilDate` | Obligatorio | Editable dentro de la frontera anterior al seguimiento | `GAS-005`, `CIC-013`, `D5` |
+| `importe` | `MoneyEUR` | Obligatorio | Editable | `GAS-005`, `D5` |
+| `concepto` | `Text` | Opcional | Editable | `GAS-005` |
+| `subcategoria_id` | `Id` | Obligatorio | Editable | `GAS-005`, `CLA-001` |
+| `detalle_id` | `Id` | Condicional según `CLA-007` | Editable | `GAS-005`, `CLA-007` |
+| `partida_id` | `Id` | Opcional | Editable | `GAS-005`, `PLA-001` |
+
+- **Referencias y cardinalidades:** salientes a `SUBCATEGORIA` (`1 : 0..*`, `clasifica_historico`, `GAS-005`, `CLA-001`), `DETALLE` (`0..1 : 0..*`, `detalle_historico`, `GAS-005`, `CLA-007`) y `PARTIDA` (`0..1 : 0..*`, `imputa_historico`, `GAS-005`, `PLA-001`). Sin cuenta, ciclo ni referencia a `MOVIMIENTO`.
+- **Restricciones de integridad:** identidad estable; fecha estrictamente anterior al inicio de seguimiento definido por el primer `CICLO`; importe exacto; clasificación y `Partida` opcional conforme a los requisitos citados. Alta, corrección y eliminación son operaciones de GAS (`GAS-005`, `PF-018`).
+- **Fuente única de verdad:** no es `MOVIMIENTO` ni participa en `GAS-002`, saldos, flujo de caja, posiciones, ciclos o patrimonio. GAS la expone a PLA para `PLA-014` y a consultas de movimientos como histórico explícitamente diferenciado (`INF-001`, `INF-002`).
+
+### 3.7 Dominio `GAS-CMP` (submódulo de `GAS`, 1 entidad)
 
 #### `REGLA_REPARTO_PARTICIPANTE`
 - **Dominio propietario:** `GAS-CMP` *(submódulo de `GAS`, `D2`)*.
@@ -697,7 +724,7 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
 - **Restricciones de integridad y concurrencia (`D4`):** **inicialización por defecto de la regla del propietario** (`asociacion_participante_id` ausente) al crear el acuerdo de un `AGRUPADOR` `Compartido` conforme a `GAS-CMP-001` (`DM-4`, `PF-008`). Alineado con el modelo lógico (`agrupador_id`): cuando `asociacion_participante_id` está informado, invariante lógico de coincidencia exacta entre `REGLA_REPARTO_PARTICIPANTE.agrupador_id` y `ASOCIACION_AGRUPADOR_PARTICIPANTE.agrupador_id` (`DM-4`, `MOV-018`). Exclusividad mutua, dominio de valores, edición y retirada regidos por `GAS-CMP-001`, `GAS-CMP-002`, `GAS-CMP-004`, `DEU-008` y `MOV-018`. Protección `D4` frente a alta concurrente duplicada de la regla del propietario (*phantom read*) y frente a carrera con cierre en cascada (`PF-008`, `GAS-CMP-002`).
 - **Fuente única de verdad:** no persiste magnitudes derivadas del reparto ni indicadores de ajuste (`GAS-CMP-001`, `GAS-CMP-003`, `DEU-007`).
 
-### 3.7 Dominio `INV` (3 entidades)
+### 3.8 Dominio `INV` (3 entidades)
 
 #### `ACTIVO_INVERSION`
 - **Dominio propietario:** `INV` *(`D2`)*.
@@ -745,7 +772,7 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
 - **Restricciones de integridad y concurrencia (`D4`):** unicidad `(cartera_cuenta_id, activo_inversion_id)` (`INV-004`); coherencia entre `estado_capital_anterior` e `importe_capital_anterior`, tratamiento de ausencia y elegibilidad de `CUENTA` y `ACTIVO_INVERSION` según `INV-002`, `INV-004`, `INV-007`, `CUE-003`, `CUE-007` y `CUE-010`. Protección `D4` frente a doble alta concurrente para el mismo par (*phantom read*).
 - **Fuente única de verdad:** no persiste métricas de aportación, recuperación, capital neto, resultado, rentabilidad ni posición materializada (`INV-002`, `INV-005`, `INV-006`, `DM-7`).
 
-### 3.8 Dominio `DEU` (5 entidades)
+### 3.9 Dominio `DEU` (5 entidades)
 
 > **Identidad global `DEU-001` bajo `DM-3` y `DL-B1`:** `DEUDA_EXTERNA`, `PRESTAMO_INTERNO`, `OBLIGACION_COMPARTIDA_PADRE` y `OBLIGACION_COMPARTIDA_HIJA` comparten un espacio lógico único global de emisión de `id` en el puerto `D3` de `DEU`, sin entidad adicional de registro (sin fusionarlas ni eliminarlas físicamente, `DEU-001`, `DM-3`, `DL-B1`). La naturaleza queda fijada por la entidad propietaria.
 
@@ -829,7 +856,7 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
 - **Restricciones de integridad y concurrencia (`D4`):** identidad global sin eliminación física (`DL-B1`); alineado con el modelo lógico (`agrupador_id`): invariante lógico de coincidencia exacta de `agrupador_id` entre `OBLIGACION_COMPARTIDA_PADRE.agrupador_id` y `ASOCIACION_AGRUPADOR_PARTICIPANTE.agrupador_id` (naturaleza `Compartido`, `DEU-001`, `DEU-004`, `MOV-018`, `DM-8a`); exclusión del propietario (`DEU-001`, `DM-4`); reglas de conservación histórica según `DEU-008` y `MOV-018`. Protección `D4` frente a doble creación concurrente al coincidir `PF-002` y `PF-008` (*phantom read*), y serialización en `PF-016` bajo las reglas de cobertura, exceso y excepción de déficit sobrevenido (por devolución comercial y correcciones admitidas) de `DEU-008`, `DEU-012` y `GAS-003`.
 - **Fuente única de verdad:** no persiste `agrupador_id` ni `participante_id` redundantes (`DM-8a`), ni magnitudes derivadas, estado operativo o situación derivada (`DEU-001`, `DEU-007`, `DEU-009`).
 
-### 3.9 Dominio `PLA` (5 entidades)
+### 3.10 Dominio `PLA` (5 entidades)
 
 #### `PARTIDA`
 - **Dominio propietario:** `PLA`.
@@ -913,7 +940,7 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
 - **Restricciones de integridad y concurrencia (`D4`):** unicidad `(prevision_padre_id, partida_hija_id)`; coherencia jerárquica entre `partida_hija_id` y `PREVISION_PARTIDA_PADRE.partida_padre_id` (`PLA-001`, `PLA-007`); dominio de `importe_previsto` conforme a `PLA-007` y `CUE-010`; casilla de exclusión manual `excluida_manualmente` como único soporte de la exclusión explícita, sin atributo de motivo (`PLA-007`, `DL-B3`). Protección `D4` frente a duplicado concurrente y carrera con reparentado/desactivación de `PARTIDA` (`PLA-002`).
 - **Fuente única de verdad:** no persiste estado propio de línea ni magnitudes calculadas (`PLA-007`).
 
-### 3.10 Dominio `NOM` (1 entidad; `NOM-012` excluido conforme a `D6`)
+### 3.11 Dominio `NOM` (1 entidad; `NOM-012` excluido conforme a `D6`)
 
 #### `PAGA`
 - **Dominio propietario:** `NOM` *(`DM-8b`)*.
@@ -939,25 +966,24 @@ Tipos lógicos: `Id` · `Code` · `Text` · `MoneyEUR` · `Decimal` · `Integer`
 - **Restricciones de integridad y concurrencia (`D4`):** ausencia de unicidad sobre `(mes_salarial, tipo_paga)` (`NOM-002`); unicidad condicional de `movimiento_ingreso_id` (`1 : 0..1`, `NOM-005`); compatibilidad `tipo_paga`–`SUBTIPO_MOVIMIENTO` conforme a `NOM-005`, `MOV-006` e `ING-001`; separación de régimen y exclusiones entre `neto_historico` y `movimiento_ingreso_id` regidas por `NOM-006`, `NOM-007` y `CIC-013`. Protección `D4` frente a doble asociación concurrente del mismo `MOVIMIENTO` (*phantom read*), cambio concurrente de `subtipo_movimiento_code`/anulación en `PF-003` y fijación concurrente de frontera `CIC-013` en `PF-001`.
 - **Fuente única de verdad:** `neto_historico` responde exclusivamente al régimen de `NOM-006`; la resolución de neto en seguimiento sigue `NOM-007` y `CUE-010`. No persiste derivados (`NOM-008`) ni acumulados anuales (`NOM-009`). **Exclusión explícita:** cero atributos ni entidades diseñadas para `NOM-012` (`D6`).
 
-### 3.11 Dominio `INF` (0 entidades — confirmación explícita)
+### 3.12 Dominio `INF` (0 entidades — confirmación explícita)
 
 Confirmación explícita: el dominio **`INF` tiene cero (0) entidades persistidas**, cero instantáneas materializadas, cero agregados persistidos y cero estados propios de periodo (`INF-003`, `INF-009`, `D3`, `D6`). Todas sus vistas e indicadores se calculan en vivo consumiendo capacidades de solo lectura de los dominios propietarios.
 
-### 3.12 Mapeo sin persistencia propia: `GAS`, `ING`, `TRA` (`D2`, `DM-1`, `DM-2`, `DM-8a`)
+### 3.13 Mapeo sin persistencia propia: `ING`, `TRA` (`D2`, `DM-1`, `DM-2`, `DM-8a`)
 
 | Dominio | Entidades propias persistidas | Expresión estructural en `MOVIMIENTO` y vínculos | Derivados en vivo / reglas propietarias |
 | --- | --- | --- | --- |
-| `GAS` | Ninguna (`DESGLOSE_CUOTA_EXTERNA` en `DEU`; `REGLA_REPARTO_PARTICIPANTE` en `GAS-CMP`, en el modelo lógico) | `MOVIMIENTO` con vínculos opcionales `agrupador_id` / `asociacion_agrupador_participante_id` / `padre_split_id` / `deuda_externa_amortizacion_id` / `partida_id` / `movimiento_origen_devolucion_id` (`GAS-001`, `GAS-003`, `MOV-003`, `MOV-006`, `MOV-014`, `MOV-017`, `DEU-006`, `DM-8a`) y `movimiento_origen_financiacion_id` (`0..1 : 0..1`, una sola transferencia de financiación por gasto; `GAS-004`, `MOV-014`, `DL-A3`); marca `A reponer` derivada en vivo de la instancia `PRESTAMO_INTERNO` con `estado_logico = Vigente` vinculada por `movimiento_origen_id` (modelo lógico; `DEU-004`, `DEU-008`, `DL-A2`) | `GAS-002`, `GAS-003`, `PF-005`, `PF-009` |
 | `ING` | Ninguna (`D2`) | `MOVIMIENTO` (`tipo_movimiento_code`, `subtipo_movimiento_code`, `cuenta_origen_id`, `cuenta_destino_id`; `MOV-003`, `MOV-006`, `ING-001`); vínculo salarial `0..1 : 0..1` alojado en `PAGA` (según el modelo lógico, `NOM-005`) | `ING-001` |
 | `TRA` | Ninguna (`D2`) | `MOVIMIENTO` (`tipo_movimiento_code`, `subtipo_movimiento_code`, `cuenta_origen_id`, `cuenta_destino_id`; `MOV-003`, `MOV-006`, `TRA-001`), enlaces opcionales `planificacion_ciclo_origen_id` (`PLA-009`, `MOV-014`), `movimiento_origen_financiacion_id` (`0..1 : 0..1`, `GAS-004`, `MOV-014`, `DL-A3`), `movimiento_origen_devolucion_id` (`GAS-003`), `prestamo_interno_liquidado_id` (`DEU-011`, `DEU-012`) y `asociacion_agrupador_participante_id` (`DM-2`, `DM-8a`, `MOV-014`); marca `Anticipo` derivada en vivo de la instancia `PRESTAMO_INTERNO` con `estado_logico = Vigente` vinculada por `movimiento_origen_id` (modelo lógico; `DEU-004`, `DEU-008`, `DL-A2`) | `TRA-001` |
 
-`GAS`, `ING` y `TRA` no tienen entidades persistidas propias. Sus operaciones se expresan sobre `MOVIMIENTO` y sus vínculos, y sus reglas y cálculos pertenecen a su dominio propietario.
+`GAS` conserva `GASTO_HISTORICO`, la entidad de gasto anterior al seguimiento definida en §3.6. Sus operaciones financieras durante el seguimiento siguen expresándose sobre `MOVIMIENTO` y sus vínculos. `ING` y `TRA` no tienen entidades persistidas propias: sus operaciones se expresan sobre `MOVIMIENTO` y sus vínculos. Las reglas y cálculos permanecen en sus dominios propietarios.
 
-### 3.13 Matriz transversal de invariantes lógicos de concurrencia, TOCTOU y *phantom reads* (`D4`)
+### 3.14 Matriz transversal de invariantes lógicos de concurrencia, TOCTOU y *phantom reads* (`D4`)
 
 | Proceso / ámbito | Entidades involucradas | Riesgo TOCTOU / *phantom read* | Invariante lógico protegido | Alcance de serialización lógica (`D4`) |
 | --- | --- | --- | --- | --- |
-| `CIC-001` / `PF-001` (`Cycles.CreateCycle`, `Cycles.CloseAndOpen`, `Planning.ResolveAdvanceDraft`) | `CICLO`, `PLANIFICACION_CICLO`, `LINEA_PLANIFICACION`, `PREVISION_PARTIDA_PADRE`, `LINEA_PREVISION_HIJA`, `VALORACION_MANUAL`, `DEUDA_EXTERNA`, `PRESTAMO_INTERNO`, `PAGA`, `MOVIMIENTO` | Inserción concurrente de valoración, movimiento o apertura en el intervalo de cierre tras lectura previa; mutación, alta o descarte concurrente del borrador anticipado durante la creación del primer ciclo o el cierre/apertura posterior (`PLA-013`, `DL-B2`); fijación inicial de frontera `CIC-013`; carrera con `MOVIMIENTO.confirmado_en` (`MOV-013`) | `CIC-001`, `CIC-013`, `CIC-014`, `INV-003`, `DEU-003`, `DEU-009`, `PLA-007`, `PLA-008`, `PLA-013`, `MOV-013`, `NOM-006` | Transacción atómica con protección de rango sobre el intervalo de cierre y serialización de la resolución del borrador con `Cycles.CreateCycle` o `PF-001`; exclusión sobre `CICLO` abierto + borrador anticipado único y recreación/eliminación atómica del borrador con actualización de previsiones sin duplicidades ni solapamientos (`PLA-013`, `DL-B2`) |
+| `CIC-001` / `PF-001` (`Cycles.CreateCycle`, `Cycles.CloseAndOpen`, `Planning.ResolveAdvanceDraft`) | `CICLO`, `PLANIFICACION_CICLO`, `LINEA_PLANIFICACION`, `PREVISION_PARTIDA_PADRE`, `LINEA_PREVISION_HIJA`, `VALORACION_MANUAL`, `DEUDA_EXTERNA`, `PRESTAMO_INTERNO`, `PAGA`, `MOVIMIENTO`, `GASTO_HISTORICO`, `IMPORTACION_INICIAL`, `REGISTRO_ORIGEN_IMPORTADO` | Inserción concurrente de valoración, movimiento o apertura en el intervalo de cierre tras lectura previa; mutación, alta o descarte concurrente del borrador anticipado durante la creación del primer ciclo o el cierre/apertura posterior (`PLA-013`, `DL-B2`); fijación inicial de frontera `CIC-013` concurrente con gastos históricos o importación; carrera con `MOVIMIENTO.confirmado_en` (`MOV-013`) | `CIC-001`, `CIC-013`, `CIC-014`, `INV-003`, `DEU-003`, `DEU-009`, `GAS-005`, `PLA-007`, `PLA-008`, `PLA-013`, `MOV-013`, `NOM-006`, `PF-017` | Transacción atómica con protección de rango sobre el intervalo de cierre y serialización de la resolución del borrador con `Cycles.CreateCycle` o `PF-001`; fijar y revalidar la frontera de seguimiento antes de aceptar registros/importación históricos; exclusión sobre `CICLO` abierto + borrador anticipado único y recreación/eliminación atómica del borrador con actualización de previsiones sin duplicidades ni solapamientos (`PLA-013`, `DL-B2`) |
 | `PF-002` (`Movements.Register`) | `MOVIMIENTO`, `DESGLOSE_CUOTA_EXTERNA`, `DEUDA_EXTERNA`, `PRESTAMO_INTERNO`, `OBLIGACION_COMPARTIDA_HIJA`, `ACTIVO_INVERSION`, `PARTIDA` | *Phantom read* al crear primera `OBLIGACION_COMPARTIDA_HIJA`; escritura concurrente sobre `DEUDA_EXTERNA`; alta concurrente con desactivación de `ACTIVO_INVERSION`/`PARTIDA`/`DEUDA_EXTERNA` o vínculo `PARTIDA`–`DEUDA_EXTERNA` | `MOV-010`, `INV-007`, `PLA-002`, `DEU-001`, `DEU-003`..`DEU-007`, `DEU-009`, `DM-8a` | Transacción atómica revalidando estado de catálogos/maestros y serializando por `DEUDA_EXTERNA` o par `(AGRUPADOR, PARTICIPANTE)` |
 | `PF-005` (`Expenses.RegisterWithFinancing`) | `MOVIMIENTO`, `PRESTAMO_INTERNO` | *Phantom read* de doble `PRESTAMO_INTERNO` concurrente en el par coordinado `GAS-004`; anulación coordinada concurrente con confirmación en `PF-006` | `GAS-004`, `DEU-004`, `DEU-008`, `MOV-010`, `MOV-013`, `DL-A3` | Transacción atómica con serialización sobre el par coordinado y sus `PRESTAMO_INTERNO` |
 | `PF-006` (`Movements.Confirm`, `Movements.Annull`) | `MOVIMIENTO`, `PLANIFICACION_CICLO`, `PRESTAMO_INTERNO` | Carrera entre confirmación (`MOVIMIENTO.confirmado_en` fijado de forma inmutable una vez informado), anulación posterior y retorno a `Borrador` en `PF-010` | `MOV-008`, `MOV-013`, `PLA-008`, `PLA-009`, `GAS-004`, `DEU-009` | Transacción atómica serializando por `PLANIFICACION_CICLO` origen y `MOVIMIENTO` afectado, revalidando `MOVIMIENTO.confirmado_en` |
@@ -967,8 +993,9 @@ Confirmación explícita: el dominio **`INF` tiene cero (0) entidades persistida
 | `PF-012` (`Debts.ManageObligation`) | `DEUDA_EXTERNA`, `PARTIDA`, `DESGLOSE_CUOTA_EXTERNA`, `MOVIMIENTO`, `AGRUPADOR` | Cambio de apertura concurrente con primer movimiento; vínculo `PARTIDA`–`DEUDA_EXTERNA` concurrente con imputación incompatible (*phantom read*); cuotas/amortizaciones concurrentes sobre el saldo de la deuda | `DEU-003`..`DEU-007`, `PLA-001`, `PLA-002`, `MOV-010` | Transacción atómica serializando por `DEUDA_EXTERNA` y por `PARTIDA` |
 | `PF-016` (`Debts.RegisterSharedSettlement`) | `OBLIGACION_COMPARTIDA_HIJA`, `ASOCIACION_AGRUPADOR_PARTICIPANTE`, `REGLA_REPARTO_PARTICIPANTE`, `PRESTAMO_INTERNO`, `MOVIMIENTO` | Escrituras concurrentes de liquidaciones, devoluciones (`GAS-003`), ajustes (`GAS-CMP-004`) y vínculo opcional a `PRESTAMO_INTERNO` sobre la misma obligación compartida (`DEU-007`, `DEU-008`, `DEU-012`, `GAS-003`, `GAS-CMP-003`, `GAS-CMP-004`) | `DEU-007`, `DEU-008`, `DEU-012`, `GAS-003`, `GAS-CMP-003`, `GAS-CMP-004`, `DM-8a` | Transacción atómica serializando por `AGRUPADOR` `Compartido` / `OBLIGACION_COMPARTIDA_HIJA` y por `PRESTAMO_INTERNO` si hay vínculo opcional |
 | `INV` y `NOM` (`ManageAssets`, `RecordValuation`, `SetPriorCapital`, `LinkIncome`) | `ACTIVO_INVERSION`, `VALORACION_MANUAL`, `CAPITAL_ANTERIOR_POSICION`, `PAGA`, `MOVIMIENTO` | Duplicado concurrente de `nombre` normalizado (`norm(nombre)`, *phantom read*, `INV-007`, `DL-B4`); colisión concurrente sobre la unicidad `(cartera_cuenta_id, activo_inversion_id, fecha_valoracion)` en `VALORACION_MANUAL` (`INV-003`, `DL-B5`); colisión en `CAPITAL_ANTERIOR_POSICION`; doble asociación de un `MOVIMIENTO` a `PAGA` o cambio concurrente de `subtipo_movimiento_code` en `PF-003` | `INV-003`, `INV-004`, `INV-007`, `NOM-005`..`NOM-007` | Transacción atómica con restricciones de unicidad lógica y revalidación de `MOVIMIENTO` asociado |
+| `PF-017` (importación inicial asistida) | `IMPORTACION_INICIAL`, `REGISTRO_ORIGEN_IMPORTADO` y destinos de capacidades canónicas (`CICLO`, `CUENTA`, `MOVIMIENTO`, `GASTO_HISTORICO`, `CAPITAL_ANTERIOR_POSICION`, `PAGA`) | Reanudación concurrente de una fila; cambio de huella entre lectura y aplicación; resultado canónico creado sin correspondencia de origen o correspondencia sin resultado; conciliación de un lote incompleto como completo | `CIC-006`, `CIC-013`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `GAS-005`, `INV-004`, `NOM-006`, `INF-001`, `INF-002`, `PF-017` | Verificar huella y clave estable de origen dentro de la unidad de escritura; crear el resultado mediante la capacidad propietaria y su correspondencia técnica de forma atómica; al cambiar el archivo, detener y requerir revisión; persistir cobertura por ámbito y no cerrar como conciliado mientras haya diferencias. La correspondencia técnica no añade atributo ni historial de validación a `CICLO` (`CIC-006`) |
 
-### 3.14 Frontera de referencias cruzadas del modelo lógico
+### 3.15 Frontera de referencias cruzadas del modelo lógico
 
 > **Frontera de referencias cruzadas entre dominios:**
 > - `CICLO` ← `PLANIFICACION_CICLO` (`planifica`, `0..1 : 0..1`, `DM-5a`).
@@ -985,20 +1012,20 @@ Confirmación explícita: el dominio **`INF` tiene cero (0) entidades persistida
 
 SQLite es el motor aprobado para el escenario confirmado: aplicación privada y monousuario, un único servidor y almacenamiento persistente local, accesible desde varios dispositivos a través de ese servidor. PostgreSQL queda como alternativa futura si cambian las necesidades. No se incorpora una capa de portabilidad ni se diseña para migrar.
 
-El diseño físico concreta el modelo lógico aprobado de **29 entidades** en un único archivo SQLite local al servidor. No incorpora entidades o atributos de dominio. La integración con Ruby, Rails y Active Record se especifica en [Backend Foundations](backend-foundations.md). Los nombres físicos de tabla y columna de dominio siguen los identificadores `snake_case` del modelo lógico. Rails mantiene además `schema_migrations` y `ar_internal_metadata` como tablas técnicas internas; no son entidades de dominio ni amplían el modelo lógico. Este documento no contiene código de aplicación, DDL ejecutable ni migraciones ejecutables; las referencias a `PRAGMA`, `STRICT`, `CHECK`, índices o triggers describen el diseño aprobado, no scripts listos para ejecutar.
+El diseño físico concreta el modelo lógico aprobado de **30 entidades** en un único archivo SQLite local al servidor. No incorpora entidades o atributos de dominio. La integración con Ruby, Rails y Active Record se especifica en [Backend Foundations](backend-foundations.md). Los nombres físicos de tabla y columna de dominio siguen los identificadores `snake_case` del modelo lógico. Rails mantiene además `schema_migrations` y `ar_internal_metadata` como tablas técnicas internas; no son entidades de dominio ni amplían el modelo lógico. Este documento no contiene código de aplicación, DDL ejecutable ni migraciones ejecutables; las referencias a `PRAGMA`, `STRICT`, `CHECK`, índices o triggers describen el diseño aprobado, no scripts listos para ejecutar.
 
 ### 4.2 Versión mínima y política de versiones de SQLite
 
-- **Base `STRICT`:** las 29 tablas de dominio son `STRICT`, lo que exige SQLite **3.37.0 o posterior**. Las tablas técnicas internas que Rails mantiene para migraciones y protección de entorno quedan fuera de este requisito de tipado y no cuentan como entidades de dominio.
+- **Base `STRICT`:** las 30 tablas de dominio son `STRICT`, lo que exige SQLite **3.37.0 o posterior**. Las tablas técnicas internas que Rails mantiene para migraciones y protección de entorno quedan fuera de este requisito de tipado y no cuentan como entidades de dominio.
 - **Corrección del WAL-reset bug:** el bug de corrupción de SQLite en modo WAL con dos o más conexiones simultáneas sobre el mismo archivo afecta a versiones desde 3.7.0 hasta 3.51.2; está corregido en **3.51.3** y en **3.53.0 o posterior** (la versión 3.52.0 fue retirada y no se admite). Existen backports del arreglo para 3.44.6 y 3.50.7.
 - **Política mínima soportada:** la versión mínima soportada es **SQLite 3.51.3** (o **3.53.0 o posterior**), que satisface el requisito de `STRICT` (`>= 3.37.0`) e incorpora la corrección del WAL-reset bug. No se admite 3.52.0. Un backport anterior solo se acepta si acredita explícitamente la corrección del WAL-reset bug. Se recomienda 3.53.0 o posterior.
 - **Comprobación y modo de diario:** cada conexión verifica la versión de SQLite al abrirse y se rechaza la escritura y las migraciones si no cumple esta política. El modo de diario (`WAL` o rollback) y su configuración de proceso y copia se concretan en la estrategia operativa; si se usa `WAL`, el archivo y los ficheros auxiliares permanecen en el mismo host y nunca en un filesystem de red.
 
 ### 4.3 Tablas y representación de tipos
 
-Una tabla por entidad lógica existente y ninguna tabla auxiliar de dominio: `ciclo`, `registro_validacion_ciclo`, `parametros_ciclo`, `entidad_financiera`, `cuenta`, `tipo_movimiento`, `subtipo_movimiento`, `movimiento`, `agrupador`, `participante`, `asociacion_agrupador_participante`, `regla_reparto_participante`, `activo_inversion`, `valoracion_manual`, `capital_anterior_posicion`, `categoria`, `subcategoria`, `detalle`, `partida`, `planificacion_ciclo`, `linea_planificacion`, `prevision_partida_padre`, `linea_prevision_hija`, `deuda_externa`, `desglose_cuota_externa`, `prestamo_interno`, `obligacion_compartida_padre`, `obligacion_compartida_hija` y `paga`. Rails mantiene también `schema_migrations` y `ar_internal_metadata` para su funcionamiento interno. Son tablas técnicas, no entidades de dominio.
+Una tabla por entidad lógica existente: `ciclo`, `registro_validacion_ciclo`, `parametros_ciclo`, `entidad_financiera`, `cuenta`, `tipo_movimiento`, `subtipo_movimiento`, `movimiento`, `agrupador`, `participante`, `asociacion_agrupador_participante`, `regla_reparto_participante`, `activo_inversion`, `valoracion_manual`, `capital_anterior_posicion`, `categoria`, `subcategoria`, `detalle`, `partida`, `planificacion_ciclo`, `linea_planificacion`, `prevision_partida_padre`, `linea_prevision_hija`, `deuda_externa`, `desglose_cuota_externa`, `prestamo_interno`, `obligacion_compartida_padre`, `obligacion_compartida_hija`, `paga` y `gasto_historico`. Se añaden dos tablas técnicas justificadas por `PF-017`: `importacion_inicial` conserva la huella de archivo, estado y cobertura declarada por ámbito; `registro_origen_importado` conserva la correspondencia estable fila-origen/destino. No contienen hechos financieros ni añaden entidades de dominio. Rails mantiene también `schema_migrations` y `ar_internal_metadata` para su funcionamiento interno; son tablas técnicas distintas y no fuentes de versionado paralelas.
 
-Las 29 tablas de dominio son `STRICT`. Esto requiere SQLite **3.37.0 o posterior** y la política mínima de la §4.2. Las tablas técnicas `schema_migrations` y `ar_internal_metadata` que Rails crea no son tablas del modelo de dominio ni están sujetas a `STRICT`. Las tablas `STRICT` de dominio admiten un conjunto limitado de nombres de almacenamiento; la conversión física aprobada es:
+Las 30 tablas de dominio y las dos tablas técnicas de importación son `STRICT`. Esto requiere SQLite **3.37.0 o posterior** y la política mínima de la §4.2. Las tablas técnicas `schema_migrations` y `ar_internal_metadata` que Rails crea no son tablas del modelo de dominio ni están sujetas a `STRICT`. Las tablas `STRICT` de dominio admiten un conjunto limitado de nombres de almacenamiento; la conversión física aprobada es:
 
 | Tipo lógico | Almacenamiento SQLite | Regla de representación |
 | --- | --- | --- |
@@ -1021,6 +1048,7 @@ La aplicación registra y calcula los `Decimal` con aritmética decimal/racional
 - Se aplican como `PRIMARY KEY`, `UNIQUE` o índice único todas las claves candidatas aprobadas en el modelo lógico: identidades por tabla, líneas por padre/partida, destinos exclusivos, valoraciones por `(cartera, activo, fecha)`, vínculo de financiación único, asociaciones únicas y demás pares indicados en las entidades lógicas.
 - La instancia única de borrador anticipado se garantiza con un índice único parcial sobre una expresión constante cuando `ciclo_id IS NULL`; las planificaciones de ciclo tienen índice único parcial sobre `ciclo_id` cuando no es `NULL`.
 - `DL-B1` exige que los IDs de las cuatro entidades de obligación compartan un espacio único. Sin añadir una entidad registradora, triggers `BEFORE INSERT/UPDATE` comprueban que el ID no exista en las otras tres tablas. La transacción de escritura única de SQLite evita la carrera entre comprobación e inserción.
+- **Importación inicial (`PF-017`):** `importacion_inicial` guarda una identidad técnica, la huella SHA-256 del archivo, ámbito, cobertura (`Completa`, `Parcial`, `No disponible`), intervalo declarado y estado (`En curso`, `Detenida`, `Completada` o `Revisión requerida`). `registro_origen_importado` guarda la clave estable del registro de origen, el tipo de destino y su ID; la unicidad de `(importacion_id, clave_origen, destino_tipo)` evita mapear dos veces la misma fila al mismo tipo de destino. El registro de destino se valida con la capacidad canónica propietaria y se escribe atómicamente con su correspondencia. Al reanudar se omiten las correspondencias ya confirmadas; una huella distinta detiene el proceso hasta revisar diferencias, sin reproducir silenciosamente filas modificadas. No se usa fecha+importe como clave de idempotencia ni se infiere cobertura completa por ausencia. Estas dos tablas técnicas no contienen reglas financieras ni agregados.
 - Las invariantes de coincidencia entre `agrupador_id` de la regla de reparto o asociación y el agrupador de la obligación compartida se protegen con triggers de validación en altas/cambios, además de la validación del dominio, sin copiar el ID a una nueva columna.
 - La unicidad normalizada del nombre del activo (`DL-B4`) y otras claves lógicas que usan `norm(x)` se expresan mediante índices únicos de expresión sobre `norm(nombre)`. `norm()` debe ser una función determinista registrada en cada conexión, con semántica y versión de normalización estables; una actualización deliberada de esa semántica requiere migración y reconstrucción del índice. No se materializa la normalización en una columna.
 - **Disponibilidad de `norm()` en comprobaciones, migraciones y restauraciones:** una implementación Ruby versionada de `norm()` se registra como función determinista mediante la API de funciones de `sqlite3-ruby` en cada conexión Active Record, antes de preparar o ejecutar SQL que dependa de los índices de expresión. La API permite registrar una función definida por la aplicación con la bandera determinista de SQLite; no se necesita una extensión SQLite compilada aparte. Las conexiones de migración, verificación y restauración comprueban que `norm()` está disponible y opera correctamente antes de evaluar los índices de expresión, ejecutar `PRAGMA integrity_check` o atender escrituras. Si falta o falla, se aplica cierre seguro: la conexión no atiende escrituras, la migración se revierte y la restauración no se acepta. Las migraciones que cambian la semántica de normalización reconstruyen los índices afectados.
@@ -1034,9 +1062,11 @@ Los índices únicos anteriores son integridad, no optimización especulativa. P
 | --- | --- |
 | `movimiento(cuenta_origen_id, estado, fecha)` y `movimiento(cuenta_destino_id, estado, fecha)` | Posiciones y flujo de efectivo por cuenta/fecha (`CUE-006`, `INF-004`, `INF-011`). |
 | `movimiento(partida_id, estado, fecha)` | Consumo de planificación y consultas por partida/periodo (`PLA-004`, `PLA-012`). |
+| `gasto_historico(partida_id, fecha)` | Lectura del histórico conocido por `Partida` dentro de ventanas de estimación (`GAS-005`, `PLA-014`). |
 | `movimiento(agrupador_id, estado, fecha)` y `movimiento(asociacion_agrupador_participante_id, estado, fecha)` | Coste común, cobertura y navegación compartida por agrupador/participante (`GAS-CMP-001`, `DEU-007`, `DEU-012`, `MOV-018`). |
 | `movimiento(movimiento_origen_devolucion_id)` y `movimiento(planificacion_ciclo_origen_id, confirmado_en)` | Dependencias para devoluciones, origen de pendientes y reversibilidad de planificación (`GAS-003`, `MOV-014`, `PLA-008`, `PLA-013`). |
 | `prevision_partida_padre(partida_padre_id, planificacion_borrador_id, mes_inicio, mes_fin)` | Búsqueda del conjunto de rangos de una partida y ámbito al validar no solapamiento (`PLA-007`, `PLA-013`). |
+| `registro_origen_importado(importacion_id, clave_origen, destino_tipo)` | Reanudación idempotente por fila sin confundir coincidencias legítimas de fecha e importe (`PF-017`, `D4`). |
 | Índices sobre FKs de tablas hijas | Facilitan lectura de hijos y comprobación de referencias cuando se restringe un borrado o cambio de clave (`PLA-002`, `PLA-007`, `DEU-001`..`DEU-012`, `CLA-005`..`CLA-007`). SQLite no crea estos índices automáticamente: se incluye cada FK hija salvo que una clave o índice existente ya empiece por la misma secuencia de columnas; se documenta esa cobertura para evitar índices duplicados. |
 
 No se añaden índices para cada columna por costumbre, ni índices de métricas derivadas. Tras disponer de consultas implementadas, cualquier índice adicional debe justificarse con un proceso/requisito y plan de consulta observado; no se usa un benchmark hipotético para añadirlos ahora.
@@ -1066,9 +1096,9 @@ Esta regla acota el efecto al rango y a la partida explícitamente preparados; n
 
 ### 4.8 Evolución, respaldo y restauración
 
-- Rails Active Record usa su migrador nativo y la tabla `schema_migrations` como **única fuente de versiones del esquema**; no se usa `PRAGMA user_version` ni un runner propio. `ar_internal_metadata` permanece habilitada para registrar el entorno y mantener las protecciones nativas de Rails frente a operaciones destructivas accidentales en producción; no es una fuente de versiones. Estas dos tablas técnicas son las únicas excepciones al requisito `STRICT` de las 29 tablas de dominio.
+- Rails Active Record usa su migrador nativo y la tabla `schema_migrations` como **única fuente de versiones del esquema**; no se usa `PRAGMA user_version` ni un runner propio. `ar_internal_metadata` permanece habilitada para registrar el entorno y mantener las protecciones nativas de Rails frente a operaciones destructivas accidentales en producción; no es una fuente de versiones. Estas dos tablas técnicas son las únicas excepciones al requisito `STRICT` de las 30 tablas de dominio.
 - Las migraciones Rails son inmutables una vez aplicadas, se ejecutan hacia delante y no desactivan la transacción DDL. SQLite con el adaptador elegido admite transacciones DDL; Rails registra la versión aplicada en `schema_migrations` dentro de la misma transacción de cada migración. **Antes de que cada migración retorne y de que Rails registre su versión**, deben ejecutarse `PRAGMA integrity_check` y `PRAGMA foreign_key_check` dentro de la migración; la primera debe devolver únicamente `ok` y la segunda cero infracciones. Ante cualquier fallo se revierte la migración y el registro de versión. Las conexiones de migración deben cumplir los controles de versión SQLite, FKs y `norm()` de §§4.2 y 4.4.
-- Las bases vacías se reconstruyen ejecutando desde cero el migrador nativo de Rails (`db:create` seguido de `db:migrate`); no se cargan desde `structure.sql`. Se conserva ese volcado SQL generado por Rails para inspección y comparación de las 29 tablas `STRICT`, FKs, restricciones, índices y triggers, ya que el formato Ruby no los representa fielmente. `structure.sql` no es una ruta de reconstrucción ni otra fuente de versionado. Se evita usar `db:setup`, `db:prepare` y `db:schema:load` para reconstruir una base vacía, porque pueden cargar el volcado en vez de ejecutar todas las migraciones. Tras la migración desde cero se verifica la semántica de `norm()`, el estado de `schema_migrations`, `ar_internal_metadata`, `PRAGMA integrity_check` y `PRAGMA foreign_key_check` antes de aceptar la base para escrituras. No se adapta el cargador de esquema ni se añade un runner propio.
+- Las bases vacías se reconstruyen ejecutando desde cero el migrador nativo de Rails (`db:create` seguido de `db:migrate`); no se cargan desde `structure.sql`. Se conserva ese volcado SQL generado por Rails para inspección y comparación de las 30 tablas `STRICT`, FKs, restricciones, índices y triggers, ya que el formato Ruby no los representa fielmente. `structure.sql` no es una ruta de reconstrucción ni otra fuente de versionado. Se evita usar `db:setup`, `db:prepare` y `db:schema:load` para reconstruir una base vacía, porque pueden cargar el volcado en vez de ejecutar todas las migraciones. Tras la migración desde cero se verifica la semántica de `norm()`, el estado de `schema_migrations`, `ar_internal_metadata`, `PRAGMA integrity_check` y `PRAGMA foreign_key_check` antes de aceptar la base para escrituras. No se adapta el cargador de esquema ni se añade un runner propio.
 - Antes de una migración se crea y verifica una copia consistente. Una migración fallida se revierte; una transición ya confirmada se corrige con migración nueva, no reescribiendo la historia.
 - Las copias en línea usan la SQLite Online Backup API para obtener una instantánea coherente, no una copia ingenua del archivo mientras está abierto. Se cifra el artefacto con una herramienta/servicio de cifrado externa a SQLite, se guarda fuera del único dispositivo/host y se verifica la restauración periódicamente en un entorno aislado con comprobaciones de integridad (`PRAGMA integrity_check`, `PRAGMA foreign_key_check`) y de disponibilidad de `norm()` antes de abrir la base restaurada a escrituras. La restauración solo se acepta con una versión de SQLite conforme a la §4.2 y con las mismas condiciones de integridad; si falla, no se atiende con ella. La clave no se guarda junto a la copia. La elección del destino y la gestión de claves se concretan en la estrategia operativa, sin cambiar el esquema.
 

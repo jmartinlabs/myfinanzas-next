@@ -29,21 +29,21 @@ Este catálogo es la **única fuente de verdad permanente** sobre qué necesita 
 
 El catálogo se organiza por **dominios funcionales** y sus **subdominios**, no por áreas heredadas ni por pantallas. Un dominio agrupa las reglas de una responsabilidad funcional; un subdominio especializa una realidad financiera con reglas y comportamientos propios, sin exigir entidad, tabla o pantalla independiente.
 
-Estado vigente: **12 dominios y 1 subdominio (`GAS-CMP`)**, con **121 requisitos activos**.
+Estado vigente: **12 dominios y 1 subdominio (`GAS-CMP`)**, con **123 requisitos activos**.
 
 | Prefijo | Dominio o subdominio | Documento | Requisitos |
 | --- | --- | --- | --- |
 | `CIC` | Ciclos | [`ciclos.md`](ciclos.md) | 22 |
 | `CUE` | Cuentas | [`cuentas.md`](cuentas.md) | 10 |
 | `MOV` | Movimientos (mecánica común, `Agrupador`es y maestro auxiliar de `Participantes`) | [`movimientos.md`](movimientos.md) | 18 |
-| `GAS` | Gastos | [`gastos.md`](gastos.md) | 4 |
+| `GAS` | Gastos | [`gastos.md`](gastos.md) | 5 |
 | `GAS-CMP` | Gastos compartidos (único subdominio vigente, dependiente de `GAS`; coste común y reparto, con liquidación delegada en `DEU · Compartida`) | [`gastos-compartidos.md`](gastos-compartidos.md) | 4 |
 | `ING` | Ingresos | [`ingresos.md`](ingresos.md) | 1 |
 | `TRA` | Transferencias | [`transferencias.md`](transferencias.md) | 1 |
 | `INV` | Inversiones (incluye catálogo auxiliar mínimo de `Activos`) | [`inversiones.md`](inversiones.md) | 7 |
 | `DEU` | Préstamos y Deudas (naturalezas `Externa`, `Interna` y `Compartida`) | [`deudas.md`](deudas.md) | 12 |
 | `CLA` | Clasificación (incluye `Detalle` condicionado por `Categoría`) | [`clasificacion.md`](clasificacion.md) | 7 |
-| `PLA` | Planificación | [`planificacion.md`](planificacion.md) | 13 |
+| `PLA` | Planificación | [`planificacion.md`](planificacion.md) | 14 |
 | `NOM` | Nómina | [`nomina.md`](nomina.md) | 9 |
 | `INF` | Informes | [`informes.md`](informes.md) | 13 |
 

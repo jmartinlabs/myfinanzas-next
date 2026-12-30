@@ -4,10 +4,10 @@ Inventario de los procesos funcionales de MyFinanzas Next. Cada proceso persigue
 
 ## Criterio documental
 
-El inventario reúne **16 procesos activos** (`PF-001`..`PF-016`):
+El inventario reúne **18 procesos activos** (`PF-001`..`PF-018`):
 
-- **12 con documento individual y diagrama Mermaid:** procesos transversales que cruzan varias entidades, cambian estados o exigen atomicidad (`PF-001`..`PF-010`, `PF-012` y `PF-016`).
-- **4 únicamente en el índice:** procesos acotados cuya cobertura funcional queda suficientemente representada por su fila del mapa y su dominio propietario (`PF-011`, `PF-013`, `PF-014` y `PF-015`).
+- **13 con documento individual y diagrama Mermaid:** procesos transversales que cruzan varias entidades, cambian estados o exigen atomicidad (`PF-001`..`PF-010`, `PF-012`, `PF-016` y `PF-017`).
+- **5 únicamente en el índice:** procesos acotados cuya cobertura funcional queda suficientemente representada por su fila del mapa y su dominio propietario (`PF-011`, `PF-013`, `PF-014`, `PF-015` y `PF-018`).
 
 ## Procesos
 
@@ -29,6 +29,8 @@ El inventario reúne **16 procesos activos** (`PF-001`..`PF-016`):
 | `PF-014` | Validar o revalidar un ciclo | Ejecutar revisión previa, validación de ciclos cerrados migrados o revalidación con historial inmutable | `CIC`, `CUE`, `PLA`, `MOV` | `Cycles.ValidateCycle`, `Accounts.GetAccount`, `Accounts.GetPosition`, `Planning.GetCyclePlan`, `Movements.Query` | `CIC-001`..`007`, `CIC-010`, `CIC-021`, `CUE-004`, `CUE-006`, `PLA-008`, `MOV-017` | — |
 | `PF-015` | Preparar borrador anticipado | Crear, inicializar, editar o descartar el borrador único de planificación sin ciclo asignado | `PLA`, `CIC` | `Planning.ManageAdvanceDraft`, `Planning.GetCyclePlan`, `Planning.PlanMargins`, `Cycles.ResolveCycle` | `PLA-006`, `PLA-011`, `PLA-013`, `CIC-020` | — |
 | `PF-016` | Liquidar obligación compartida | Registrar, corregir o anular `Aportación a gasto` y `Reembolso a participante` sobre obligaciones de `DEU · Compartida` | `DEU`, `GAS-CMP`, `GAS`, `MOV`, `CUE`, `PLA`, `CIC` | `Debts.RegisterSharedSettlement`, `Debts.GetObligation`, `Debts.ManageObligation`, `Debts.PositionsAtDate`, `Movements.Register`, `Movements.Correct`, `Movements.Annull`, `Accounts.GetAccount`, `Cycles.ValidateModificationWindow`, `Cycles.MarkPending` | `DEU-001`, `DEU-004`, `DEU-007`..`009`, `DEU-012`, `GAS-CMP-002`, `GAS-002`, `MOV-002`, `MOV-006`, `MOV-008`..`010`, `MOV-013`, `MOV-014`, `MOV-017`, `CUE-002`, `CUE-004`, `PLA-012`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-022` | [PF-016-liquidar-obligacion-compartida.md](PF-016-liquidar-obligacion-compartida.md) |
+| `PF-017` | Importación inicial asistida | Reproducir cronológicamente datos de Excel mediante capacidades canónicas, conservar las fronteras de seguimiento y permitir reanudación, revisión de cambios y conciliación sin duplicar efectos | `CIC`, `CUE`, `MOV`, `GAS`, `INV`, `NOM`, `INF` | `Cycles.ImportHistoricalCycle`, `Cycles.CreateCycle`, `Cycles.ResolveCycle`, `Accounts.Create`, `Accounts.GetPosition`, `Movements.Register`, `Expenses.ManageHistoricalExpense`, `Investments.SetPriorCapital`, `Payroll.RegisterPayslip`, `Reports.CycleAndPeriodSummary` | `CIC-006`, `CIC-013`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `GAS-005`, `INV-004`, `NOM-006`, `INF-001`, `INF-002` | [PF-017-importacion-inicial-asistida.md](PF-017-importacion-inicial-asistida.md) |
+| `PF-018` | Gestionar gasto histórico | Dar de alta, corregir, eliminar y consultar gastos acreditados anteriores al inicio del seguimiento sin registrarlos como movimientos | `GAS`, `CIC`, `CLA`, `PLA` | `Expenses.ManageHistoricalExpense`, `Classification.GetHierarchy`, `Planning.GetBudgetItem` | `GAS-005`, `CIC-013`, `CLA-001`, `CLA-007`, `PLA-001` | — |
 
 ## Cobertura
 
