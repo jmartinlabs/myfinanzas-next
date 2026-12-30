@@ -30,13 +30,14 @@ Las capacidades canónicas conservan la propiedad de las validaciones. El proces
 1. Identificar la fuente y registrar una huella estable del archivo y los ámbitos temporales/de datos declarados.
 2. Leer y clasificar filas sin escribir todavía; detectar estructura no reconocida, relaciones ausentes o cobertura insuficiente y mostrarlas como incidencias.
 3. Reproducir los hechos por fecha mediante las capacidades canónicas. Cada operación financiera y su correspondencia técnica de origen/destino se confirman atómicamente.
-4. Mostrar avance y resultados a partir de las correspondencias confirmadas. Al reanudar, omitir solo las filas ya asociadas a destinos confirmados de la misma fuente sin cambios.
+4. Mostrar avance y resultados a partir de las correspondencias confirmadas. Al reanudar, omitir las filas cuya correspondencia figure `Presente` y cuyo destino exista, y omitir sin recrear las filas cuya disposición sea `Eliminado manualmente`. Si una correspondencia `Presente` ya no tiene destino, marcar la importación para revisión en vez de volver a crear el gasto silenciosamente.
 5. Si la huella del archivo cambia durante o entre sesiones, detener la importación antes de aplicar nuevas filas y solicitar revisión de las diferencias. No continuar automáticamente con el archivo modificado.
 6. Conciliar saldos y resultados finales con los totales aportados por Excel en los mismos ámbitos temporales, diferenciando faltantes y exclusiones; cerrar la importación solo tras resolver las incidencias que impidan conciliación.
 
 ## Garantías
 
 - La escritura de cada resultado canónico y de su correspondencia técnica de origen es atómica. Un reintento técnico o una reanudación no duplica efectos financieros.
+- Al eliminar manualmente un `GASTO_HISTORICO` importado, la misma transacción elimina el destino y cambia la disposición de su correspondencia a `Eliminado manualmente`; la correspondencia estable se conserva como supresión intencional para impedir que una reanudación vuelva a importar el registro. Esta disposición no conserva el gasto ni añade historial financiero.
 - Una fila no se considera procesada por haber sido leída o validada: su correspondencia se registra junto con el destino confirmado.
 - La huella y clave de fila de origen se usan para la idempotencia técnica. Coincidencias de fecha e importe no se usan como identidad, porque dos hechos legítimos pueden coincidir.
 - Un error, cambio de archivo o falta de conciliación no modifica registros ya confirmados en otras operaciones ni permite continuar silenciosamente.
