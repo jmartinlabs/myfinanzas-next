@@ -10,7 +10,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Gestión de cuentas | Propietario | Crear, editar, activar o desactivar cuentas y entidades financieras, y consultar posiciones | — | `CUE-001..010` | Pendiente |
 | Gestión de clasificación | Propietario | Crear, renombrar, reorganizar y activar o desactivar categorías, subcategorías y detalles condicionados | — | `CLA-001..007` | Pendiente |
 | Gestión de partidas presupuestarias | Propietario | Crear, editar y activar o desactivar partidas presupuestarias | — | `PLA-001..003` | Pendiente |
-| Gestión de gastos históricos | Propietario | Consultar, dar de alta, corregir y eliminar gastos acreditados anteriores al seguimiento | `PF-018` | `GAS-005`, `CIC-013`, `CLA-001`, `CLA-007`, `PLA-001` | Pendiente |
+| Gestión de gastos históricos | Propietario | Consultar, dar de alta, corregir y eliminar gastos acreditados anteriores al seguimiento, y declarar o retirar cobertura completa por intervalo | `PF-018` | `GAS-005`, `INF-001`, `CIC-013`, `CLA-001`, `CLA-007`, `PLA-001` | Pendiente |
 | Registro de gasto | Propietario | Registrar un gasto (individual, Split o compra de tercero) con su clasificación, agrupador opcional y ciclo | `PF-002` | `GAS-001`, `GAS-CMP-001`, `MOV-001..007`, `MOV-010`, `MOV-011`, `MOV-013`, `MOV-017`, `MOV-018`, `CLA-001`, `CLA-007`, `CIC-017`, `CIC-022` | Pendiente |
 | Registro de ingreso | Propietario | Registrar una entrada de dinero | `PF-002` | `ING-001`, `MOV-006`, `MOV-007`, `MOV-010`, `MOV-011`, `MOV-013`, `CIC-017`, `CIC-022` | Pendiente |
 | Transferencia interna | Propietario | Mover dinero entre cuentas propias | `PF-002` | `TRA-001`, `MOV-007`, `MOV-010`, `MOV-011`, `MOV-013`, `CIC-017`, `CIC-022` | Pendiente |
@@ -29,7 +29,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Validación de ciclos | Propietario | Revisar y validar ciclos cerrados migrados o revalidar ciclos cerrados | `PF-014` | `CIC-001..012`, `CIC-021`, `CUE-004`, `CUE-006`, `PLA-008`, `MOV-017` | Pendiente |
 | Revisión y pendientes | Propietario | Consultar la vista transversal y marcar o desmarcar movimientos como «Pendiente de revisar» | — | `MOV-015`, `INF-008` | Pendiente |
 | Informes | Propietario | Consultar GRE, flujo de caja, resumen de posiciones, Comida, cobertura e informes dinámicos | — | `INF-001..013` | Pendiente |
-| Importación inicial asistida | Propietario | Incorporar progresivamente datos históricos de Excel, reanudar sin duplicados y conciliar resultados | `PF-017` | `CIC-006`, `CIC-013`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`, `PLA-006`, `PLA-007`, `PLA-013`, `CUE-005`, `CUE-006`, `GAS-005`, `INV-004`, `NOM-006`, `INF-001`, `INF-002` | Pendiente |
+| Importación inicial asistida | Propietario | Incorporar progresivamente datos históricos de Excel, reanudar sin duplicados y conciliar resultados | `PF-017` | `CIC-006`, `CIC-013`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `DEU-003`, `DEU-004`, `DEU-009`, `DEU-011`, `GAS-005`, `INF-001`, `INF-002`, `INV-004`, `NOM-006`, `PLA-006`, `PLA-007`, `PLA-013` | Pendiente |
 
 ## Notas
 

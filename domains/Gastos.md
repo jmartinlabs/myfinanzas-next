@@ -5,7 +5,7 @@
 
 ## Propósito
 
-Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, y coordinar el registro atómico de un gasto propio con su financiación asociada, sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
+Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, coordinar el registro atómico de un gasto propio con su financiación asociada y gestionar declaraciones de cobertura completa del gasto histórico por intervalo, sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
 
 ## Entidades y conceptos del dominio
 
@@ -28,7 +28,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 | `Expenses.ReturnCapacity` | Consultar capacidad devuelta | Calcular en vivo el importe devuelto y la capacidad devuelta pendiente de un `Gasto` | `GAS-003` |
 | `Expenses.RegisterReturn` | Registrar devolución de gasto | Gestionar el alta, corrección y protecciones de `Devolución de gasto` reutilizando `Expenses.ReturnCapacity` | `GAS-003` |
 | `Expenses.RegisterWithFinancing` | Registrar gasto con financiación | Coordinar atómicamente un gasto ordinario propio con su `Transferencia` de financiación asociada y su ciclo de vida | `GAS-004` |
-| `Expenses.ManageHistoricalExpense` | Gestionar gasto histórico | Dar de alta, corregir, eliminar y consultar gastos acreditados anteriores al seguimiento, incluidos los incorporados desde el proceso de importación | `GAS-005` |
+| `Expenses.ManageHistoricalExpense` | Gestionar gasto histórico | Dar de alta, corregir, eliminar y consultar gastos acreditados anteriores al seguimiento, y confirmar o retirar la cobertura completa de un intervalo | `GAS-005`, `INF-001` |
 
 ### `Expenses.Recognize`
 
@@ -72,9 +72,9 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 
 ### `Expenses.ManageHistoricalExpense`
 
-- **ID semántico estable y propósito:** `Expenses.ManageHistoricalExpense` — Dar de alta, corregir, eliminar y consultar `GASTO_HISTORICO` acreditados antes del inicio del seguimiento (`GAS-005`).
-- **Entradas y resultado:** recibe una acción y los datos del gasto histórico, o filtros de consulta; devuelve el registro o conjunto consultado, o rechazo íntegro (`GAS-005`).
-- **Validaciones locales:** identidad estable, fecha estrictamente anterior al inicio del seguimiento, importe exacto, clasificación requerida, `Detalle` condicionado por `Categoría` y `Partida` opcional (`GAS-005`, `CLA-001`, `CLA-007`, `PLA-001`). No requiere justificante adjunto.
+- **ID semántico estable y propósito:** `Expenses.ManageHistoricalExpense` — Dar de alta, corregir, eliminar y consultar `GASTO_HISTORICO` acreditados antes del inicio del seguimiento, y registrar o retirar una declaración de cobertura completa de un intervalo inclusivo (`GAS-005`, `INF-001`).
+- **Entradas y resultado:** recibe una acción y los datos del gasto histórico, filtros de consulta o los límites de un intervalo de cobertura; devuelve el registro, conjunto consultado o cobertura aplicable, o rechazo íntegro (`GAS-005`, `INF-001`).
+- **Validaciones locales:** identidad estable, fecha estrictamente anterior al inicio del seguimiento, importe exacto, clasificación requerida, `Detalle` condicionado por `Categoría` y `Partida` opcional; una declaración cubre un intervalo inclusivo anterior al inicio del seguimiento y solo existe tras confirmación expresa del propietario (`GAS-005`, `INF-001`, `CLA-001`, `CLA-007`, `PLA-001`). No requiere justificante adjunto.
 - **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `CIC-014`) mediante `Cycles.ResolveCycle` solo para consultar el inicio del seguimiento; **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`; **Planificación** (`PLA`, `PLA-001`) mediante `Planning.GetBudgetItem` para una `Partida` opcional. En la importación inicial se invoca desde `PF-017` sin automatizar interacción de usuario.
 - **Requisitos asociados:** `GAS-005`.
 
