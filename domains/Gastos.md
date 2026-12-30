@@ -76,7 +76,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **Entradas y resultado:** recibe una acción y los datos del gasto histórico, filtros de consulta o los límites de un intervalo de cobertura; devuelve el registro, conjunto consultado o cobertura aplicable, o rechazo íntegro (`GAS-005`, `INF-001`).
 - **Validaciones locales:** identidad estable, fecha estrictamente anterior al inicio del seguimiento, importe exacto, clasificación requerida, `Detalle` condicionado por `Categoría` y `Partida` opcional; una declaración cubre un intervalo inclusivo anterior al inicio del seguimiento y solo existe tras confirmación expresa del propietario (`GAS-005`, `INF-001`, `CLA-001`, `CLA-007`, `PLA-001`). No requiere justificante adjunto.
 - **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `CIC-014`) mediante `Cycles.ResolveCycle` solo para consultar el inicio del seguimiento; **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`; **Planificación** (`PLA`, `PLA-001`) mediante `Planning.GetBudgetItem` para una `Partida` opcional. En la importación inicial se invoca desde `PF-017` sin automatizar interacción de usuario.
-- **Requisitos asociados:** `GAS-005`.
+- **Requisitos asociados:** `GAS-005`, `INF-001`.
 
 ## Propiedad de cálculos
 

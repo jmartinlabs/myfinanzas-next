@@ -29,7 +29,7 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 | Validación de ciclos | Propietario | Revisar y validar ciclos cerrados migrados o revalidar ciclos cerrados | `PF-014` | `CIC-001..012`, `CIC-021`, `CUE-004`, `CUE-006`, `PLA-008`, `MOV-017` | Pendiente |
 | Revisión y pendientes | Propietario | Consultar la vista transversal y marcar o desmarcar movimientos como «Pendiente de revisar» | — | `MOV-015`, `INF-008` | Pendiente |
 | Informes | Propietario | Consultar GRE, flujo de caja, resumen de posiciones, Comida, cobertura e informes dinámicos | — | `INF-001..013` | Pendiente |
-| Importación inicial asistida | Propietario | Incorporar progresivamente datos históricos de Excel, reanudar sin duplicados y conciliar resultados | `PF-017` | `CIC-006`, `CIC-013`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `DEU-003`, `DEU-004`, `DEU-009`, `DEU-011`, `GAS-005`, `INF-001`, `INF-002`, `INV-004`, `NOM-006`, `PLA-006`, `PLA-007`, `PLA-013` | Pendiente |
+| Importación inicial asistida | Propietario | Incorporar progresivamente datos históricos de Excel, reanudar sin duplicados y conciliar resultados | `PF-017` | `CIC-006`, `CIC-013`, `CIC-014`, `CIC-015`, `CIC-017`, `CIC-020`, `CUE-005`, `CUE-006`, `DEU-002`, `DEU-003`, `DEU-004`, `DEU-009`, `DEU-011`, `GAS-005`, `INF-001`, `INF-002`, `INV-004`, `NOM-006`, `PLA-006`, `PLA-007`, `PLA-013` | Pendiente |
 
 ## Notas
 

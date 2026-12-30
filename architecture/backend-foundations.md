@@ -101,7 +101,7 @@ La importación financiera inicial (`PF-017`) puede proporcionar una referencia 
 ## 4. SQLite, conexiones y migraciones
 
 La base sigue el [diseño físico aprobado](database-foundations.md): un archivo
-SQLite local, las 30 tablas de dominio y las dos tablas técnicas de importación `STRICT`, FKs activas con nulabilidad
+SQLite local, las 30 tablas de dominio y las tres tablas técnicas de importación/cobertura `STRICT`, FKs activas con nulabilidad
 según el modelo lógico, restricciones e índices justificados y los objetos de
 integridad aprobados. La implementación versionada de `norm()` es una función
 Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
@@ -142,7 +142,7 @@ no requieren ni un cargador adaptado ni una extensión SQLite compilada.
 
 La reconstrucción se ejecuta primero en un archivo aislado que no está en
 servicio. Tras completar las migraciones, una barrera compara las definiciones
-de las 30 tablas de dominio `STRICT` y dos tablas técnicas de importación, FKs, restricciones, índices y triggers con el diseño
+de las 30 tablas de dominio `STRICT` y tres tablas técnicas de importación/cobertura, FKs, restricciones, índices y triggers con el diseño
 aprobado; comprueba la disponibilidad y semántica esperada de `norm()`;
 confirma que `schema_migrations` refleja las migraciones aplicadas y que
 `ar_internal_metadata` conserva el entorno; y exige `PRAGMA integrity_check`
