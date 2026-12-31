@@ -106,7 +106,12 @@ según el modelo lógico, restricciones e índices justificados y los objetos de
 integridad aprobados. La implementación versionada de `norm()` es una función
 Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
 conexión Active Record antes de preparar SQL que dependa de sus índices. No se
-requiere una extensión SQLite compilada aparte. Las conexiones verifican la
+requiere una extensión SQLite compilada aparte. `norm-v1` acepta texto UTF-8
+válido y rechaza UTF-8 inválido; devuelve `NULL` para `NULL`, recorta solo
+tabulación/LF/VT/FF/CR/espacio ASCII en los extremos y aplica Unicode Default
+Full Case Folding sin locale. Conserva espacios interiores, diacríticos y
+forma de composición, sin aplicar normalización Unicode. La implementación y
+versión de datos Unicode forman parte del ID. Las conexiones verifican la
 versión SQLite y la activación efectiva de FKs; las comprobaciones y
 migraciones fallan de forma cerrada si no pueden satisfacer estos requisitos.
 
@@ -152,8 +157,10 @@ aislado y no se atienden escrituras con él. Todas las rutas de reconstrucción
 usan esta barrera.
 
 Las copias de seguridad permanecen cifradas y consistentes conforme a D5 y a
-Database Foundations §4.8. Restaurar datos desde una copia y reconstruir una
-base vacía ejecutando migraciones son operaciones distintas: ambas requieren
+Database Foundations §4.8. La copia previa se exige antes de migrar una base
+con datos persistidos; crear el esquema inicial en un archivo nuevo vacío está
+exento. Restaurar datos desde una copia y reconstruir una base vacía ejecutando
+migraciones son operaciones distintas: ambas requieren
 verificar versión de SQLite, `norm()`, integridad y consistencia antes de
 reabrir escrituras. El `structure.sql` generado no se convierte en una fuente
 paralela de versionado ni en una ruta de restauración.

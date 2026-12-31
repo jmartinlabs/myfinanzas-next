@@ -179,16 +179,17 @@ tareas de base de datos aplica y comprueba de forma ordenada:
 4. **Función Ruby `norm()`:** registra una implementación Ruby versionada y
    determinista de `norm()` mediante la API `SQLite3::Database#create_function`
    (con bandera determinista de SQLite) **antes** de preparar o ejecutar SQL que
-   dependa de ella o de lanzar `PRAGMA integrity_check`. Su comportamiento base
-   sigue el operador lógico definido en
-   [Database Foundations §3.1](../architecture/database-foundations.md) (recorte
-   de espacios exteriores y plegado insensible a mayúsculas/minúsculas). Si
-   `norm()` falta, no está marcada como determinista o no responde conforme a la
-   comprobación esperada, la conexión falla de forma cerrada. La versión se
-  identifica mediante un ID estable en código y en las pruebas (`norm-v1`);
-  no se persiste un segundo dato de versión en SQLite. Cambiar su semántica
-  exige la migración y reconstrucción de índices previstas por Database
-  Foundations §4.4.
+   dependa de ella o de lanzar `PRAGMA integrity_check`. `norm-v1` acepta texto
+   UTF-8 válido y rechaza UTF-8 inválido; devuelve `NULL` para `NULL`, recorta
+   únicamente tabulación/LF/VT/FF/CR/espacio ASCII (`U+0009`–`U+000D`, `U+0020`)
+   en los extremos y aplica Unicode Default Full Case Folding sin locale.
+   Conserva espacios interiores, diacríticos y forma de composición: no aplica
+   NFC, NFD ni eliminación de diacríticos. El ID incluye la implementación y la
+   versión fijada de los datos Unicode, identificadas en código y pruebas, sin
+   persistir otra fuente de versión en SQLite. Cualquier cambio de salida exige
+   un ID nuevo y la migración/reconstrucción de índices prevista por Database
+   Foundations §4.4. Si `norm()` falta, no está marcada como determinista o
+   falla un vector aprobado, la conexión falla de forma cerrada.
 
 ### 4.3 Migraciones nativas, metadatos y `structure.sql`
 
@@ -212,6 +213,10 @@ tareas de base de datos aplica y comprueba de forma ordenada:
 - `structure.sql` se genera y conserva como volcado SQL de inspección y
   comparación de objetos. No es fuente de versionado ni ruta de reconstrucción
   o restauración.
+- No se exige una copia previa del archivo nuevo vacío para crear el esquema
+  inicial. Toda migración sobre una base que ya contenga datos persistidos
+  conserva la copia consistente verificada exigida por Database Foundations
+  §4.8.
 
 ### 4.4 Reconstrucción de base vacía y barrera de aceptación
 
@@ -219,8 +224,11 @@ tareas de base de datos aplica y comprueba de forma ordenada:
   está en servicio, ejecutando `bin/rails db:create` seguido de
   `bin/rails db:migrate` desde versión cero. No se usan `db:setup`,
   `db:prepare` ni `db:schema:load` para reconstruir.
-- Mientras se construye y comprueba, ninguna conexión de la aplicación usa el
-  archivo aislado. Solo tras superar la barrera se incorpora como base activa;
+- Mientras se construye y comprueba, ninguna conexión del servicio ni de una
+  petición ordinaria usa el archivo aislado. Las conexiones Active Record
+  dedicadas a `db:migrate` y a la verificación pueden usarlo exclusivamente
+  como candidato; no comparten la ruta activa ni el pool del servicio. Solo
+  tras superar la barrera se incorpora como base activa;
   la implementación puede elegir el mecanismo de activación que mantenga ese
   límite, sin añadir otro versionador ni una capa general de despliegue. Si
   falla cualquier paso, el candidato se descarta y la aplicación permanece sin
@@ -288,7 +296,7 @@ fundamentos aprobados.
 | `AC-03` | Reconstrucción desde cero con migrador nativo y `structure.sql` solo inspección | No existe archivo de base de datos previo (o se apunta a un archivo vacío nuevo) | Ejecutar `bin/rails db:create` y `bin/rails db:migrate` desde versión cero y aplicar la barrera de §4.4 | La base se crea en aislamiento y solo se activa tras superar la barrera; `schema_migrations` es la única fuente utilizada para versionar el esquema (el pragma SQLite `user_version` no se usa como contador); no hay runner ni tabla propia de versionado y `structure.sql` se genera solo para inspección, sin cargarlo ni reconstruir desde él | Issue #62 CA 2; Backend §4; DB §4.8 |
 | `AC-04` | Validación de versión SQLite y fallo cerrado | Una prueba sintética simula o inyecta una versión SQLite no conforme (`< 3.51.3` sin acreditación de backport WAL-reset, o `3.52.0`) y otra conforme (`3.51.3` o `>= 3.53.0`) | Abrir una conexión nueva / ejecutar la comprobación de arranque y migración | La versión conforme pasa; las no conformes fallan de forma cerrada sin atender escrituras ni ejecutar migraciones | Issue #62 CA 3; DB §4.2; Backend §4 |
 | `AC-05` | Activación y verificación de FKs por conexión | Conexión Active Record nueva abierta por la aplicación, prueba o tarea de BD | Consultar `PRAGMA foreign_keys` inmediatamente tras abrir la conexión y simular un fallo de activación/verificación (`!= 1`) en prueba sintética | En conexión normal `PRAGMA foreign_keys` devuelve `1`; cuando la comprobación no devuelve `1`, la conexión falla de forma cerrada sin atender escrituras | Issue #62 CA 3; DB §4.4; Backend §4 |
-| `AC-06` | Registro determinista e identidad estable de `norm()` | Conexión Active Record nueva sin extensión SQLite compilada externa | Comprobar con SQL sintético `norm('  AbC  ') = 'abc'`, `norm('A B') = 'a b'` y `norm(NULL) IS NULL`; comprobar que se identifica la implementación como `norm-v1`; simular ausencia o fallo | Se recortan espacios exteriores, se conservan los interiores, se pliegan las mayúsculas ASCII del caso de prueba y `NULL` se conserva como `NULL`; función registrada por `sqlite3-ruby` con bandera determinista antes de SQL dependiente; falla de forma cerrada si no está disponible o no supera los casos. No se infiere normalización de diacríticos, Unicode adicional ni reglas de nombres | Issue #62 CA 3; DB §3.1, §4.4; Backend §4 |
+| `AC-06` | Registro determinista e identidad estable de `norm-v1` | Conexión Active Record nueva sin extensión SQLite compilada externa | Comprobar recorte de cada `U+0009`–`U+000D` y `U+0020` en extremos; conservación de `U+0009` interior; `norm('  Straße  ') = 'strasse'`; `norm('Σς') = 'σσ'`; `norm(NULL) IS NULL`; `U+00E9` conserva esa forma y `U+0065 U+0301` conserva esa secuencia y no coincide con la forma compuesta; comprobar el ID y la versión Unicode fijada; simular ausencia o fallo | Entrada UTF-8 válida: se recortan solo los caracteres ASCII aprobados en extremos y se aplica Unicode Default Full Case Folding sin locale; se preservan los espacios interiores, diacríticos y forma de composición; `NULL` sigue siendo `NULL`; implementación Ruby registrada mediante `sqlite3-ruby` con bandera determinista antes de SQL dependiente. Falta, error, UTF-8 inválido o vector discordante producen fallo cerrado | Issue #62 CA 3; DB §3.1, §4.4; Backend §4 |
 | `AC-07` | Verificación transaccional en migración sintética y reversión íntegra | Base de pruebas aislada; migraciones de prueba **sintéticas** no incorporadas al esquema persistido de la aplicación | (a) Ejecutar una migración sintética válida y observar las comprobaciones PRAGMA reales; (b) simular en la prueba el retorno no válido de `integrity_check`; (c) crear una infracción de FK diferida en una prueba aislada para `foreign_key_check`. Confirmar además el modo de transacción `IMMEDIATE` por defecto | En (a) ambas comprobaciones reales corren antes del registro en `schema_migrations` y la versión queda registrada; en (b) y (c) se demuestra que el fallo de comprobación hace revertir los objetos/cambios de esquema y el registro de versión. La simulación es exclusiva del test, sin un hook de producción ni desactivar las FKs de la aplicación. El adaptador mantiene el modo `IMMEDIATE` | Issue #62 CA 4; Backend §3.1, §4; DB §4.6, §4.8 |
 | `AC-08` | Protección `ar_internal_metadata` y aceptación/rechazo de reconstrucción aislada | Base vacía en ruta de candidato y entorno de prueba con `ar_internal_metadata` activa | (a) reconstruir una base válida y verificar su aceptación solo después de completar la barrera, con migraciones y `schema_migrations` coherentes; (b) inducir un fallo de comprobación y verificar que el candidato se descarta sin abrirse al servicio ni recibir escrituras; (c) verificar el entorno y las protecciones nativas de `ar_internal_metadata` | La base válida se hace activa únicamente tras pasar todos los controles; el fallo deja el candidato inactivo y, si había base previa, conserva su ruta activa; `ar_internal_metadata` mantiene su protección de entorno y nunca se usa para contar versiones | Issue #62 CA 5; Backend §4; DB §4.8 |
 | `AC-09` | Datos sintéticos, ausencia de producto y documentación mínima | Repositorio resultante de la misión de implementación | Revisar esquema/migraciones, modelos, rutas, vistas, pruebas, diff de documentos y guía mínima de desarrollo/pruebas | Cero datos financieros reales; cero tablas/modelos de dominio o técnicas de importación/cobertura; cero rutas o pantallas funcionales; cero cambios en `requirements/`, `domains/`, `process-flows/` o `architecture/`; procedimiento mínimo de desarrollo y pruebas documentado | Issue #62 Alcance, CA 6, CA 7; `AGENTS.md`; `D6` |
@@ -306,24 +314,21 @@ fundamentos aprobados.
 | `AC-03` | Ejecución desde una base vacía mediante `bin/rails db:create` + `bin/rails db:migrate`, comprobando tablas existentes (`schema_migrations`, `ar_internal_metadata`), ausencia de runner propio o uso de `PRAGMA user_version` como contador, paso por la barrera con aceptación solo tras controles satisfactorios y generación de `structure.sql`. |
 | `AC-04` | Pruebas automatizadas sintéticas cubriendo versión conforme (`3.51.3` / `>= 3.53.0`), versión rechazada (`3.52.0`) y versión anterior sin backport acreditado, demostrando fallo cerrado. |
 | `AC-05` | Pruebas automatizadas sobre conexiones nuevas comprobando `PRAGMA foreign_keys = 1` y fallo cerrado cuando la verificación no devuelve `1`. |
-| `AC-06` | Pruebas automatizadas para `norm-v1`: `norm('  AbC  ') = 'abc'`, `norm('A B') = 'a b'`, `norm(NULL) IS NULL`; bandera determinista; orden de registro antes de SQL dependiente; y fallo cerrado ante ausencia/error. |
+| `AC-06` | Pruebas automatizadas verifican registro mediante `sqlite3-ruby`, bandera determinista, ID `norm-v1` y versión Unicode fijada; comprueban recorte U+0009/U+000D, tabulación interior conservada, `norm('  Straße  ') = 'strasse'`, `norm('Σς') = 'σσ'`, `norm(NULL) IS NULL`, composición/diacríticos preservados, orden de registro y fallo cerrado ante ausencia/error/UTF-8 inválido. |
 | `AC-07` | Pruebas automatizadas de migración válida con PRAGMA reales, rollback al simular salida no válida de `integrity_check` y rollback por infracción FK diferida; comprobar `schema_migrations`, ausencia de cambios residuales y transacción `IMMEDIATE`. |
-| `AC-08` | Prueba del camino satisfactorio y fallido de reconstrucción aislada, coherencia entre migraciones aplicadas y `schema_migrations`, no apertura del candidato antes de aceptar, descarte ante fallo y protecciones de `ar_internal_metadata`. |
+| `AC-08` | Prueba de reconstrucción válida aceptada y fallida rechazada; coherencia entre migraciones aplicadas y `schema_migrations`; no apertura del candidato por el servicio antes de aceptar; descarte ante fallo; conservación de la base activa previa y su contenido, si existe; y protecciones de `ar_internal_metadata`. |
 | `AC-09` | Revisión del diff y del esquema resultante confirmando ausencia de tablas/modelos/rutas/reglas de producto, uso exclusivo de datos sintéticos, preservación intacta de `requirements/`, `domains/`, `process-flows/` y `architecture/`, y presencia de la guía mínima de desarrollo y pruebas. |
-| `AC-10` | Prueba de copia/restauración con Online Backup API en archivos aislados, datos sintéticos y controles de versión, `norm()`, `integrity_check` y `foreign_key_check` antes de abrir escrituras. |
+| `AC-10` | Prueba de copia/restauración con Online Backup API en archivos aislados y datos sintéticos; comparar el estado restaurado esperado y verificar versión, `norm()`, `integrity_check` y `foreign_key_check` antes de abrir escrituras. |
 
 ## 7. Decisiones abiertas y supuestos explícitos
 
 - **Ruta mínima de salud:** la ruta concreta (p. ej., el endpoint nativo `/up`
   de Rails 8.1.3) se confirma en la implementación sin añadir endpoints de
   negocio ni exponer información interna o financiera.
-- **Semántica extendida de `norm()`:** esta SPEC solo referencia el operador
-  lógico ya aprobado en
-  [Database Foundations §3.1](../architecture/database-foundations.md) (recorte
-  exterior + plegado insensible a mayúsculas/minúsculas). No introduce en
-  silencio reglas adicionales (p. ej., eliminación de diacríticos o
-  normalización Unicode específica); cualquier ampliación futura requerirá
-  decisión funcional explícita y migración/reconstrucción de índices afectados.
+- **`norm-v1`:** su semántica queda definida en Database Foundations §3.1 y
+  comprobada por AC-06. El runtime y la versión de los datos Unicode quedan
+  fijados con el ID; cualquier salida distinta requiere nueva versión y
+  reconstrucción de índices afectados.
 - **Versión SQLite del entorno de implementación:** si la biblioteca SQLite
   disponible localmente o en CI no satisface
   [Database Foundations §4.2](../architecture/database-foundations.md)
