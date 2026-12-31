@@ -69,8 +69,8 @@ partida técnico verificable sobre el que se implementarán misiones posteriores
   para inspección y comparación de objetos SQLite, nunca como ruta de
   reconstrucción, restauración ni versionado paralelo.
 - Pruebas automatizadas con datos exclusivamente sintéticos para arranque,
-  conexión, garantías de fallo cerrado, migración sintética reversible y
-  reconstrucción aislada.
+  conexión, garantías de fallo cerrado, migración sintética reversible,
+  reconstrucción aislada y verificación de una restauración sintética.
 - Documentación mínima del procedimiento de desarrollo y pruebas necesaria para
   ejecutar las siguientes misiones.
 
@@ -102,7 +102,11 @@ partida técnico verificable sobre el que se implementarán misiones posteriores
 - **Operación avanzada y backups:** la estrategia operativa de copias cifradas
   en línea (Online Backup API), almacenamiento externo, gestión de claves y
   restauración periódica (`D5`, Database Foundations §4.8) no forma parte de
-  esta misión de arranque.
+  esta misión de arranque. La prueba sintética de restauración descrita en §4.6
+  sí queda en alcance por D6. Esta misión nunca migra una base de usuario
+  existente: una base vacía aislada no contiene datos que respaldar antes de su
+  primera migración. Las migraciones posteriores sobre datos persistidos deben
+  cumplir la copia consistente previa de Database Foundations §4.8.
 - **Datos:** prohibido incorporar datos financieros reales o credenciales. Todas
   las pruebas y fixtures son sintéticos.
 - **Cambios normativos:** esta misión no modifica `requirements/`, `domains/`,
@@ -180,7 +184,11 @@ tareas de base de datos aplica y comprueba de forma ordenada:
    [Database Foundations §3.1](../architecture/database-foundations.md) (recorte
    de espacios exteriores y plegado insensible a mayúsculas/minúsculas). Si
    `norm()` falta, no está marcada como determinista o no responde conforme a la
-   comprobación esperada, la conexión falla de forma cerrada.
+   comprobación esperada, la conexión falla de forma cerrada. La versión se
+  identifica mediante un ID estable en código y en las pruebas (`norm-v1`);
+  no se persiste un segundo dato de versión en SQLite. Cambiar su semántica
+  exige la migración y reconstrucción de índices previstas por Database
+  Foundations §4.4.
 
 ### 4.3 Migraciones nativas, metadatos y `structure.sql`
 
@@ -211,6 +219,13 @@ tareas de base de datos aplica y comprueba de forma ordenada:
   está en servicio, ejecutando `bin/rails db:create` seguido de
   `bin/rails db:migrate` desde versión cero. No se usan `db:setup`,
   `db:prepare` ni `db:schema:load` para reconstruir.
+- Mientras se construye y comprueba, ninguna conexión de la aplicación usa el
+  archivo aislado. Solo tras superar la barrera se incorpora como base activa;
+  la implementación puede elegir el mecanismo de activación que mantenga ese
+  límite, sin añadir otro versionador ni una capa general de despliegue. Si
+  falla cualquier paso, el candidato se descarta y la aplicación permanece sin
+  aceptar escrituras con él (si ya había una base activa, esta conserva su
+  referencia y contenido).
 - Antes de aceptar el archivo aislado para uso o escrituras, la barrera de
   verificación comprueba:
   - cumplimiento de la versión SQLite, `PRAGMA foreign_keys = 1` y
@@ -222,6 +237,12 @@ tareas de base de datos aplica y comprueba de forma ordenada:
   - ausencia de tablas de producto o de dominio inesperadas en esta fase.
 - Si cualquier comprobación falla, el archivo aislado se descarta y no se
   acepta para atender la aplicación ni escrituras.
+- La evidencia cubre ambos resultados de la barrera: aceptación de una
+  reconstrucción válida —incluida la coincidencia entre migraciones aplicadas
+  y `schema_migrations`— y rechazo ante un fallo inducido sin activar el
+  candidato. El intercambio a la base aceptada ocurre solo después de pasar la
+  barrera; la prueba confirma que el servicio no abrió el candidato antes de
+  ese punto.
 - **Alcance progresivo de la barrera:** la comparación del esquema físico
   contra las 30 tablas de dominio `STRICT`, las 3 tablas técnicas de
   importación/cobertura, sus FKs, restricciones, índices y triggers
@@ -242,6 +263,18 @@ duplicar fundamentos) los pasos reproducibles para:
 - ejecutar la suite automatizada sintética en `test`;
 - inspeccionar el volcado `structure.sql` generado.
 
+### 4.6 Restauración sintética
+
+- La prueba de recuperación usa exclusivamente una base aislada y datos
+  sintéticos. Crea una copia coherente mediante SQLite Online Backup API,
+  restaura a otro archivo aislado y, antes de aceptar conexiones de escritura,
+  verifica la versión de SQLite, `norm()`, `PRAGMA integrity_check` y
+  `PRAGMA foreign_key_check` conforme a Database Foundations §4.8.
+- Esta prueba valida la capacidad técnica de restaurar; no implementa el
+  servicio operativo de copias cifradas, almacenamiento externo, gestión de
+  claves o restauración periódica. Tampoco justifica respaldar una base vacía
+  antes de su primera migración.
+
 ## 5. Criterios y escenarios de aceptación
 
 Todos los escenarios son verificables con datos sintéticos y están trazados a
@@ -252,13 +285,14 @@ fundamentos aprobados.
 | --- | --- | --- | --- | --- | --- |
 | `AC-01` | Arranque mínimo en `development` y `test` | Base de entorno creada y migrada desde cero conforme a `AC-03` | Arrancar la aplicación en `development` y `test` y emitir una petición HTTP al endpoint técnico mínimo de arranque | Ambas ejecuciones arrancan sin errores; la petición responde con estado HTTP de éxito (2xx) sin consultar tablas de producto ni exponer datos financieros o secretos | Issue #62 CA 1; Backend §2 |
 | `AC-02` | Hotwire disponible sin pantallas de negocio | Aplicación arrancada según `AC-01` | Verificar la carga/configuración de Turbo y Stimulus en el stack Rails y revisar las rutas definidas | Turbo y Stimulus están disponibles según convenciones Rails; no existen rutas, vistas ni controladores funcionales de producto | Issue #62 Alcance, CA 1, CA 7; Frontend §2 |
-| `AC-03` | Reconstrucción desde cero con migrador nativo y `structure.sql` solo inspección | No existe archivo de base de datos previo (o se apunta a un archivo vacío nuevo) | Ejecutar `bin/rails db:create` y `bin/rails db:migrate` desde versión cero | Se crea la base, `schema_migrations` actúa como única fuente de versión, no existe `PRAGMA user_version` ni tabla/runner de versionado propio, y `structure.sql` se genera solo como volcado de inspección sin utilizarse para cargar ni reconstruir | Issue #62 CA 2; Backend §4; DB §4.8 |
+| `AC-03` | Reconstrucción desde cero con migrador nativo y `structure.sql` solo inspección | No existe archivo de base de datos previo (o se apunta a un archivo vacío nuevo) | Ejecutar `bin/rails db:create` y `bin/rails db:migrate` desde versión cero y aplicar la barrera de §4.4 | La base se crea en aislamiento y solo se activa tras superar la barrera; `schema_migrations` es la única fuente utilizada para versionar el esquema (el pragma SQLite `user_version` no se usa como contador); no hay runner ni tabla propia de versionado y `structure.sql` se genera solo para inspección, sin cargarlo ni reconstruir desde él | Issue #62 CA 2; Backend §4; DB §4.8 |
 | `AC-04` | Validación de versión SQLite y fallo cerrado | Una prueba sintética simula o inyecta una versión SQLite no conforme (`< 3.51.3` sin acreditación de backport WAL-reset, o `3.52.0`) y otra conforme (`3.51.3` o `>= 3.53.0`) | Abrir una conexión nueva / ejecutar la comprobación de arranque y migración | La versión conforme pasa; las no conformes fallan de forma cerrada sin atender escrituras ni ejecutar migraciones | Issue #62 CA 3; DB §4.2; Backend §4 |
 | `AC-05` | Activación y verificación de FKs por conexión | Conexión Active Record nueva abierta por la aplicación, prueba o tarea de BD | Consultar `PRAGMA foreign_keys` inmediatamente tras abrir la conexión y simular un fallo de activación/verificación (`!= 1`) en prueba sintética | En conexión normal `PRAGMA foreign_keys` devuelve `1`; cuando la comprobación no devuelve `1`, la conexión falla de forma cerrada sin atender escrituras | Issue #62 CA 3; DB §4.4; Backend §4 |
-| `AC-06` | Registro determinista y versionado de `norm()` | Conexión Active Record nueva sin extensiones SQLite compiladas externas | Evaluar `norm()` en consultas SQL (incluido un índice de expresión sintético o prueba equivalente), verificar su versión/determinismo y simular su ausencia o fallo en prueba sintética | `norm()` se registra vía `sqlite3-ruby` con bandera determinista antes de SQL dependiente, aplica la normalización lógica esperada (recorte exterior + plegado de mayúsculas/minúsculas) de forma reproducible, y si falta o falla se aplica cierre seguro (no se atienden escrituras ni se aceptan migraciones) | Issue #62 CA 3; DB §3.1, §4.4; Backend §4 |
-| `AC-07` | Verificación transaccional en migración sintética y reversión íntegra | Base de pruebas aislada; migraciones de prueba **sintéticas** no incorporadas al esquema persistido de la aplicación | (a) Ejecutar una migración sintética válida; (b) ejecutar una migración sintética que provoque fallo de `PRAGMA integrity_check`; (c) ejecutar una migración sintética que provoque infracción en `PRAGMA foreign_key_check`. Confirmar además el modo de transacción `IMMEDIATE` por defecto | En (a) ambas comprobaciones corren antes del registro en `schema_migrations` y la versión queda registrada; en (b) y (c) la transacción DDL revierte tanto los objetos/cambios de esquema como el registro de versión en `schema_migrations`. El adaptador mantiene el modo `IMMEDIATE` | Issue #62 CA 4; Backend §3.1, §4; DB §4.6, §4.8 |
-| `AC-08` | Protección `ar_internal_metadata` y barrera de reconstrucción aislada | Base vacía aislada de reconstrucción y entorno de prueba con `ar_internal_metadata` activa | (a) Verificar que `ar_internal_metadata` registra el entorno y conserva las protecciones nativas de Rails frente a operaciones destructivas en entornos protegidos (sin deshabilitarlas); (b) provocar un fallo en una comprobación de la barrera de reconstrucción aislada | En (a) la protección nativa sigue activa y `ar_internal_metadata` no actúa como contador de versión; en (b) la barrera rechaza la base, descarta el archivo aislado y no permite atender escrituras ni usarla como base aceptada | Issue #62 CA 5; Backend §4; DB §4.8 |
+| `AC-06` | Registro determinista e identidad estable de `norm()` | Conexión Active Record nueva sin extensión SQLite compilada externa | Comprobar con SQL sintético `norm('  AbC  ') = 'abc'`, `norm('A B') = 'a b'` y `norm(NULL) IS NULL`; comprobar que se identifica la implementación como `norm-v1`; simular ausencia o fallo | Se recortan espacios exteriores, se conservan los interiores, se pliegan las mayúsculas ASCII del caso de prueba y `NULL` se conserva como `NULL`; función registrada por `sqlite3-ruby` con bandera determinista antes de SQL dependiente; falla de forma cerrada si no está disponible o no supera los casos. No se infiere normalización de diacríticos, Unicode adicional ni reglas de nombres | Issue #62 CA 3; DB §3.1, §4.4; Backend §4 |
+| `AC-07` | Verificación transaccional en migración sintética y reversión íntegra | Base de pruebas aislada; migraciones de prueba **sintéticas** no incorporadas al esquema persistido de la aplicación | (a) Ejecutar una migración sintética válida y observar las comprobaciones PRAGMA reales; (b) simular en la prueba el retorno no válido de `integrity_check`; (c) crear una infracción de FK diferida en una prueba aislada para `foreign_key_check`. Confirmar además el modo de transacción `IMMEDIATE` por defecto | En (a) ambas comprobaciones reales corren antes del registro en `schema_migrations` y la versión queda registrada; en (b) y (c) se demuestra que el fallo de comprobación hace revertir los objetos/cambios de esquema y el registro de versión. La simulación es exclusiva del test, sin un hook de producción ni desactivar las FKs de la aplicación. El adaptador mantiene el modo `IMMEDIATE` | Issue #62 CA 4; Backend §3.1, §4; DB §4.6, §4.8 |
+| `AC-08` | Protección `ar_internal_metadata` y aceptación/rechazo de reconstrucción aislada | Base vacía en ruta de candidato y entorno de prueba con `ar_internal_metadata` activa | (a) reconstruir una base válida y verificar su aceptación solo después de completar la barrera, con migraciones y `schema_migrations` coherentes; (b) inducir un fallo de comprobación y verificar que el candidato se descarta sin abrirse al servicio ni recibir escrituras; (c) verificar el entorno y las protecciones nativas de `ar_internal_metadata` | La base válida se hace activa únicamente tras pasar todos los controles; el fallo deja el candidato inactivo y, si había base previa, conserva su ruta activa; `ar_internal_metadata` mantiene su protección de entorno y nunca se usa para contar versiones | Issue #62 CA 5; Backend §4; DB §4.8 |
 | `AC-09` | Datos sintéticos, ausencia de producto y documentación mínima | Repositorio resultante de la misión de implementación | Revisar esquema/migraciones, modelos, rutas, vistas, pruebas, diff de documentos y guía mínima de desarrollo/pruebas | Cero datos financieros reales; cero tablas/modelos de dominio o técnicas de importación/cobertura; cero rutas o pantallas funcionales; cero cambios en `requirements/`, `domains/`, `process-flows/` o `architecture/`; procedimiento mínimo de desarrollo y pruebas documentado | Issue #62 Alcance, CA 6, CA 7; `AGENTS.md`; `D6` |
+| `AC-10` | Restauración sintética antes de abrir escrituras | Base aislada y datos de prueba sintéticos | Crear copia consistente con SQLite Online Backup API, restaurarla a otro archivo aislado, registrar `norm()` y ejecutar los controles de versión, integridad y FK | La restauración sintética conserva su estado esperado y solo se acepta para escrituras tras pasar todos los controles. No se implementa una operación de backup de usuario ni se usan datos financieros reales | Issue #62 CA 8; D5, D6; Database Foundations §4.8 |
 
 ## 6. Evidencia de verificación requerida (para la misión de implementación)
 
@@ -269,13 +303,14 @@ fundamentos aprobados.
 | --- | --- |
 | `AC-01` | Ejecución de arranque/test automatizado en `test` y comprobación real de arranque + petición HTTP en `development`, con salida registrada de respuesta exitosa. |
 | `AC-02` | Comprobación automatizada o inspección verificable de la disponibilidad de Turbo y Stimulus en la app Rails y listado de rutas (`bin/rails routes` o equivalente) sin rutas funcionales. |
-| `AC-03` | Ejecución desde una base vacía mediante `bin/rails db:create` + `bin/rails db:migrate`, comprobando tablas existentes (`schema_migrations`, `ar_internal_metadata`), ausencia de runner propio o `PRAGMA user_version`, y generación de `structure.sql`. |
+| `AC-03` | Ejecución desde una base vacía mediante `bin/rails db:create` + `bin/rails db:migrate`, comprobando tablas existentes (`schema_migrations`, `ar_internal_metadata`), ausencia de runner propio o uso de `PRAGMA user_version` como contador, paso por la barrera con aceptación solo tras controles satisfactorios y generación de `structure.sql`. |
 | `AC-04` | Pruebas automatizadas sintéticas cubriendo versión conforme (`3.51.3` / `>= 3.53.0`), versión rechazada (`3.52.0`) y versión anterior sin backport acreditado, demostrando fallo cerrado. |
 | `AC-05` | Pruebas automatizadas sobre conexiones nuevas comprobando `PRAGMA foreign_keys = 1` y fallo cerrado cuando la verificación no devuelve `1`. |
-| `AC-06` | Pruebas automatizadas comprobando registro vía `sqlite3-ruby`, bandera determinista, versión declarada, comportamiento esperado de `norm()` (incluyendo orden de registro previo a SQL dependiente) y fallo cerrado ante ausencia o error. |
-| `AC-07` | Pruebas automatizadas sintéticas sobre migración válida, fallo de `integrity_check` y fallo de `foreign_key_check` que verifiquen el estado de `schema_migrations` y la ausencia de cambios residuales de esquema tras el fallo, más comprobación de transacción `IMMEDIATE`. |
-| `AC-08` | Comprobación de presencia y contenido de entorno de `ar_internal_metadata`, prueba de que la protección nativa frente a operaciones destructivas en entorno protegido no está deshabilitada, y prueba de barrera de reconstrucción aislada que descarta el archivo fallido y no lo promueve a servicio. |
+| `AC-06` | Pruebas automatizadas para `norm-v1`: `norm('  AbC  ') = 'abc'`, `norm('A B') = 'a b'`, `norm(NULL) IS NULL`; bandera determinista; orden de registro antes de SQL dependiente; y fallo cerrado ante ausencia/error. |
+| `AC-07` | Pruebas automatizadas de migración válida con PRAGMA reales, rollback al simular salida no válida de `integrity_check` y rollback por infracción FK diferida; comprobar `schema_migrations`, ausencia de cambios residuales y transacción `IMMEDIATE`. |
+| `AC-08` | Prueba del camino satisfactorio y fallido de reconstrucción aislada, coherencia entre migraciones aplicadas y `schema_migrations`, no apertura del candidato antes de aceptar, descarte ante fallo y protecciones de `ar_internal_metadata`. |
 | `AC-09` | Revisión del diff y del esquema resultante confirmando ausencia de tablas/modelos/rutas/reglas de producto, uso exclusivo de datos sintéticos, preservación intacta de `requirements/`, `domains/`, `process-flows/` y `architecture/`, y presencia de la guía mínima de desarrollo y pruebas. |
+| `AC-10` | Prueba de copia/restauración con Online Backup API en archivos aislados, datos sintéticos y controles de versión, `norm()`, `integrity_check` y `foreign_key_check` antes de abrir escrituras. |
 
 ## 7. Decisiones abiertas y supuestos explícitos
 
