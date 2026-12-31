@@ -37,3 +37,11 @@ Recorridos de usuario a **alto nivel**. El detalle de interacción —pasos, nav
 - Los recorridos de consulta se cubren con las capacidades de Informes y las vistas correspondientes; una consulta compleja puede apoyarse en un proceso si aporta decisiones o composición relevante.
 - Varias funcionalidades pueden reutilizar el mismo proceso; un proceso puede servir a varios recorridos.
 - El inventario no fija pantallas ni navegación: eso pertenece a la SPEC y al bloque de Frontend & UI. En particular, Inversiones (`INF-007`) se mantiene como recorrido funcional sin prescribir una pantalla dedicada.
+
+## SPECs técnicas de base
+
+Especificaciones transversales de arranque e infraestructura que no corresponden a ninguno de los 24 User Flows funcionales anteriores:
+
+| ID | Título | Issue | Estado | Documento |
+| --- | --- | --- | --- | --- |
+| `SPEC-001` | Base ejecutable Rails 8.1.3, Hotwire y SQLite | [`#62`](https://github.com/jmartinlabs/myfinanzas-next/issues/62) | Borrador (pendiente de revisión y aprobación) | [SPEC-001-base-ejecutable-rails-hotwire-sqlite.md](SPEC-001-base-ejecutable-rails-hotwire-sqlite.md) |
