@@ -1,15 +1,16 @@
 # Dominio: Gastos
 
 **Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
-**Requisitos cubiertos:** `GAS-001`..`004` (`4` requisitos vigentes).
+**Requisitos cubiertos:** `GAS-001`..`005` (`5` requisitos vigentes).
 
 ## Propósito
 
-Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, y coordinar el registro atómico de un gasto propio con su financiación asociada, sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
+Definir la estructura económica y el reconocimiento específico del `Gasto` (incluidos el `Split`, la compra pagada por tercero y la `Amortización extraordinaria`), proveer el propietario funcional único del cálculo en vivo del gasto neto por clasificación en ciclo real, gobernar las devoluciones de gasto y su capacidad devuelta pendiente, coordinar el registro atómico de un gasto propio con su financiación asociada y gestionar declaraciones de cobertura completa del gasto histórico por intervalo y ámbito (todo el histórico o una `Subcategoría`), sin duplicar la mecánica común de `MOV` ni las obligaciones de `DEU`.
 
 ## Entidades y conceptos del dominio
 
 - **Gasto:** especialización económica de `Movimiento` (`MOV-006`) en sus variantes normativas, con atributo inmutable `Excluido del gasto general` (`GAS-001`).
+- **Gasto histórico (`GASTO_HISTORICO`):** gasto acreditado anterior al inicio del seguimiento, propiedad de `GAS`, sin cuenta, ciclo financiero ni efecto sobre saldos (`GAS-005`).
 - **Casilla `A reponer`:** marca booleana en gastos elegibles vinculada a `DEU · Interna` (`GAS-001`, `DEU-004`).
 - **Gasto neto:** magnitud derivada en vivo según la fórmula única del producto (`GAS-002`).
 - **Devolución de gasto:** `Transferencia` contextual vinculada a un gasto ordinario (`GAS-003`).
@@ -27,6 +28,7 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 | `Expenses.ReturnCapacity` | Consultar capacidad devuelta | Calcular en vivo el importe devuelto y la capacidad devuelta pendiente de un `Gasto` | `GAS-003` |
 | `Expenses.RegisterReturn` | Registrar devolución de gasto | Gestionar el alta, corrección y protecciones de `Devolución de gasto` reutilizando `Expenses.ReturnCapacity` | `GAS-003` |
 | `Expenses.RegisterWithFinancing` | Registrar gasto con financiación | Coordinar atómicamente un gasto ordinario propio con su `Transferencia` de financiación asociada y su ciclo de vida | `GAS-004` |
+| `Expenses.ManageHistoricalExpense` | Gestionar gasto histórico | Dar de alta, corregir, eliminar y consultar gastos acreditados anteriores al seguimiento, y confirmar o retirar la cobertura completa de un intervalo para todo el histórico o una `Subcategoría` | `GAS-005`, `INF-001` |
 
 ### `Expenses.Recognize`
 
@@ -68,6 +70,14 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - **Dependencias de otros dominios:** **Movimientos** (`MOV`, `MOV-008`..`MOV-010`, `MOV-013`, `MOV-014`) mediante `Movements.Register`, `Movements.Correct` y `Movements.Annull`, **Transferencias** (`TRA`, `TRA-001`) mediante `Transfers.ExecuteOrdinary`, **Préstamos y Deudas** (`DEU`, `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) mediante `Debts.GetObligation` (para estado lógico `Vigente`/`Anulado`, vínculos de origen y exclusiones mutuas de `DEU-003`, `DEU-004`, `DEU-008`, `DEU-009`) y `Debts.PositionsAtDate` (para magnitudes y situaciones derivadas cuando proceda), y **Ciclos** (`CIC`, `CIC-008`, `CIC-009`, `CIC-011`, `CIC-017`, `CIC-022`) mediante `Cycles.ResolveCycle`, `Cycles.ValidateModificationWindow` y `Cycles.MarkPending`. *Reutilización interna:* `Expenses.Recognize` (`GAS-001`).
 - **Requisitos asociados:** `GAS-004`.
 
+### `Expenses.ManageHistoricalExpense`
+
+- **ID semántico estable y propósito:** `Expenses.ManageHistoricalExpense` — Dar de alta, corregir, eliminar y consultar `GASTO_HISTORICO` acreditados antes del inicio del seguimiento, y registrar o retirar una declaración de cobertura completa de un intervalo inclusivo para todo el histórico o una `Subcategoría` (`GAS-005`, `INF-001`).
+- **Entradas y resultado:** recibe una acción y los datos del gasto histórico, filtros de consulta o los límites y ámbito de una declaración de cobertura; devuelve el registro, conjunto consultado o cobertura aplicable, o rechazo íntegro (`GAS-005`, `INF-001`).
+- **Validaciones locales:** identidad estable, fecha estrictamente anterior al inicio del seguimiento, importe exacto, clasificación requerida, `Detalle` condicionado por `Categoría` y `Partida` opcional; una declaración cubre un intervalo inclusivo anterior al inicio del seguimiento para todo el histórico o una `Subcategoría` existente y solo existe tras confirmación expresa del propietario (`GAS-005`, `INF-001`, `CLA-001`, `CLA-007`, `PLA-001`). No requiere justificante adjunto.
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-013`, `CIC-014`) mediante `Cycles.ResolveCycle` solo para consultar el inicio del seguimiento; **Clasificación** (`CLA`, `CLA-001`, `CLA-007`) mediante `Classification.GetHierarchy`; **Planificación** (`PLA`, `PLA-001`) mediante `Planning.GetBudgetItem` para una `Partida` opcional. En la importación inicial se invoca desde `PF-017` sin automatizar interacción de usuario.
+- **Requisitos asociados:** `GAS-005`, `INF-001`.
+
 ## Propiedad de cálculos
 
 - **Gasto neto (fórmula única por clasificación en ciclo real):** `Expenses.NetByClassification` (`GAS-002`).
@@ -95,3 +105,4 @@ Definir la estructura económica y el reconocimiento específico del `Gasto` (in
 - Fórmula única del gasto neto, ciclo real, valores negativos y exclusiones: `GAS-002`.
 - Capacidad devuelta pendiente, limitación al pagador original y protecciones de devolución: `GAS-003`.
 - Atomicidad, jerarquía derivada, estado `Pendiente` y reglas de edición/anulación con financiación asociada: `GAS-004`.
+- Identidad, fecha anterior al seguimiento, clasificación y separación de saldos/cálculos registrados para `GASTO_HISTORICO`: `GAS-005`.

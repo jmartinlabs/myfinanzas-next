@@ -2,11 +2,11 @@
 
 **Estado:** Fase 2, alineado con el catálogo normativo vigente (`requirements/`).
 **Nomenclatura:** «Partida presupuestaria» es el nombre funcional; «Partida» la abreviatura usada en el catálogo (`PLA-001`).
-**Requisitos cubiertos:** `PLA-001`..`PLA-013` (`13` requisitos vigentes: maestro de `Partida`s `PLA-001`..`PLA-003`; planificación, consumo e indicadores `PLA-004`..`PLA-013`).
+**Requisitos cubiertos:** `PLA-001`..`PLA-014` (`14` requisitos vigentes: maestro de `Partida`s `PLA-001`..`PLA-003`; planificación, consumo e indicadores `PLA-004`..`PLA-014`).
 
 ## Propósito
 
-Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gobernar la planificación de ciclo y el borrador anticipado, controlar la exclusividad de destinos y la generación asistida de transferencias pendientes, y calcular en vivo el consumo neto por `Partida`, las sugerencias `P/N`, los márgenes de planificación y el seguimiento presupuestario de Comida en un único ciclo.
+Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gobernar la planificación de ciclo y el borrador anticipado, controlar la exclusividad de destinos y la generación asistida de transferencias pendientes, y calcular en vivo el consumo neto por `Partida`, las sugerencias `P/N` y de gasto histórico, los márgenes de planificación y el seguimiento presupuestario de Comida en un único ciclo.
 
 ## Entidades y conceptos del dominio
 
@@ -14,6 +14,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **Modalidad operativa:** `Gasto real` o `Asignación de fondos` (`PLA-005`).
 - **Planificación de ciclo:** máximo una por ciclo, con identidad estable, estado (`Borrador` / `Confirmada`), importes planificados, previsiones por `Mes financiado` y destinos exclusivos (`PLA-006`..`PLA-008`, `PLA-010`).
 - **Borrador anticipado:** único borrador sin ciclo asignado previo al siguiente ciclo (`PLA-013`).
+- **Estimación de gasto:** sugerencia anual o mensual por `Partida`, derivada en vivo de gasto registrado e histórico conocido con cobertura explícita (`PLA-014`).
 - **Indicadores derivados en vivo:** consumo neto por `Partida` (`PLA-004`), ejecución real de financiación presupuestaria (`PLA-009`, `PLA-010`), vista anual derivada y sugerencias `P/N` (`PLA-007`), márgenes (`PLA-011`) y seguimiento presupuestario de Comida (`PLA-012`).
 
 ## Capacidades
@@ -37,6 +38,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 | `Planning.FoodBudgetTracking` | Seguimiento de Comida | Recursos presupuestarios, consumo propio en perímetro de caja, ritmo semanal y proyección en un único ciclo | `PLA-012` |
 | `Planning.ManageAdvanceDraft` | Gestionar borrador anticipado | Alta, copia del ciclo actual, edición y descarte manual del borrador sin ciclo | `PLA-006`, `PLA-013` |
 | `Planning.ResolveAdvanceDraft` | Resolver borrador anticipado | Aplicación o descarte atómico del borrador anticipado al crear o abrir ciclo | `PLA-006`..`PLA-010`, `PLA-013` |
+| `Planning.EstimateExpenseForecast` | Sugerir previsión de gasto | Estimar en vivo gasto anual y mensual por `Partida` desde histórico conocido y gasto real, declarando cobertura y agregando jerarquía D′ sin doble cómputo | `GAS-002`, `GAS-005`, `PLA-001`, `PLA-014`, `INF-001` |
 
 ### `Planning.CreateBudgetItem`
 
@@ -155,8 +157,16 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **ID semántico estable y propósito:** `Planning.ResolveAdvanceDraft` — Resolver de forma atómica el borrador anticipado al crear el primer ciclo o cerrar y abrir un nuevo ciclo (`PLA-013`).
 - **Entradas y resultado:** Recibe el identificador del nuevo ciclo abierto y la decisión explícita sobre el borrador; devuelve el `Borrador` inicial del nuevo ciclo o revierte íntegramente (`PLA-013`).
 - **Validaciones locales:** Atomicidad, conservación de contenido y eliminación condicionada al éxito (`PLA-013`).
-- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-013`, `CIC-014`, `CIC-019`) como límite transaccional común. *Reutilización interna:* `Planning.ManageCyclePlan` (`PLA-006`..`PLA-010`). *Invocada por:* `Cycles.CreateCycle` (`CIC-013`) y `Cycles.CloseAndOpen` (`CIC-014`).
+- **Dependencias de otros dominios:** **Ciclos** (`CIC`, `CIC-001`, `CIC-013`, `CIC-014`, `CIC-019`) como límite transaccional común. *Reutilización interna:* `Planning.ManageCyclePlan` (`PLA-006`..`PLA-010`). *Invocada por:* `Cycles.CreateCycle` (`CIC-013`), `Cycles.CloseAndOpen` (`CIC-014`) y `PF-017` al habilitar el ciclo abierto final de la migración inicial (`Cycles.ImportHistoricalCycle`, `CIC-013`).
 - **Requisitos asociados:** `PLA-006`..`PLA-010`, `PLA-013`.
+
+### `Planning.EstimateExpenseForecast`
+
+- **ID semántico estable y propósito:** `Planning.EstimateExpenseForecast` — Proveer en vivo una sugerencia editable de gasto anual y mensual por `Partida` (`PLA-014`).
+- **Entradas y resultado:** recibe el ámbito de consulta, `Partida` y horizonte solicitados; devuelve los datos observados, cobertura (`Completa`, `Parcial` o `No disponible`), limitaciones y sugerencia cuando la cobertura relevante la permita (`PLA-014`, `INF-001`).
+- **Validaciones locales:** usa los 12 meses calendario completos para la sugerencia anual y meses equivalentes de años anteriores para la mensual; calcula las hijas por separado y agrega en el padre sin doble cómputo; con cobertura incompleta expone datos y advertencia sin extrapolar automáticamente (`PLA-001`, `PLA-014`). No es `Planning.SuggestAmount` (`PLA-007`).
+- **Dependencias de otros dominios:** **Gastos** (`GAS`, `GAS-002`, `GAS-005`) mediante `Expenses.NetByClassification` y `Expenses.ManageHistoricalExpense`/consulta histórica para reutilizar los hechos y clasificación canónicos. *Consumida por:* `INF` para presentar el resultado sin duplicar el cálculo.
+- **Requisitos asociados:** `GAS-002`, `GAS-005`, `PLA-001`, `PLA-014`, `INF-001`.
 
 ## Propiedad de cálculos
 
@@ -166,6 +176,7 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - **Seguimiento de previsiones y sugerencia `P/N`:** `Planning.GetCyclePlan` y `Planning.SuggestAmount` (`PLA-007`), reutilizando `Planning.GetBudgetItem`, `Planning.BudgetItemConsumption` y `Accounts.GetPosition` (`CUE-006`).
 - **Márgenes de planificación (base y de ciclo):** `Planning.PlanMargins` (`PLA-011`), reutilizando `Planning.GetCyclePlan` y consumiendo magnitudes salariales de `NOM` (`Payroll.NetAndDerived`, `NOM-006`, `NOM-007`), `Movements.Query` (`MOV-006`, `MOV-013`) e ingresos reales de `ING` (`ING-001`).
 - **Indicadores presupuestarios de Comida en un único ciclo:** `Planning.FoodBudgetTracking` (`PLA-012`), reutilizando `Accounts.GetPosition` (`CUE-006`), `Cycles.CycleTimeline` (`CIC-016`, `CIC-020`), `Movements.Query`, `Debts.GetObligation` (`Vigente`/`Anulado`), `Debts.PositionsAtDate` (exclusivamente para la exposición viva separada `DEU-010`) y `Planning.FundingExecution` cuando proceda (`PLA-009`, `PLA-010`), sin duplicar el gasto neto global de `GAS` (`GAS-002`) ni los saldos de `DEU` (`DEU-007`, `DEU-010`).
+- **Estimación de gasto anual y mensual:** `Planning.EstimateExpenseForecast` (`PLA-014`), reutilizando el gasto neto real de `Expenses.NetByClassification` y los gastos históricos de `Expenses.ManageHistoricalExpense`; INF consume este resultado sin recalcularlo.
 - No calcula saldos bancarios ni posiciones: `Accounts.GetPosition` (`CUE-006`).
 - No calcula saldos ni pendientes de obligaciones: `DEU` (`DEU-007`, `DEU-010`).
 
@@ -188,3 +199,4 @@ Proveer el maestro único de `Partida`s presupuestarias (modelo **D′**), gober
 - Planificación de ciclo, previsiones, vista anual derivada y sugerencia `P/N`: `PLA-006`, `PLA-007`.
 - Ciclo de vida, editabilidad separada de `CIC`, generación de pendientes y exclusividad de destino: `PLA-008`..`PLA-010`.
 - Márgenes de planificación, seguimiento presupuestario de Comida y borrador anticipado: `PLA-011`..`PLA-013`.
+- Sugerencias de gasto anual y estacional, cobertura y agregación de `Partida`s padre/hija: `PLA-014`.

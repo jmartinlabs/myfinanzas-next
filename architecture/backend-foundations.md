@@ -7,7 +7,7 @@ y su integración tecnológica. `requirements/` sigue siendo la única fuente
 permanente de reglas y cálculos financieros. Los contratos concretos, errores,
 endpoints y coordinación detallada con frontend se especifican progresivamente
 en las misiones funcionales; este documento no repite los Process Flows ni
-describe las 83 capacidades una por una.
+describe las 86 capacidades una por una.
 
 Se mantienen D1–D6 y el [modelo canónico de Database Foundations](database-foundations.md).
 No se amplían requisitos, capacidades, entidades ni atributos. No se inicia
@@ -96,10 +96,12 @@ Los errores y conflictos revierten todos los efectos participantes. El límite
 de espera por contención es acotado y el reintento técnico repite la operación
 desde lecturas nuevas.
 
+La importación financiera inicial (`PF-017`) puede proporcionar una referencia temporal simulada únicamente dentro de la ejecución explícita del proceso, por el puerto de reloj ya definido en Architecture Foundations. La fecha real de cada hecho se conserva y las capacidades canónicas validan el resultado. No se sustituye el reloj global ni se altera la operación ordinaria.
+
 ## 4. SQLite, conexiones y migraciones
 
 La base sigue el [diseño físico aprobado](database-foundations.md): un archivo
-SQLite local, las 29 tablas de dominio `STRICT`, FKs activas con nulabilidad
+SQLite local, las 30 tablas de dominio y las tres tablas técnicas de importación/cobertura `STRICT`, FKs activas con nulabilidad
 según el modelo lógico, restricciones e índices justificados y los objetos de
 integridad aprobados. La implementación versionada de `norm()` es una función
 Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
@@ -140,7 +142,7 @@ no requieren ni un cargador adaptado ni una extensión SQLite compilada.
 
 La reconstrucción se ejecuta primero en un archivo aislado que no está en
 servicio. Tras completar las migraciones, una barrera compara las definiciones
-de las 29 tablas `STRICT`, FKs, restricciones, índices y triggers con el diseño
+de las 30 tablas de dominio `STRICT` y tres tablas técnicas de importación/cobertura, FKs, restricciones, índices y triggers con el diseño
 aprobado; comprueba la disponibilidad y semántica esperada de `norm()`;
 confirma que `schema_migrations` refleja las migraciones aplicadas y que
 `ar_internal_metadata` conserva el entorno; y exige `PRAGMA integrity_check`

@@ -42,7 +42,7 @@ El menú principal contiene estos destinos, en este orden:
 | Destino | Alcance de navegación |
 | --- | --- |
 | **Resumen** | Acceso a las vistas generales aprobadas para entender la situación financiera y el ciclo. |
-| **Movimientos** | Registrar y revisar movimientos, pendientes y su resolución. Los agrupadores pueden desplegarse para recorrer su jerarquía dentro de esta sección. |
+| **Movimientos** | Registrar y revisar movimientos, pendientes y su resolución, y consultar gastos históricos claramente diferenciados. Los agrupadores pueden desplegarse para recorrer su jerarquía dentro de esta sección. |
 | **Ciclos** | Consultar y gestionar los ciclos y sus estados. |
 | **Cuentas** | Consultar y gestionar cuentas, posición y liquidez. |
 | **Planificación** | Acceder al presupuesto actual, las previsiones futuras y el borrador anticipado. |
