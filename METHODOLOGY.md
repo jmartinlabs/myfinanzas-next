@@ -80,7 +80,7 @@ pruebas y código la referencian sin duplicarla.
 - Los User Flows se identifican a alto nivel durante el bloque 2 y se detallan en
   la SPEC correspondiente.
 
-### Misiones e Issues
+## Misiones e Issues
 
 Cada misión se coordina con una Issue padre y dos Issues hijas:
 
@@ -93,7 +93,7 @@ La Issue padre solo se cierra cuando sus dos Sub-issues están completadas. Cada
 
 La secuencia y las dependencias describen el orden de preparación y los bloqueos reales; no implican ejecución serial cuando hay trabajo paralelizable. Las reglas de coordinación, delegación, autorización, Review y verificación siguen siendo las de Watsabi y no se duplican aquí.
 
-# Trazabilidad
+## Trazabilidad
 
 Tres niveles distintos, que no se confunden:
 
