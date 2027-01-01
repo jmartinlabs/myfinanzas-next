@@ -133,8 +133,7 @@ Reglas:
    acuerda los contratos.
 7. **Functional Missions.** Entregas acotadas por proceso o capacidad; cada Mission
    declara requisitos, procesos, SPEC afectada, criterios de aceptación y pruebas,
-   e incluye implementación y validación. Alcance y secuencia pendientes de
-   decisión.
+   e incluye implementación y validación. La secuencia vigente figura en la Issue #61: la construcción física del esquema aprobado precede a las capacidades funcionales que lo consumen.
 
 Los bloques 3–6 se trabajan de forma **iterativa y coordinada**; Database antes que
 Backend & API como orden preferente; ninguno condiciona unilateralmente a los
