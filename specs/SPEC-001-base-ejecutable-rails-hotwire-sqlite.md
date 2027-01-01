@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID** | `SPEC-001` |
-| **Estado** | Borrador — pendiente de *Builder Check Review* independiente y aprobación explícita del propietario |
+| **Estado** | Aprobada |
 | **Autorización de implementación** | **No.** La implementación requiere un ticket de desarrollo independiente tras la aprobación de esta SPEC |
 | **Issue canónica** | [`jmartinlabs/myfinanzas-next#62`](https://github.com/jmartinlabs/myfinanzas-next/issues/62) |
 | **Hoja de ruta** | [`jmartinlabs/myfinanzas-next#61`](https://github.com/jmartinlabs/myfinanzas-next/issues/61) (cerrada · Misión técnica #1) |
