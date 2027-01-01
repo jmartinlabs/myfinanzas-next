@@ -108,10 +108,11 @@ Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
 conexión Active Record antes de preparar SQL que dependa de sus índices. No se
 requiere una extensión SQLite compilada aparte. `norm-v1` acepta texto UTF-8
 válido y rechaza UTF-8 inválido; devuelve `NULL` para `NULL`, recorta solo
-tabulación/LF/VT/FF/CR/espacio ASCII en los extremos y aplica Unicode Default
-Full Case Folding sin locale. Conserva espacios interiores, diacríticos y
-forma de composición, sin aplicar normalización Unicode. La implementación y
-versión de datos Unicode forman parte del ID. Las conexiones verifican la
+tabulación/LF/VT/FF/CR/espacio ASCII en los extremos, aplica Unicode Default
+Full Case Folding sin locale y normaliza el resultado a NFC. NFC hace converger
+formas canónicamente equivalentes; se mantienen espacios interiores y
+diacríticos. La implementación y versión de datos Unicode forman parte del ID.
+Las conexiones verifican la
 versión SQLite y la activación efectiva de FKs; las comprobaciones y
 migraciones fallan de forma cerrada si no pueden satisfacer estos requisitos.
 
