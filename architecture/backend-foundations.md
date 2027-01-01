@@ -108,10 +108,13 @@ Ruby determinista registrada mediante la API de `sqlite3-ruby` en cada
 conexión Active Record antes de preparar SQL que dependa de sus índices. No se
 requiere una extensión SQLite compilada aparte. `norm-v1` acepta texto UTF-8
 válido y rechaza UTF-8 inválido; devuelve `NULL` para `NULL`, recorta solo
-tabulación/LF/VT/FF/CR/espacio ASCII en los extremos, aplica Unicode Default
-Full Case Folding sin locale y normaliza el resultado a NFC. NFC hace converger
-formas canónicamente equivalentes; se mantienen espacios interiores y
-diacríticos. La implementación y versión de datos Unicode forman parte del ID.
+tabulación/LF/VT/FF/CR/espacio ASCII en los extremos, normaliza el resultado a
+NFD, aplica Unicode Default Full Case Folding sin locale, elimina únicamente
+U+0301 (acento agudo combinante) y normaliza el resultado a NFC. Así las
+tildes agudas no distinguen nombres, mientras se conservan la `ñ`, la diéresis
+y los demás signos diacríticos. `norm()` produce una representación interna
+solo para comparación y no sustituye el texto original almacenado o presentado.
+La implementación y versión de datos Unicode forman parte del ID.
 Las conexiones verifican la
 versión SQLite y la activación efectiva de FKs; las comprobaciones y
 migraciones fallan de forma cerrada si no pueden satisfacer estos requisitos.
@@ -156,6 +159,12 @@ y `PRAGMA foreign_key_check` satisfactorios. Solo después se incorpora el
 archivo al servicio. Si cualquier comprobación falla, se descarta el archivo
 aislado y no se atienden escrituras con él. Todas las rutas de reconstrucción
 usan esta barrera.
+
+Una reconstrucción desde base vacía nunca sustituye ni sobrescribe una base
+activa que contenga datos persistidos, aunque el candidato supere la barrera.
+La barrera solo permite la activación inicial cuando no existe una base activa
+con datos; las migraciones sobre datos persistidos siguen su propia ruta y
+requieren la copia consistente verificada antes de modificarla.
 
 Las copias de seguridad permanecen cifradas y consistentes conforme a D5 y a
 Database Foundations §4.8. La copia previa se exige antes de migrar una base
