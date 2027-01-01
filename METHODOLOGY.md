@@ -80,6 +80,19 @@ pruebas y código la referencian sin duplicarla.
 - Los User Flows se identifican a alto nivel durante el bloque 2 y se detallan en
   la SPEC correspondiente.
 
+## Misiones e Issues
+
+Cada misión se coordina con una Issue padre y dos Issues hijas:
+
+- **SPEC** para diseño, Review y aprobación.
+- **DEV** para implementación, Review, QA e integración.
+
+SPEC y DEV se vinculan a su misión mediante la relación nativa **Parent/Sub-issue** de GitHub. La jerarquía debe poder consultarse como relación de Issues en GitHub y en GitHub Projects; las menciones o enlaces en las descripciones sirven como contexto y trazabilidad, pero no sustituyen esa relación nativa.
+
+La Issue padre solo se cierra cuando sus dos Sub-issues están completadas. Cada secuencia aprobada se representa por anticipado con sus Issues y dependencias explícitas para mostrar el progreso global. La existencia de una Issue, incluida una DEV, no autoriza a ejecutar su trabajo.
+
+La secuencia y las dependencias describen el orden de preparación y los bloqueos reales; no implican ejecución serial cuando hay trabajo paralelizable. Las reglas de coordinación, delegación, autorización, Review y verificación siguen siendo las de Watsabi y no se duplican aquí.
+
 ## Trazabilidad
 
 Tres niveles distintos, que no se confunden:
@@ -120,8 +133,7 @@ Reglas:
    acuerda los contratos.
 7. **Functional Missions.** Entregas acotadas por proceso o capacidad; cada Mission
    declara requisitos, procesos, SPEC afectada, criterios de aceptación y pruebas,
-   e incluye implementación y validación. Alcance y secuencia pendientes de
-   decisión.
+   e incluye implementación y validación. La secuencia vigente figura en la Issue #61: la construcción física del esquema aprobado precede a las capacidades funcionales que lo consumen.
 
 Los bloques 3–6 se trabajan de forma **iterativa y coordinada**; Database antes que
 Backend & API como orden preferente; ninguno condiciona unilateralmente a los
