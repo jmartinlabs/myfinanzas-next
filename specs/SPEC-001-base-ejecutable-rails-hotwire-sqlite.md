@@ -1,5 +1,9 @@
 # SPEC-001 — Base ejecutable Rails 8.1.3, Hotwire y SQLite
 
+**Status:** approved
+**Approved revision:** `cd2c477f7f813a346596f858b08ac661fdf3a1e7`
+**Approval:** [`jmartinlabs/myfinanzas-next#65`](https://github.com/jmartinlabs/myfinanzas-next/issues/65)
+
 | Campo | Valor |
 | --- | --- |
 | **ID** | `SPEC-001` |
