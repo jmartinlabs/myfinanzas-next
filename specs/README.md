@@ -44,4 +44,4 @@ Especificaciones transversales de arranque e infraestructura que no corresponden
 
 | ID | Título | Issue | Estado | Documento |
 | --- | --- | --- | --- | --- |
-| `SPEC-001` | Base ejecutable Rails 8.1.3, Hotwire y SQLite | [`#62`](https://github.com/jmartinlabs/myfinanzas-next/issues/62) | Borrador (pendiente de revisión y aprobación) | [SPEC-001-base-ejecutable-rails-hotwire-sqlite.md](SPEC-001-base-ejecutable-rails-hotwire-sqlite.md) |
+| `SPEC-001` | Base ejecutable Rails 8.1.3, Hotwire y SQLite | [`#62`](https://github.com/jmartinlabs/myfinanzas-next/issues/62) | Aprobada | [SPEC-001-base-ejecutable-rails-hotwire-sqlite.md](SPEC-001-base-ejecutable-rails-hotwire-sqlite.md) |
